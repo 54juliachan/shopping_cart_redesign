@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>傳統購物車</title>
+    
+    <!-- 1. 外部第三方函式庫 (Tailwind CSS, FontAwesome, Google Fonts) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        // Tailwind CSS 自訂主題設定
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#FA3E16',
+                        bgGray: '#F5F5F5',
+                        borderGray: '#E5E5E5',
+                        textDark: '#111111',
+                        textMuted: '#666666',
+                        textLight: '#999999'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    
+</head>
+<body class="bg-[#f5f5f5] min-h-screen">
+
+    <!-- ================================================================= -->
+    <!-- [檔案 2/3: index.html] - HTML DOM 結構主體 -->
+    <!-- ================================================================= -->
+    <div class="w-full max-w-md mx-auto bg-bgGray min-h-screen flex flex-col justify-between relative shadow-none">
+
+        <!-- 頂部列 (Fixed Header) -->
+        <header class="bg-white sticky top-0 z-30 px-3.5 py-3 border-b border-gray-100 flex items-center justify-between text-sm shadow-sm">
+            <div class="flex items-center space-x-2 flex-1 min-w-0">
+                <input type="checkbox" id="select-all-top" class="custom-checkbox" onchange="toggleSelectAll(this.checked)">
+                <label for="select-all-top" class="font-bold text-textDark text-sm cursor-pointer whitespace-nowrap">全部</label>
+                <div class="h-3.5 w-[1px] bg-gray-300 mx-0.5"></div>
+                <h1 class="font-bold text-sm text-textDark whitespace-nowrap">購物車 <span id="total-count-badge" class="font-normal text-xs text-textMuted">(92)</span></h1>
+                
+                <div class="flex items-center text-xs text-textMuted overflow-hidden ml-2 truncate cursor-pointer" onclick="changeAddress()">
+                    <span class="truncate text-[11px]">配送到 <span id="address-text" class="text-textDark font-medium">三民路 XXX-X號XX樓</span></span>
+                </div>
+            </div>
+            
+            <button class="text-gray-700 hover:text-black p-1 ml-1" title="更多選項" onclick="showOptionsModal()">
+                <i class="fa-solid fa-ellipsis text-base"></i>
+            </button>
+        </header>
+
+        <!-- 購物車商品動態列表容器 (Scrollable Cart Body) -->
+        <main class="flex-1 overflow-y-auto pb-32 space-y-2.5 p-2.5" id="cart-items-container">
+            <!-- 商家與商品卡片由 JavaScript 動態生成 -->
+        </main>
+
+        <!-- 底部結帳與導覽列固定容器 (Fixed Bottom Bar) -->
+        <div class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-gray-100 max-w-md mx-auto">
+            <!-- 結帳金額計算區塊 -->
+            <div class="px-3.5 py-2 flex items-center justify-between bg-white border-b border-gray-100">
+                <div class="flex items-baseline">
+                    <span class="text-xs text-textDark font-bold mr-1">NT $</span>
+                    <span id="grand-total" class="text-xl font-bold text-textDark">0</span>
+                </div>
+                <button onclick="checkout()" class="bg-black text-white px-14 py-2.5 rounded font-bold text-sm hover:bg-gray-800 transition active:scale-95">
+                    結帳
+                </button>
+            </div>
+
+            <!-- 底部功能導覽列 -->
+            <nav class="grid grid-cols-5 bg-white py-1.5 text-center text-[10px] text-gray-500">
+                <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                    <i class="fa-regular fa-compass text-lg mb-0.5"></i>
+                    <span>購物</span>
+                </button>
+                <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                    <i class="fa-solid fa-sliders text-lg mb-0.5"></i>
+                    <span>類別</span>
+                </button>
+                <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                    <i class="fa-solid fa-arrow-trend-up text-lg mb-0.5"></i>
+                    <span>趨勢</span>
+                </button>
+                <button class="flex flex-col items-center justify-center text-black font-semibold relative">
+                    <div class="relative inline-block">
+                        <i class="fa-solid fa-cart-shopping text-lg mb-0.5"></i>
+                        <span class="absolute -top-1.5 -right-3.5 bg-brandRed text-white text-[9px] font-bold px-1 rounded-full border border-white scale-90">99+</span>
+                    </div>
+                    <span>購物車</span>
+                </button>
+                <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                    <i class="fa-regular fa-user text-lg mb-0.5"></i>
+                    <span>我</span>
+                </button>
+            </nav>
+        </div>
+
+    </div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>購物車 - 隨手暫存與精挑細選</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandOrange: '#FF472E',
+                        brandRed: '#E53935',
+                        bgGray: '#F4F4F5'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ================================================================= -->
+    <!-- [CSS Section: style.css]                                          -->
+    <!-- Custom styling for checkboxes, tabs, transitions & layout         -->
+    <!-- ================================================================= -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #F4F4F5;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Radio/Checkbox styling matching mobile screenshot */
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #D1D5DB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            background-color: #FFFFFF;
+            flex-shrink: 0;
+        }
+
+        .custom-checkbox.checked {
+            background-color: #111111;
+            border-color: #111111;
+        }
+
+        .custom-checkbox.checked::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #FFFFFF;
+            font-size: 11px;
+        }
+
+        /* Dual tab active indicator */
+        .tab-btn {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: #FFFFFF;
+            color: #111111;
+            font-weight: 700;
+        }
+        .tab-btn.inactive {
+            background-color: transparent;
+            color: #666666;
+            font-weight: 500;
+        }
+
+        /* Smooth popup toast animation */
+        #toast {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        /* Quantity select dropdown popup backdrop */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+        }
+    </style>
+</head>
+<body class="bg-[#F4F4F5] min-h-screen">
+
+    <!-- ================================================================= -->
+    <!-- [HTML Section: index.html]                                        -->
+    <!-- Mobile App Container (Centered max-w-md, responsive full size)   -->
+    <!-- ================================================================= -->
+    <div class="w-full max-w-md mx-auto bg-[#F4F4F5] min-h-screen relative shadow-2xl flex flex-col pb-32">
+
+        <!-- 1. Top Bar Navigation -->
+        <header class="bg-white sticky top-0 z-40 px-3 py-3 border-b border-gray-100 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <!-- Select All Checkbox -->
+                <div id="select-all-header" onclick="toggleSelectAll()" class="custom-checkbox"></div>
+                <span class="text-sm text-gray-700 font-normal">全部</span>
+                <span class="text-gray-300 font-light">|</span>
+                <h1 class="text-base font-bold text-black flex items-center space-x-1">
+                    <span>購物車</span>
+                    <span id="header-total-count" class="text-xs text-gray-500 font-normal">(92)</span>
+                </h1>
+            </div>
+            
+            <div class="flex items-center space-x-3 text-xs text-gray-700">
+                <div class="flex items-center space-x-1 cursor-pointer hover:text-black">
+                    <span class="truncate max-w-[170px] text-[11px] text-gray-600">配送到 三民路 XXX-X號XX樓</span>
+                    <i class="fa-solid fa-caret-down text-[10px] text-gray-500"></i>
+                </div>
+                <button class="text-gray-800 text-base px-1">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. Dual Tab Header ("隨手暫存" vs "精挑細選") -->
+        <div class="bg-[#EAEAEA] px-3 pt-2 flex items-center justify-between border-b border-gray-200">
+            <div class="flex items-end space-x-1 w-full">
+                <!-- Tab 1: 隨手暫存 -->
+                <button id="tab-saved" onclick="switchTab('saved')" class="tab-btn active px-4 py-2.5 text-sm rounded-t-lg flex items-center space-x-1 flex-1 justify-center">
+                    <span>隨手暫存</span>
+                    <span id="tab-saved-count" class="text-xs opacity-75 font-normal">(92)</span>
+                </button>
+                <span class="text-gray-400 pb-2">&gt;</span>
+                <!-- Tab 2: 精挑細選 -->
+                <button id="tab-handpicked" onclick="switchTab('handpicked')" class="tab-btn inactive px-4 py-2.5 text-sm rounded-t-lg flex items-center space-x-1 flex-1 justify-center">
+                    <span>精挑細選</span>
+                    <span id="tab-handpicked-count" class="text-xs opacity-75 font-normal">(15)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Filter & Sort Control Bar -->
+        <div class="bg-white px-4 py-2.5 flex items-center justify-between text-xs text-gray-700 border-b border-gray-100">
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-500">分類</span>
+                <button class="flex items-center space-x-1 bg-gray-50 border border-gray-200 px-2 py-1 rounded">
+                    <span>店鋪</span>
+                    <i class="fa-solid fa-caret-down text-[9px] text-gray-400"></i>
+                </button>
+                <button class="flex items-center space-x-1 bg-gray-50 border border-gray-200 px-2 py-1 rounded">
+                    <span class="text-gray-500">排序</span>
+                    <span class="font-medium">由舊至新</span>
+                    <i class="fa-solid fa-caret-down text-[9px] text-gray-400"></i>
+                </button>
+            </div>
+            <button class="text-gray-700 hover:text-black p-1" aria-label="搜尋">
+                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            </button>
+        </div>
+
+        <!-- 4. Store Grouped Product List -->
+        <main id="cart-list-container" class="flex-1 p-3 space-y-3">
+            <!-- Dynamic Store Items will be rendered here by JavaScript -->
+        </main>
+
+        <!-- 5. Bottom Action Bar (Fixed above Navigation) -->
+        <div class="fixed bottom-12 left-1/2 transform -translate-x-1/2 w-full max-w-md bg-white border-t border-gray-200 px-3 py-2 z-40 flex items-center justify-between shadow-lg">
+            <div class="flex items-baseline space-x-1">
+                <span class="text-xs font-bold text-black">NT $</span>
+                <span id="bottom-total-price" class="text-xl font-extrabold text-black">0</span>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <!-- Direct Checkout Button -->
+                <button id="btn-checkout" onclick="checkout()" class="px-4 py-2 rounded border border-black text-black font-bold text-xs bg-white hover:bg-gray-50 active:scale-95 transition">
+                    直接結帳
+                </button>
+
+                <!-- Move to Handpicked / Saved Button -->
+                <button id="btn-move-action" onclick="executeMoveAction()" class="px-4 py-2 rounded bg-black text-white font-bold text-xs hover:bg-gray-900 active:scale-95 transition shadow-xs">
+                    列入精挑細選
+                </button>
+            </div>
+        </div>
+
+        <!-- 6. Bottom Navigation Bar (Fixed Bottom) -->
+        <nav class="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-md bg-white border-t border-gray-200 py-1.5 grid grid-cols-5 text-center text-[10px] text-gray-500 z-50">
+            <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                <i class="fa-regular fa-compass text-lg mb-0.5"></i>
+                <span>購物</span>
+            </button>
+            <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                <i class="fa-solid fa-sliders text-lg mb-0.5"></i>
+                <span>類別</span>
+            </button>
+            <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                <i class="fa-solid fa-arrow-trend-up text-lg mb-0.5"></i>
+                <span>趨勢</span>
+            </button>
+            <button class="flex flex-col items-center justify-center text-black font-semibold relative">
+                <div class="relative inline-block">
+                    <i class="fa-solid fa-cart-shopping text-lg mb-0.5"></i>
+                    <span id="nav-cart-badge" class="absolute -top-1.5 -right-3.5 bg-brandOrange text-white text-[9px] font-bold px-1 rounded-full border border-white scale-90">99+</span>
+                </div>
+                <span>購物車</span>
+            </button>
+            <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                <i class="fa-regular fa-user text-lg mb-0.5"></i>
+                <span>我</span>
+            </button>
+        </nav>
+
+        <!-- Toast Notification Popup -->
+        <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-gray-900/90 text-white text-xs px-4 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none z-50 flex items-center space-x-2 border border-gray-700/50">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-msg">已成功處理</span>
+        </div>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- [JavaScript Section: app.js]                                      -->
+    <!-- State Management, Dynamic Rendering & Interactive Logic            -->
+    <!-- ================================================================= -->
+    <script>
+        // Initial Dataset matching screenshot items
+        let state = {
+            currentTab: 'saved', // 'saved' or 'handpicked'
+            savedItems: [
+                {
+                    id: 'item-1',
+                    storeId: 'store-dazy',
+                    storeName: 'Dazy',
+                    name: 'DAZY 女士休閒純色系帶短袖T恤，夏季',
+                    price: 157,
+                    originalPrice: 217,
+                    spec: '黃色 / M',
+                    qty: 1,
+                    checked: false,
+                    image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=300&auto=format&fit=crop&q=80'
+                },
+                {
+                    id: 'item-2',
+                    storeId: 'store-dazy',
+                    storeName: 'Dazy',
+                    name: 'DAZY 女士純色落肩長袖單排扣休閒襯衫',
+                    price: 169,
+                    originalPrice: 280,
+                    spec: '黃色 / M',
+                    qty: 1,
+                    checked: false,
+                    image: 'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=300&auto=format&fit=crop&q=80'
+                },
+                {
+                    id: 'item-3',
+                    storeId: 'store-dazy',
+                    storeName: 'Dazy',
+                    name: 'DAZY 純色高腰裙、鉛筆裙秋季半身裙',
+                    price: 158,
+                    originalPrice: 258,
+                    spec: '黑色 / XL',
+                    qty: 1,
+                    checked: false,
+                    image: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=300&auto=format&fit=crop&q=80'
+                },
+                {
+                    id: 'item-4',
+                    storeId: 'store-friful',
+                    storeName: 'FRIFUL Weekend',
+                    name: 'FRIFUL 女士休閒純色荷葉邊吊帶上衣，...',
+                    price: 179,
+                    originalPrice: 248,
+                    spec: '白色 / M',
+                    qty: 1,
+                    checked: false,
+                    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&auto=format&fit=crop&q=80'
+                },
+                {
+                    id: 'item-5',
+                    storeId: 'store-dazyspice',
+                    storeName: 'Dazy SPICE',
+                    name: 'DAZY 女款寬鬆休閒度假風襯衫，夏季新...',
+                    price: 301,
+                    originalPrice: 417,
+                    spec: '黃色 / M',
+                    qty: 1,
+                    checked: false,
+                    image: 'https://images.unsplash.com/photo-1604176354204-9268737828e4?w=300&auto=format&fit=crop&q=80'
+                }
+            ],
+            handpickedItems: [
+                {
+                    id: 'item-6',
+                    storeId: 'store-soleia',
+                    storeName: 'Soleia',
+                    name: 'Soleia 長袖不對稱斜肩針織提花寬鬆開衩...',
+                    price: 420,
+                    originalPrice: 580,
+                    spec: '杏色 / L',
+                    qty: 1,
+                    checked: false,
+                    image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=300&auto=format&fit=crop&q=80'
+                }
+            ]
+        };
+
+        // Render Page on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            render();
+        });
+
+        // Main Render Function
+        function render() {
+            const isSaved = state.currentTab === 'saved';
+            const items = isSaved ? state.savedItems : state.handpickedItems;
+
+            // Update Tab Counts
+            document.getElementById('tab-saved-count').textContent = `(${state.savedItems.length})`;
+            document.getElementById('tab-handpicked-count').textContent = `(${state.handpickedItems.length})`;
+            document.getElementById('header-total-count').textContent = `(${items.length})`;
+
+            // Update Action Button Text
+            const moveBtn = document.getElementById('btn-move-action');
+            if (isSaved) {
+                moveBtn.textContent = '列入精挑細選';
+            } else {
+                moveBtn.textContent = '移回隨手暫存';
+            }
+
+            // Render Product List Grouped by Store
+            const container = document.getElementById('cart-list-container');
+            container.innerHTML = '';
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="py-16 text-center text-gray-400">
+                        <i class="fa-solid fa-basket-shopping text-4xl mb-3 opacity-40"></i>
+                        <p class="text-xs">此列表中暫無商品</p>
+                    </div>
+                `;
+            } else {
+                // Group items by store
+                const storesMap = {};
+                items.forEach(item => {
+                    if (!storesMap[item.storeId]) {
+                        storesMap[item.storeId] = {
+                            id: item.storeId,
+                            name: item.storeName,
+                            items: []
+                        };
+                    }
+                    storesMap[item.storeId].items.push(item);
+                });
+
+                // Build HTML for each Store Block
+                Object.values(storesMap).forEach(store => {
+                    const allStoreChecked = store.items.every(i => i.checked);
+                    const storeCard = document.createElement('div');
+                    storeCard.className = 'bg-white rounded-lg p-3 shadow-xs space-y-3';
+
+                    let itemsHTML = '';
+                    store.items.forEach(item => {
+                        itemsHTML += `
+                            <div class="flex items-center space-x-2 py-2 border-b border-gray-100 last:border-0">
+                                <!-- Item Checkbox -->
+                                <div class="custom-checkbox ${item.checked ? 'checked' : ''}" onclick="toggleItemCheck('${item.id}')"></div>
+
+                                <!-- Item Thumbnail Image -->
+                                <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded bg-gray-100 flex-shrink-0">
+
+                                <!-- Item Details -->
+                                <div class="flex-1 min-w-0 space-y-1">
+                                    <div class="flex items-start justify-between">
+                                        <h4 class="text-xs text-gray-800 line-clamp-2 leading-tight pr-2 font-normal">${item.name}</h4>
+                                        <!-- Trash / Delete Button -->
+                                        <button onclick="deleteItem('${item.id}')" class="text-gray-400 hover:text-black p-0.5" aria-label="刪除">
+                                            <i class="fa-regular fa-trash-can text-sm"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Specification Chip Dropdown -->
+                                    <button class="inline-flex items-center space-x-1 bg-gray-100 px-2 py-0.5 rounded text-[10px] text-gray-600">
+                                        <span class="w-1.5 h-1.5 rounded-full ${item.spec.includes('黃') ? 'bg-amber-300' : item.spec.includes('黑') ? 'bg-black' : 'bg-gray-200'}"></span>
+                                        <span>${item.spec}</span>
+                                        <i class="fa-solid fa-chevron-right text-[8px] text-gray-400"></i>
+                                    </button>
+
+                                    <!-- Price & Quantity Row -->
+                                    <div class="flex items-center justify-between pt-1">
+                                        <div class="flex items-baseline space-x-1">
+                                            <span class="text-xs font-bold text-brandOrange">NT $</span>
+                                            <span class="text-base font-extrabold text-brandOrange leading-none">${item.price}</span>
+                                            <span class="text-[10px] text-gray-400 line-through">NT $${item.originalPrice}</span>
+                                        </div>
+
+                                        <!-- Quantity Dropdown Trigger -->
+                                        <button onclick="changeQty('${item.id}')" class="flex items-center space-x-1 bg-gray-100 px-2 py-1 rounded text-xs text-gray-700 hover:bg-gray-200">
+                                            <span>${item.qty}</span>
+                                            <i class="fa-solid fa-chevron-down text-[9px] text-gray-500"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    storeCard.innerHTML = `
+                        <!-- Store Header -->
+                        <div class="flex items-center space-x-2 pb-2 border-b border-gray-100">
+                            <div class="custom-checkbox ${allStoreChecked ? 'checked' : ''}" onclick="toggleStoreCheck('${store.id}')"></div>
+                            <i class="fa-solid fa-shop text-xs text-black"></i>
+                            <span class="text-xs font-bold text-black flex items-center space-x-1">
+                                <span>${store.name}</span>
+                                <i class="fa-solid fa-chevron-right text-[9px] text-gray-500"></i>
+                            </span>
+                        </div>
+                        <!-- Store Products List -->
+                        <div class="divide-y divide-gray-50">
+                            ${itemsHTML}
+                        </div>
+                    `;
+
+                    container.appendChild(storeCard);
+                });
+            }
+
+            // Update Total Bottom Bar Calculation & Select All Header Checkbox
+            updateCalculations();
+        }
+
+        // Switch Dual Tabs ("隨手暫存" vs "精挑細選")
+        function switchTab(tabName) {
+            state.currentTab = tabName;
+
+            const tabSaved = document.getElementById('tab-saved');
+            const tabHandpicked = document.getElementById('tab-handpicked');
+
+            if (tabName === 'saved') {
+                tabSaved.className = 'tab-btn active px-4 py-2.5 text-sm rounded-t-lg flex items-center space-x-1 flex-1 justify-center';
+                tabHandpicked.className = 'tab-btn inactive px-4 py-2.5 text-sm rounded-t-lg flex items-center space-x-1 flex-1 justify-center';
+            } else {
+                tabSaved.className = 'tab-btn inactive px-4 py-2.5 text-sm rounded-t-lg flex items-center space-x-1 flex-1 justify-center';
+                tabHandpicked.className = 'tab-btn active px-4 py-2.5 text-sm rounded-t-lg flex items-center space-x-1 flex-1 justify-center';
+            }
+
+            render();
+        }
+
+        // Toggle Checkbox for Individual Item
+        function toggleItemCheck(id) {
+            const list = state.currentTab === 'saved' ? state.savedItems : state.handpickedItems;
+            const item = list.find(i => i.id === id);
+            if (item) {
+                item.checked = !item.checked;
+                render();
+            }
+        }
+
+        // Toggle Checkbox for Entire Store
+        function toggleStoreCheck(storeId) {
+            const list = state.currentTab === 'saved' ? state.savedItems : state.handpickedItems;
+            const storeItems = list.filter(i => i.storeId === storeId);
+            const allChecked = storeItems.every(i => i.checked);
+            storeItems.forEach(i => i.checked = !allChecked);
+            render();
+        }
+
+        // Toggle Select All Items
+        function toggleSelectAll() {
+            const list = state.currentTab === 'saved' ? state.savedItems : state.handpickedItems;
+            const allChecked = list.length > 0 && list.every(i => i.checked);
+            list.forEach(i => i.checked = !allChecked);
+            render();
+        }
+
+        // Calculate Total Price and Select All Status
+        function updateCalculations() {
+            const list = state.currentTab === 'saved' ? state.savedItems : state.handpickedItems;
+            const checkedItems = list.filter(i => i.checked);
+
+            // Total Amount calculation
+            const total = checkedItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('bottom-total-price').textContent = total.toLocaleString();
+
+            // Select All Checkbox state
+            const selectAllHeader = document.getElementById('select-all-header');
+            if (list.length > 0 && checkedItems.length === list.length) {
+                selectAllHeader.classList.add('checked');
+            } else {
+                selectAllHeader.classList.remove('checked');
+            }
+        }
+
+        // Execute "列入精挑細選" or "移回隨手暫存"
+        function executeMoveAction() {
+            const isSaved = state.currentTab === 'saved';
+            const sourceList = isSaved ? state.savedItems : state.handpickedItems;
+            const targetList = isSaved ? state.handpickedItems : state.savedItems;
+
+            const selectedItems = sourceList.filter(i => i.checked);
+
+            if (selectedItems.length === 0) {
+                showToast('請先勾選要移動的商品', 'fa-circle-exclamation', 'text-amber-400');
+                return;
+            }
+
+            // Move selected items to target list
+            selectedItems.forEach(item => {
+                item.checked = false; // Reset check mark upon moving
+                targetList.push(item);
+            });
+
+            // Remove moved items from source list
+            if (isSaved) {
+                state.savedItems = state.savedItems.filter(i => !selectedItems.some(s => s.id === i.id));
+            } else {
+                state.handpickedItems = state.handpickedItems.filter(i => !selectedItems.some(s => s.id === i.id));
+            }
+
+            render();
+
+            const actionText = isSaved ? '列入精挑細選' : '移回隨手暫存';
+            showToast(`已成功將 ${selectedItems.length} 項商品${actionText}！`, 'fa-circle-check', 'text-emerald-400');
+        }
+
+        // Direct Checkout Action
+        function checkout() {
+            const list = state.currentTab === 'saved' ? state.savedItems : state.handpickedItems;
+            const checkedItems = list.filter(i => i.checked);
+
+            if (checkedItems.length === 0) {
+                showToast('請先勾選要結帳的商品', 'fa-basket-shopping', 'text-amber-400');
+                return;
+            }
+
+            const total = checkedItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            showToast(`正在前往結帳 ${checkedItems.length} 項商品 (NT $${total})`, 'fa-credit-card', 'text-blue-400');
+        }
+
+        // Delete Item
+        function deleteItem(id) {
+            if (state.currentTab === 'saved') {
+                state.savedItems = state.savedItems.filter(i => i.id !== id);
+            } else {
+                state.handpickedItems = state.handpickedItems.filter(i => i.id !== id);
+            }
+            render();
+            showToast('已從購物車中移除商品', 'fa-trash-can', 'text-gray-400');
+        }
+
+        // Change Item Quantity
+        function changeQty(id) {
+            const list = state.currentTab === 'saved' ? state.savedItems : state.handpickedItems;
+            const item = list.find(i => i.id === id);
+            if (item) {
+                item.qty = item.qty >= 5 ? 1 : item.qty + 1;
+                render();
+                showToast(`已更新數量為 ${item.qty}`, 'fa-boxes-stacked', 'text-indigo-400');
+            }
+        }
+
+        // Toast Notification System
+        let toastTimeout;
+        function showToast(message, iconClass = 'fa-circle-check', iconColorClass = 'text-emerald-400') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = `fa-solid ${iconClass} ${iconColorClass}`;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>

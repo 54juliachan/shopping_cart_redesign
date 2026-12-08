@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品詳情 - Manfinity EMRG 男士拼色羊羔絨外套</title>
+    
+    <!-- 外部第三方套件 (Tailwind CSS, Google Fonts, FontAwesome) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#FA3E16',
+                        brandBlue: '#3B82F6',
+                        bgGray: '#F5F5F5',
+                        borderGray: '#E5E5E5',
+                        textDark: '#111111',
+                        textMuted: '#666666',
+                        textLight: '#999999'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    
+</head>
+<body class="bg-[#f5f5f5] min-h-screen">
+
+    <!-- 主容器 (手機直式寬度) -->
+    <div class="w-full max-w-md mx-auto bg-white min-h-screen relative pb-28 shadow-sm">
+
+        <!-- 1. 頂部懸浮導覽列 (Floating Navigation Header) -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-3 py-2 flex items-center justify-between border-b border-gray-100">
+            <button class="w-8 h-8 flex items-center justify-center text-textDark hover:bg-gray-100 rounded-full">
+                <i class="fa-solid fa-chevron-left text-lg"></i>
+            </button>
+            
+            <!-- 搜尋欄 -->
+            <div class="flex-1 mx-2 bg-gray-100 rounded-full px-3 py-1.5 flex items-center justify-between text-xs text-textMuted">
+                <span class="text-gray-700">外套</span>
+                <i class="fa-solid fa-magnifying-glass text-gray-500"></i>
+            </div>
+
+            <!-- 右側功能按鈕 (購物車、分享、更多) -->
+            <div class="flex items-center space-x-2 text-textDark">
+                <button class="relative p-1.5 hover:bg-gray-100 rounded-full">
+                    <i class="fa-solid fa-cart-shopping text-lg"></i>
+                    <span class="absolute -top-0.5 -right-1 bg-brandRed text-white text-[9px] font-bold px-1 rounded-full scale-90 border border-white">12+</span>
+                </button>
+                <button class="p-1.5 hover:bg-gray-100 rounded-full">
+                    <i class="fa-solid fa-arrow-up-from-bracket text-base"></i>
+                </button>
+                <button class="p-1.5 hover:bg-gray-100 rounded-full">
+                    <i class="fa-solid fa-ellipsis text-base"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. 主圖 Carousel / Banner 區塊 -->
+        <div class="relative w-full aspect-square bg-gray-200 overflow-hidden group">
+            <!-- 可左右滑動的輪播圖片容器 -->
+            <div id="image-carousel" onscroll="updateCarouselPage(this)" class="w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img id="main-product-img" src="img\coat\coat01\101-gray01.webp" alt="Manfinity EMRG 外套 1" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img\coat\coat01\101-gray02.avif" alt="Manfinity EMRG 外套 2" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img\coat\coat01\101-gray03.avif" alt="Manfinity EMRG 外套 3" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img\coat\coat01\101-gray04.avif" alt="Manfinity EMRG 外套 4" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img\coat\coat01\101-gray05.avif" alt="Manfinity EMRG 外套 5" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img\coat\coat01\101-gray06.avif" alt="Manfinity EMRG 外套 6" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img\coat\coat01\101-gray07.avif" alt="Manfinity EMRG 外套 7" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img\coat\coat01\101-gray08.avif" alt="Manfinity EMRG 外套 8" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- 右下角回購率標籤 -->
+            <div class="absolute bottom-3 right-3 bg-black/80 text-white px-2 py-1 rounded text-[10px] flex items-center space-x-1 pointer-events-none">
+                <span class="font-bold">回購率≥80%</span>
+                <i class="fa-solid fa-fire text-amber-400 text-[9px]"></i>
+            </div>
+
+            <!-- 動態頁碼標示 -->
+            <div id="carousel-page-indicator" class="absolute bottom-3 right-28 bg-black/50 text-white px-2 py-0.5 rounded-full text-[10px] pointer-events-none">
+                1/8
+            </div>
+        </div>
+
+        <!-- 3. 價格與商品標題區塊 -->
+        <section class="p-3.5 bg-white border-b border-gray-100">
+            <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline space-x-1.5">
+                    <span class="text-xs font-bold text-brandRed">NT$</span>
+                    <span class="text-2xl font-bold text-brandRed leading-none">486</span>
+                    <span class="text-xs text-textLight line-through">NT$ 780</span>
+                </div>
+                <div class="flex items-center text-brandRed text-[11px] font-medium bg-red-50 px-2 py-0.5 rounded">
+                    <i class="fa-regular fa-clock mr-1"></i>
+                    <span>還最後一天</span>
+                </div>
+            </div>
+
+            <!-- 商品名稱與評分 -->
+            <div class="mt-2.5">
+                <h1 class="text-sm font-bold text-textDark leading-snug">
+                    <span class="bg-purple-100 text-purple-700 font-bold px-1.5 py-0.5 rounded text-[10px] mr-1 inline-block">Trend</span>
+                    Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款，灰色，短版拉鍊連帽衫
+                </h1>
+                
+                <div class="flex items-center justify-between mt-2 text-xs">
+                    <div class="flex items-center space-x-1 text-textDark">
+                        <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                        <span class="font-bold">4.83</span>
+                        <span class="text-textMuted text-[11px]">(1800+)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 顏色選擇器 (Color Selection) -->
+        <section class="p-3.5 bg-white border-b border-gray-100">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-bold text-textDark">顏色: <span id="selected-color-text" class="font-normal text-textMuted">灰色</span></span>
+            </div>
+            <div class="flex space-x-2.5 overflow-x-auto no-scrollbar py-1">
+                <button onclick="selectColor(this, '黑色', 'https://images.unsplash.com/photo-1544441893-675973e31985?w=800')" class="color-option active w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
+                    <img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=200" class="w-full h-full object-cover">
+                </button>
+                <button onclick="selectColor(this, '深棕色', 'https://images.unsplash.com/photo-1520975661595-6453be3f7070?w=800')" class="color-option w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
+                    <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?w=200" class="w-full h-full object-cover">
+                </button>
+                <button onclick="selectColor(this, '灰色', 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800')" class="color-option w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" class="w-full h-full object-cover">
+                </button>
+                <button onclick="selectColor(this, '酒紅色', 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800')" class="color-option w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
+                    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=200" class="w-full h-full object-cover">
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. 尺寸選擇器 (Size Selection) -->
+        <section class="p-3.5 bg-white border-b border-gray-100">
+            <div class="flex justify-between items-center mb-2.5">
+                <span class="text-xs font-bold text-textDark">尺寸: <span id="selected-size-text" class="font-normal text-textMuted">M</span></span>
+            </div>
+            
+            <div class="grid grid-cols-5 gap-2 mb-3">
+                <button onclick="selectSize(this, 'S')" class="size-option border border-gray-300 py-1.5 rounded text-xs font-medium text-center">S</button>
+                <button onclick="selectSize(this, 'M')" class="size-option active border border-gray-300 py-1.5 rounded text-xs font-medium text-center">M</button>
+                <button onclick="selectSize(this, 'L')" class="size-option border border-gray-300 py-1.5 rounded text-xs font-medium text-center">L</button>
+                <button onclick="selectSize(this, 'XL')" class="size-option border border-gray-300 py-1.5 rounded text-xs font-medium text-center">XL</button>
+                <button onclick="selectSize(this, 'XXL')" class="size-option border border-gray-300 py-1.5 rounded text-xs font-medium text-center">XXL</button>
+            </div>
+
+            <!-- 尺寸輔助連結列 -->
+            <div class="flex items-center justify-between text-[11px] text-textMuted pt-1 border-t border-gray-50">
+                <button class="hover:text-black flex items-center space-x-1">
+                    <i class="fa-solid fa-ruler-horizontal"></i>
+                    <span>尺寸指南</span>
+                    <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                </button>
+                <button class="hover:text-black flex items-center space-x-1">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span>檢查我的尺寸</span>
+                    <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                </button>
+                <button class="hover:text-black flex items-center space-x-1">
+                    <span>試穿效果</span>
+                    <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. 配送與服務 (Shipping & Logistics) -->
+        <section class="p-3.5 bg-white border-b border-gray-100 text-xs space-y-2.5">
+            <div class="flex items-center justify-between text-textDark cursor-pointer" onclick="openDeliveryModal()">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-location-dot text-gray-700"></i>
+                    <span class="font-bold">配送到</span>
+                    <span class="text-textMuted">三民路 XXX-X號XX樓</span>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-[10px]"></i>
+            </div>
+
+            <div class="flex items-start space-x-2.5 text-textMuted cursor-pointer" onclick="openDeliveryModal()">
+                <i class="fa-solid fa-truck text-gray-700 mt-0.5"></i>
+                <div class="flex-1">
+                    <div class="flex items-center space-x-1.5">
+                        <span class="font-bold text-emerald-600">免費送</span>
+                        <span class="text-textDark">3-5 個工作天</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-[10px]"></i>
+            </div>
+
+            <div class="flex items-center space-x-2.5 text-textMuted">
+                <i class="fa-solid fa-rotate-left text-gray-700"></i>
+                <span class="text-textDark flex-1">退貨無憂條款 · 7天鑑賞期</span>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-[10px]"></i>
+            </div>
+            
+            <div class="flex items-center space-x-2.5 text-textMuted">
+                <i class="fa-solid fa-shield-halved text-gray-700"></i>
+                <span class="text-textDark flex-1">30天付款保障 · 全盒保護</span>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-[10px]"></i>
+            </div>
+        </section>
+
+        <!-- 7. 顧客評價區塊 (Reviews Section) -->
+        <section class="p-3.5 bg-white border-b border-gray-100">
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-baseline space-x-1.5">
+                    <span class="text-lg font-bold text-textDark">4.83</span>
+                    <div class="flex text-amber-400 text-xs">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span class="text-xs text-textMuted">(1800+)</span>
+                </div>
+                <button onclick="openReviewModal()" class="text-xs text-textDark font-medium hover:underline flex items-center">
+                    查看更多 <i class="fa-solid fa-chevron-right text-[9px] ml-1"></i>
+                </button>
+            </div>
+
+            <!-- 尺寸合身度統計 Bar -->
+            <div class="grid grid-cols-3 gap-2 my-3 text-[10px] text-textMuted text-center bg-gray-50 p-2 rounded">
+                <div>
+                    <div>偏小</div>
+                    <div class="w-full bg-gray-200 h-1.5 rounded-full mt-1 overflow-hidden">
+                        <div class="bg-gray-800 h-full w-[2%]"></div>
+                    </div>
+                    <div class="mt-0.5 font-bold">2%</div>
+                </div>
+                <div>
+                    <div>正合尺寸</div>
+                    <div class="w-full bg-gray-200 h-1.5 rounded-full mt-1 overflow-hidden">
+                        <div class="bg-gray-800 h-full w-[86%]"></div>
+                    </div>
+                    <div class="mt-0.5 font-bold">86%</div>
+                </div>
+                <div>
+                    <div>偏大</div>
+                    <div class="w-full bg-gray-200 h-1.5 rounded-full mt-1 overflow-hidden">
+                        <div class="bg-gray-800 h-full w-[12%]"></div>
+                    </div>
+                    <div class="mt-0.5 font-bold">12%</div>
+                </div>
+            </div>
+
+            <!-- 評價熱門標籤 -->
+            <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="bg-gray-100 text-textDark text-[10px] px-2 py-1 rounded">品質很好 (45)</span>
+                <span class="bg-gray-100 text-textDark text-[10px] px-2 py-1 rounded">顏色好看 (30)</span>
+                <span class="bg-gray-100 text-textDark text-[10px] px-2 py-1 rounded">穿起來舒適 (18)</span>
+                <span class="bg-gray-100 text-textDark text-[10px] px-2 py-1 rounded">物超所值 (12)</span>
+            </div>
+
+            <!-- 評價列表 -->
+            <div class="space-y-3.5 pt-2 border-t border-gray-100">
+                <!-- 評價 1 -->
+                <div class="text-xs space-y-1">
+                    <div class="flex items-center justify-between">
+                        <div class="flex text-amber-400 text-[10px]">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-textLight">顏色: 灰色 / 尺寸: XL</span>
+                    </div>
+                    <p class="text-textDark font-medium">衣服很暖和，質感非常好，穿起來很酷！</p>
+                    <div class="flex justify-end text-[10px] text-textMuted pt-0.5">
+                        <button onclick="toggleHelpful(this)" class="flex items-center space-x-1 hover:text-black">
+                            <i class="fa-regular fa-thumbs-up"></i>
+                            <span>有幫助 (2)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 評價 2 -->
+                <div class="text-xs space-y-1 pt-2 border-t border-gray-50">
+                    <div class="flex items-center justify-between">
+                        <div class="flex text-amber-400 text-[10px]">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-textLight">顏色: 灰色 / 尺寸: XXL</span>
+                    </div>
+                    <p class="text-textDark font-medium">羊羔絨材質非常柔軟，物流速度也很快！</p>
+                    <div class="flex justify-end text-[10px] text-textMuted pt-0.5">
+                        <button onclick="toggleHelpful(this)" class="flex items-center space-x-1 hover:text-black">
+                            <i class="fa-regular fa-thumbs-up"></i>
+                            <span>有幫助 (1)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. 商品詳情規格 (Details) -->
+        <section class="p-3.5 bg-white border-b border-gray-100">
+            <h2 class="text-xs font-bold text-textDark mb-2">詳情</h2>
+            <div class="grid grid-cols-2 gap-y-1.5 text-xs text-textMuted">
+                <div>材質: <span class="text-textDark">羊羔絨</span></div>
+                <div>成分: <span class="text-textDark">100% 聚酯纖維</span></div>
+                <div>風格: <span class="text-textDark">休閒街頭</span></div>
+                <div>圖案: <span class="text-textDark">拼色</span></div>
+            </div>
+            <button class="w-full text-center text-xs text-textDark font-bold mt-3 flex items-center justify-center space-x-1">
+                <span>查看更多</span>
+                <i class="fa-solid fa-chevron-down text-[9px]"></i>
+            </button>
+        </section>
+
+        <!-- 9. 店家資訊 (Store Header Card) -->
+        <section class="p-3.5 bg-white border-b border-gray-100">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center font-bold text-xs text-purple-900 border border-purple-200">
+                        MANFINITY
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1">
+                            <span class="font-bold text-xs text-textDark">Manfinity EMRG</span>
+                            <i class="fa-solid fa-chevron-right text-[8px] text-gray-400"></i>
+                        </div>
+                        <div class="text-[10px] text-textMuted">98% 滿意評價 · 熱銷商品 1500+</div>
+                    </div>
+                </div>
+                <button class="bg-black text-white text-xs font-bold px-3 py-1 rounded hover:bg-gray-800">
+                    + 關注
+                </button>
+            </div>
+
+            <!-- 店家其他推薦商品 -->
+            <div class="grid grid-cols-4 gap-2">
+                <div class="space-y-1">
+                    <div class="aspect-square bg-gray-100 rounded overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=300" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-[10px] font-bold text-brandRed">NT$321</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="aspect-square bg-gray-100 rounded overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=300" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-[10px] font-bold text-brandRed">NT$289</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="aspect-square bg-gray-100 rounded overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?w=300" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-[10px] font-bold text-brandRed">NT$362</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="aspect-square bg-gray-100 rounded overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=300" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-[10px] font-bold text-brandRed">NT$415</div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- 10. 您可能還喜歡 (Recommendations Grid) -->
+        <section class="p-3.5 bg-white">
+            <div class="flex items-center space-x-4 border-b border-gray-100 pb-2 mb-3 text-xs font-bold">
+                <button class="text-textDark border-b-2 border-black pb-1">您可能還喜歡</button>
+                <button class="text-textMuted pb-1">相似商品</button>
+            </div>
+
+            <!-- 商品 2x2 Grid -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <!-- 推薦卡片 1 -->
+                <div class="bg-gray-50 rounded overflow-hidden">
+                    <div class="aspect-square bg-gray-200 relative">
+                        <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?w=400" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-2 space-y-1">
+                        <div class="text-xs text-textDark line-clamp-1 font-medium">男士工裝保暖連帽外套</div>
+                        <div class="flex items-baseline space-x-1">
+                            <span class="text-xs font-bold text-brandRed">NT$ 837</span>
+                            <span class="text-[10px] text-textLight line-through">NT$ 1100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 推薦卡片 2 -->
+                <div class="bg-gray-50 rounded overflow-hidden">
+                    <div class="aspect-square bg-gray-200 relative">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=400" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-2 space-y-1">
+                        <div class="text-xs text-textDark line-clamp-1 font-medium">Major On1 男士防風拼接夾克</div>
+                        <div class="flex items-baseline space-x-1">
+                            <span class="text-xs font-bold text-brandRed">NT$ 506</span>
+                            <span class="text-[10px] text-textLight line-through">NT$ 720</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. 底部固定行動列 (Bottom Action Bar) -->
+        <div class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 max-w-md mx-auto px-3 py-2 flex items-center space-x-2">
+            <!-- 店家與收藏按鈕 -->
+            <button class="flex flex-col items-center justify-center p-1 text-gray-700 hover:text-black">
+                <i class="fa-regular fa-building text-base"></i>
+                <span class="text-[9px] mt-0.5">店鋪</span>
+            </button>
+            
+            <button id="wishlist-btn" onclick="toggleWishlist()" class="flex flex-col items-center justify-center p-1 text-gray-700 hover:text-black mr-1">
+                <i class="fa-regular fa-heart text-base" id="wishlist-icon"></i>
+                <span class="text-[9px] mt-0.5">收藏</span>
+            </button>
+
+            <!-- 主要按鈕 (加入購物車) -->
+            <button onclick="addToCart()" class="flex-1 bg-black text-white font-bold text-xs py-3 rounded hover:bg-gray-800 transition active:scale-98 flex items-center justify-center space-x-1">
+                <span>獨家 28% 折扣最後一天！加入購物車</span>
+            </button>
+        </div>
+
+        <!-- 12. 評價彈窗 (Review Bottom Sheet Modal) -->
+        <div id="review-modal-backdrop" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity duration-300 opacity-0 flex justify-center items-end" onclick="closeReviewModal()">
+            <!-- 彈窗內容本體 -->
+            <div id="review-modal" onclick="event.stopPropagation()" class="w-full max-w-md bg-white rounded-t-2xl max-h-[85vh] flex flex-col bottom-sheet hidden-sheet shadow-2xl relative overflow-hidden">
+                
+                <!-- 彈窗頂部標題區 -->
+                <div class="p-4 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl font-bold text-textDark">4.61</span>
+                            <div class="flex text-amber-400 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-textMuted">(36)</span>
+                        </div>
+                        <button class="text-[10px] text-textLight flex items-center space-x-0.5 mt-0.5 hover:underline">
+                            <span>評論政策</span>
+                            <i class="fa-regular fa-circle-question text-[9px]"></i>
+                        </button>
+                    </div>
+                    <button onclick="closeReviewModal()" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- 篩選列 -->
+                <div class="px-4 py-2 border-b border-gray-100 flex items-center justify-between text-xs text-textDark bg-white sticky top-[65px] z-10">
+                    <div class="flex items-center space-x-3">
+                        <button class="flex items-center font-bold space-x-1">
+                            <span>推薦</span>
+                            <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                        </button>
+                        <button class="flex items-center text-textMuted space-x-1">
+                            <span>顏色/尺寸</span>
+                            <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button class="flex items-center space-x-1 text-textMuted">
+                            <span>圖片</span>
+                            <i class="fa-regular fa-image text-xs"></i>
+                        </button>
+                        <span class="text-gray-300">|</span>
+                        <button class="flex items-center space-x-1 text-textMuted">
+                            <span>篩選</span>
+                            <i class="fa-solid fa-sliders text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 熱門標籤橫向滑動區 -->
+                <div class="px-4 py-2.5 bg-white border-b border-gray-100 flex space-x-2 overflow-x-auto no-scrollbar flex-shrink-0 text-xs">
+                    <button class="bg-gray-100 text-textDark px-3 py-1.5 rounded-md flex-shrink-0 font-medium">方便攜帶 (2)</button>
+                    <button class="bg-gray-100 text-textDark px-3 py-1.5 rounded-md flex-shrink-0 font-medium">網球 (1)</button>
+                    <button class="bg-gray-100 text-textDark px-3 py-1.5 rounded-md flex-shrink-0 font-medium">日常使用 (1)</button>
+                    <button class="bg-gray-100 text-textDark px-3 py-1.5 rounded-md flex-shrink-0 font-medium">華麗的 (1)</button>
+                    <button class="bg-gray-100 text-textDark px-3 py-1.5 rounded-md flex-shrink-0 font-medium flex items-center space-x-1">
+                        <span>輕盈 (3)</span>
+                        <i class="fa-solid fa-chevron-down text-[8px]"></i>
+                    </button>
+                </div>
+
+                <!-- 評價清單滾動區 -->
+                <div class="p-4 space-y-5 overflow-y-auto flex-1 no-scrollbar pb-24">
+                    
+                    <!-- 評價 1 -->
+                    <div class="space-y-2 border-b border-gray-100 pb-4">
+                        <div class="flex items-center justify-between text-xs">
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold text-textDark">s***8</span>
+                                <div class="flex text-amber-400 text-[10px]">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <span class="text-textLight text-[11px]">八月 27, 2026</span>
+                        </div>
+                        <div class="text-[11px] text-textMuted flex items-center space-x-1">
+                            <span>顏色: 黑色</span>
+                            <span>|</span>
+                            <button class="text-textDark font-medium hover:underline flex items-center space-x-0.5">
+                                <i class="fa-solid fa-cart-shopping text-[10px]"></i>
+                                <span>購買相同款式</span>
+                                <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs font-semibold text-textDark">產品無誤，比我想像中的還要大</p>
+                        <div>
+                            <span class="bg-gray-100 text-textMuted text-[10px] px-1.5 py-0.5 rounded">翻譯</span>
+                        </div>
+                        <!-- 評價實拍圖片 -->
+                        <div class="w-32 h-32 rounded-lg overflow-hidden border border-gray-100 bg-gray-50 mt-2">
+                            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&auto=format&fit=crop&q=80" alt="Review Image" class="w-full h-full object-cover">
+                        </div>
+                        <!-- 按讚數 -->
+                        <div class="flex items-center justify-end space-x-3 text-xs text-textMuted pt-1">
+                            <button onclick="toggleHelpful(this)" class="flex items-center space-x-1 hover:text-black">
+                                <i class="fa-regular fa-thumbs-up"></i>
+                                <span>有幫助 (9)</span>
+                            </button>
+                            <button class="hover:text-black">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 評價 2 -->
+                    <div class="space-y-2 border-b border-gray-100 pb-4">
+                        <div class="flex items-center justify-between text-xs">
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold text-textDark">l***2</span>
+                                <div class="flex text-amber-400 text-[10px]">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <span class="text-textLight text-[11px]">九月 9, 2026</span>
+                        </div>
+                        <div class="text-[11px] text-textMuted flex items-center space-x-1">
+                            <span>顏色: 黑色</span>
+                            <span>|</span>
+                            <button class="text-textDark font-medium hover:underline flex items-center space-x-0.5">
+                                <i class="fa-solid fa-cart-shopping text-[10px]"></i>
+                                <span>購買相同款式</span>
+                                <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs font-semibold text-textDark">包包的空間蠻大的，很喜歡，有機會會再回購</p>
+                        <div>
+                            <span class="bg-gray-100 text-textMuted text-[10px] px-1.5 py-0.5 rounded">翻譯</span>
+                        </div>
+                        <!-- 評價實拍圖片 -->
+                        <div class="w-32 h-32 rounded-lg overflow-hidden border border-gray-100 bg-gray-50 mt-2">
+                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=400&auto=format&fit=crop&q=80" alt="Review Image 2" class="w-full h-full object-cover">
+                        </div>
+                        <!-- 按讚數 -->
+                        <div class="flex items-center justify-end space-x-3 text-xs text-textMuted pt-1">
+                            <button onclick="toggleHelpful(this)" class="flex items-center space-x-1 hover:text-black">
+                                <i class="fa-regular fa-thumbs-up"></i>
+                                <span>有幫助 (5)</span>
+                            </button>
+                            <button class="hover:text-black">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 彈窗底部固定結帳/加入購物車按鈕 -->
+                <div class="absolute bottom-0 inset-x-0 bg-white border-t border-gray-200 p-2.5 flex items-center space-x-2 z-20">
+                    <button id="modal-wishlist-btn" onclick="toggleWishlist()" class="p-2 text-gray-700 hover:text-black">
+                        <i class="fa-regular fa-heart text-xl"></i>
+                    </button>
+                    <button onclick="addToCart()" class="flex-1 bg-black text-white font-bold text-xs py-3 rounded-md hover:bg-gray-800 transition active:scale-98">
+                        現折 35% 最後一天！添加到購物車
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 13. 交貨 (物流資訊) 彈窗 (Delivery Bottom Sheet Modal) -->
+        <div id="delivery-modal-backdrop" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity duration-300 opacity-0 flex justify-center items-end" onclick="closeDeliveryModal()">
+            <!-- 彈窗內容本體 -->
+            <div id="delivery-modal" onclick="event.stopPropagation()" class="w-full max-w-md bg-white rounded-t-2xl max-h-[85vh] flex flex-col bottom-sheet hidden-sheet shadow-2xl relative overflow-hidden">
+                
+                <!-- 標題列 -->
+                <div class="p-4 border-b border-gray-100 flex items-center justify-between relative bg-white">
+                    <h3 class="text-base font-bold text-textDark w-full text-center">交貨</h3>
+                    <button onclick="closeDeliveryModal()" class="absolute right-4 top-4 text-gray-500 hover:text-black">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- 內容區域 -->
+                <div class="p-4 space-y-4 overflow-y-auto">
+                    <!-- 配送地址 -->
+                    <div class="flex items-center justify-between text-xs font-medium text-textDark pb-1">
+                        <div>
+                            <span class="text-textMuted">配送到: </span>
+                            <span class="font-bold">蘆洲區</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-[10px]"></i>
+                    </div>
+
+                    <!-- 運費與送達時間表格/卡片 -->
+                    <div class="border border-gray-100 rounded-lg overflow-hidden bg-gray-50/50 text-xs">
+                        <div class="grid grid-cols-2 bg-gray-50 border-b border-gray-100 p-2.5 font-bold text-textDark">
+                            <div>運送與費用</div>
+                            <div>預估送達時間</div>
+                        </div>
+
+                        <!-- 超商取貨 -->
+                        <div class="grid grid-cols-2 border-b border-gray-100 p-3 items-center bg-white">
+                            <div class="space-y-1">
+                                <div class="flex items-center space-x-1 font-bold text-textDark">
+                                    <i class="fa-solid fa-leaf text-emerald-500 text-xs"></i>
+                                    <span>超商取貨</span>
+                                </div>
+                                <div class="text-[11px] text-textMuted space-y-0.5">
+                                    <p>• <span class="text-emerald-600 font-bold">免費</span> (訂單金額 ≥ NT$299)</p>
+                                    <p>• <span class="font-bold">NT$50</span> (訂單 &lt; NT$299)</p>
+                                </div>
+                            </div>
+                            <div class="font-bold text-textDark pl-2">
+                                3-6 個工作天
+                            </div>
+                        </div>
+
+                        <!-- 宅配到府 -->
+                        <div class="grid grid-cols-2 p-3 items-center bg-white">
+                            <div class="space-y-1">
+                                <div class="font-bold text-textDark">
+                                    宅配到府
+                                </div>
+                                <div class="text-[11px] text-textMuted space-y-0.5">
+                                    <p>• <span class="text-emerald-600 font-bold">免費</span> (訂單金額 ≥ NT$299)</p>
+                                    <p>• <span class="font-bold">NT$60</span> (訂單 &lt; NT$299)</p>
+                                </div>
+                            </div>
+                            <div class="font-bold text-textDark pl-2">
+                                3-7 個工作天
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 物流政策 -->
+                    <div class="pt-2 space-y-1">
+                        <div class="font-bold text-xs text-textDark">物流政策</div>
+                        <a href="#" class="text-xs text-blue-500 hover:underline inline-block">了解更多</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+<script src="app.js"></script>
+</body>
+</html>

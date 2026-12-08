@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHEIN 搜尋頁面</title>
+    
+    <!-- Third-party Styles & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sheinRed: '#E06D75',
+                        sheinDarkRed: '#C8575F',
+                        brandRed: '#E87A7A',
+                        bgGray: '#F7F7F7',
+                        textDark: '#222222',
+                        textMuted: '#666666',
+                        textLight: '#999999'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ================================================================= -->
+    <!-- [CSS Section: style.css] -->
+    <!-- ================================================================= -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f4f4f4;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Smooth tag animations */
+        .chip-tag {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .chip-tag:active {
+            transform: scale(0.95);
+        }
+
+        /* Toast Popup Notification */
+        #toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-[#f4f4f4] min-h-screen">
+
+    <!-- ================================================================= -->
+    <!-- [HTML Section: index.html] -->
+    <!-- Main Mobile Container (Centered on desktop, full width on mobile) -->
+    <!-- ================================================================= -->
+    <div class="w-full max-w-md mx-auto bg-white min-h-screen relative shadow-lg flex flex-col">
+
+        <!-- 1. Top Header Bar (Back, Search Bar, Camera, Submit, Cart) -->
+        <header class="bg-white sticky top-0 z-40 px-3 py-2.5 border-b border-gray-100 flex items-center space-x-2 shadow-xs">
+            
+            <!-- Back Button -->
+            <button onclick="goBack()" class="p-1.5 text-gray-700 hover:text-black transition" aria-label="返回">
+                <i class="fa-solid fa-chevron-left text-lg"></i>
+            </button>
+
+            <!-- Search Bar Wrapper -->
+            <div class="flex-1 bg-gray-100 rounded-full pl-3 pr-1 py-1 flex items-center justify-between focus-within:ring-2 focus-within:ring-[#e06d75]/50 transition">
+                <div class="flex items-center space-x-2 flex-1 mr-1">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        value="兩用後背包" 
+                        placeholder="搜尋商品、品牌..." 
+                        oninput="handleInputChange()"
+                        onkeydown="handleKeyPress(event)"
+                        class="w-full bg-transparent text-xs text-textDark focus:outline-none font-medium placeholder-gray-400"
+                    >
+                    <!-- Clear Input Button (x) -->
+                    <button id="clear-input-btn" onclick="clearInput()" class="text-gray-400 hover:text-gray-600 transition p-0.5" aria-label="清除文字">
+                        <i class="fa-solid fa-circle-xmark text-xs"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center space-x-1.5">
+                    <!-- Visual Camera Search Icon -->
+                    <button onclick="triggerCameraSearch()" class="text-gray-500 hover:text-gray-700 p-1 transition" aria-label="圖片搜尋">
+                        <i class="fa-solid fa-camera text-sm"></i>
+                    </button>
+                    
+                    <!-- Search Submit Button -->
+                    <button onclick="submitSearch()" class="bg-[#e06d75] hover:bg-sheinDarkRed text-white w-7 h-7 rounded-full flex items-center justify-center transition active:scale-95 shadow-sm" aria-label="確認搜尋">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cart Icon with 99+ Badge -->
+            <button onclick="openCart()" class="p-1.5 relative text-gray-700 hover:text-black transition" aria-label="購物車">
+                <i class="fa-solid fa-cart-shopping text-xl"></i>
+                <span class="absolute top-0 -right-1 bg-[#e06d75] text-white text-[8px] font-extrabold px-1 rounded-full border border-white">99+</span>
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-4 space-y-6">
+
+            <!-- 2. Search History Section ("歷史搜尋") -->
+            <section id="history-section" class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-textDark flex items-center space-x-1">
+                        <span>歷史搜尋</span>
+                    </h2>
+                    <!-- Delete History Icon -->
+                    <button onclick="clearHistory()" class="text-gray-400 hover:text-rose-500 transition p-1" aria-label="刪除歷史">
+                        <i class="fa-regular fa-trash-can text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- History Chips Container -->
+                <div id="history-chips" class="flex flex-wrap gap-2 text-xs">
+                    <button onclick="selectTag('後背包')" class="chip-tag bg-gray-100 hover:bg-gray-200 text-textDark px-3 py-1.5 rounded-full">後背包</button>
+                    <button onclick="selectTag('星空')" class="chip-tag bg-gray-100 hover:bg-gray-200 text-textDark px-3 py-1.5 rounded-full">星空</button>
+                    <button onclick="selectTag('長袖套頭衫 女生')" class="chip-tag bg-gray-100 hover:bg-gray-200 text-textDark px-3 py-1.5 rounded-full">長袖套頭衫 女生</button>
+                    <button onclick="selectTag('夾克')" class="chip-tag bg-gray-100 hover:bg-gray-200 text-textDark px-3 py-1.5 rounded-full">夾克</button>
+                    <button onclick="selectTag('兩用後背包')" class="chip-tag bg-gray-100 hover:bg-gray-200 text-textDark px-3 py-1.5 rounded-full">兩用後背包</button>
+                    <button onclick="selectTag('短袖')" class="chip-tag bg-gray-100 hover:bg-gray-200 text-textDark px-3 py-1.5 rounded-full">短袖</button>
+                    <button onclick="selectTag('男')" class="chip-tag bg-gray-100 hover:bg-gray-200 text-textDark px-3 py-1.5 rounded-full">男</button>
+                </div>
+
+                <!-- Empty State Message (Initially Hidden) -->
+                <div id="history-empty" class="hidden text-xs text-textLight py-2 flex items-center justify-between">
+                    <span>暫無搜尋歷史紀錄</span>
+                    <button onclick="restoreHistory()" class="text-[#e06d75] underline hover:text-sheinDarkRed font-medium">復原預設</button>
+                </div>
+            </section>
+
+            <!-- 3. Hot Search Section ("熱搜榜") -->
+            <section class="space-y-3 pt-2">
+                <div class="flex items-center space-x-1.5">
+                    <i class="fa-solid fa-fire text-[#e06d75] text-sm"></i>
+                    <h2 class="text-sm font-bold text-textDark">熱搜榜</h2>
+                </div>
+
+                <!-- 2-Column Ranked List (1 to 10) -->
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3.5 text-xs">
+                    
+                    <!-- Rank 1 -->
+                    <div onclick="selectTag('針織衫')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-[#e06d75] text-sm">1</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">針織衫</span>
+                    </div>
+
+                    <!-- Rank 2 -->
+                    <div onclick="selectTag('夾克')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-[#e06d75] text-sm">2</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">夾克</span>
+                    </div>
+
+                    <!-- Rank 3 -->
+                    <div onclick="selectTag('後背包')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-[#e06d75] text-sm">3</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">後背包</span>
+                    </div>
+
+                    <!-- Rank 4 -->
+                    <div onclick="selectTag('外套 女')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-gray-400 text-xs">4</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">外套 女</span>
+                    </div>
+
+                    <!-- Rank 5 -->
+                    <div onclick="selectTag('洋裝')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-gray-400 text-xs">5</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">洋裝</span>
+                    </div>
+
+                    <!-- Rank 6 -->
+                    <div onclick="selectTag('帽t 女')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-gray-400 text-xs">6</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">帽t 女</span>
+                    </div>
+
+                    <!-- Rank 7 -->
+                    <div onclick="selectTag('長袖門襟')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-gray-400 text-xs">7</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">長袖門襟</span>
+                    </div>
+
+                    <!-- Rank 8 -->
+                    <div onclick="selectTag('上衣 女')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-gray-400 text-xs">8</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">上衣 女</span>
+                    </div>
+
+                    <!-- Rank 9 -->
+                    <div onclick="selectTag('大學t 女')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-gray-400 text-xs">9</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">大學t 女</span>
+                    </div>
+
+                    <!-- Rank 10 -->
+                    <div onclick="selectTag('手提包')" class="flex items-center space-x-2.5 cursor-pointer group">
+                        <span class="w-4 text-center font-bold text-gray-400 text-xs">10</span>
+                        <span class="text-textDark font-medium group-hover:text-[#e06d75] transition truncate">手提包</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 4. Discover Categories / Quick Recommendations -->
+            <section class="space-y-3 pt-2">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-textDark">探索熱門分類</h2>
+                    <span class="text-[11px] text-textLight">實時更新</span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 text-center text-xs">
+                    <div onclick="selectTag('女裝包包')" class="bg-gray-50 hover:bg-rose-50 p-2.5 rounded-xl border border-gray-100 cursor-pointer transition flex flex-col items-center space-y-1">
+                        <i class="fa-solid fa-bag-shopping text-rose-400 text-base"></i>
+                        <span class="text-textDark text-[11px] font-medium">女包熱銷</span>
+                    </div>
+                    <div onclick="selectTag('秋冬外套')" class="bg-gray-50 hover:bg-rose-50 p-2.5 rounded-xl border border-gray-100 cursor-pointer transition flex flex-col items-center space-y-1">
+                        <i class="fa-solid fa-shirt text-amber-400 text-base"></i>
+                        <span class="text-textDark text-[11px] font-medium">秋冬上衣</span>
+                    </div>
+                    <div onclick="selectTag('鞋款配飾')" class="bg-gray-50 hover:bg-rose-50 p-2.5 rounded-xl border border-gray-100 cursor-pointer transition flex flex-col items-center space-y-1">
+                        <i class="fa-solid fa-shoe-prints text-indigo-400 text-base"></i>
+                        <span class="text-textDark text-[11px] font-medium">鞋款配飾</span>
+                    </div>
+                    <div onclick="selectTag('美妝保養')" class="bg-gray-50 hover:bg-rose-50 p-2.5 rounded-xl border border-gray-100 cursor-pointer transition flex flex-col items-center space-y-1">
+                        <i class="fa-solid fa-wand-magic-sparkles text-pink-400 text-base"></i>
+                        <span class="text-textDark text-[11px] font-medium">美妝保養</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Toast Notification Container -->
+        <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-gray-900/90 text-white text-xs px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none z-50 flex items-center space-x-1.5">
+            <i id="toast-icon" class="fa-solid fa-check-circle text-rose-400"></i>
+            <span id="toast-msg">已帶入關鍵字</span>
+        </div>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- [JavaScript Section: app.js] -->
+    <!-- ================================================================= -->
+    <script>
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('clear-input-btn');
+        const historyChips = document.getElementById('history-chips');
+        const historyEmpty = document.getElementById('history-empty');
+
+        // Check initial input state
+        handleInputChange();
+
+        // Input change detection for clear button visibility
+        function handleInputChange() {
+            if (searchInput.value.trim().length > 0) {
+                clearBtn.style.opacity = '1';
+                clearBtn.style.pointerEvents = 'auto';
+            } else {
+                clearBtn.style.opacity = '0';
+                clearBtn.style.pointerEvents = 'none';
+            }
+        }
+
+        // Clear input field text
+        function clearInput() {
+            searchInput.value = '';
+            searchInput.focus();
+            handleInputChange();
+        }
+
+        // Tag or Hot Search Click
+        function selectTag(term) {
+            searchInput.value = term;
+            handleInputChange();
+            showToast(`已搜尋：「${term}」`);
+        }
+
+        // Enter key press in search bar
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                submitSearch();
+            }
+        }
+
+        // Submit Search Trigger
+        function submitSearch() {
+            const query = searchInput.value.trim();
+            if (!query) {
+                showToast('請輸入搜尋關鍵字', 'fa-circle-exclamation');
+                return;
+            }
+            showToast(`正在搜尋：「${query}」`);
+        }
+
+        // Clear History
+        function clearHistory() {
+            historyChips.classList.add('hidden');
+            historyEmpty.classList.remove('hidden');
+            showToast('已清空歷史紀錄', 'fa-trash-can');
+        }
+
+        // Restore History
+        function restoreHistory() {
+            historyChips.classList.remove('hidden');
+            historyEmpty.classList.add('hidden');
+            showToast('已復原歷史紀錄', 'fa-rotate-left');
+        }
+
+        // Camera Search Simulation
+        function triggerCameraSearch() {
+            showToast('啟動相機以圖搜圖...', 'fa-camera');
+        }
+
+        // Go Back
+        function goBack() {
+            showToast('返回上一頁');
+        }
+
+        // Open Cart
+        function openCart() {
+            showToast('前往購物車 (99+)');
+        }
+
+        // Custom Toast Notification System (replaces alert)
+        let toastTimeout;
+        function showToast(message, iconClass = 'fa-circle-check') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = `fa-solid ${iconClass} text-rose-400`;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

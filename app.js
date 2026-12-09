@@ -1,607 +1,1126 @@
-// 購物車初始資料集 (依據截圖內容設定)
-        const cartData = [
+// ==========================================
+// 1. 跨頁面共享購物車系統 (localStorage + 預設 10 件不同商店商品)
+// ==========================================
+const CART_STORAGE_KEY = 'shein_sim_cart_v1';
+
+// 預設 10 件來自不同商店的商品資料
+const defaultCartData = [
+    {
+        storeId: "store-1",
+        storeName: "Dazy",
+        items: [
             {
-                storeId: "store-1",
-                storeName: "Dazy",
-                items: [
-                    {
-                        id: 1,
-                        title: "DAZY 女士休闲纯色系带短袖T恤，夏季",
-                        variant: "黄色 / M",
-                        variantColor: "#facc15",
-                        price: 157,
-                        originalPrice: 217,
-                        quantity: 1,
-                        image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=300&auto=format&fit=crop&q=80",
-                        selected: false
-                    },
-                    {
-                        id: 2,
-                        title: "DAZY 女士纯色落肩长袖单排扣休闲衬衫",
-                        variant: "黄色 / M",
-                        variantColor: "#facc15",
-                        price: 169,
-                        originalPrice: 280,
-                        quantity: 1,
-                        image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=300&auto=format&fit=crop&q=80",
-                        selected: false
-                    },
-                    {
-                        id: 3,
-                        title: "DAZY 纯色高腰裙、铅笔裙秋冬半身裙",
-                        variant: "黑色 / XL",
-                        variantColor: "#262626",
-                        price: 158,
-                        originalPrice: 258,
-                        quantity: 1,
-                        image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=300&auto=format&fit=crop&q=80",
-                        selected: false
-                    }
-                ]
-            },
-            {
-                storeId: "store-2",
-                storeName: "FRIFUL Weekend",
-                items: [
-                    {
-                        id: 4,
-                        title: "FRIFUL 女士休闲纯色荷叶边吊带上衣，...",
-                        variant: "白色 / M",
-                        variantColor: "#e5e5e5",
-                        price: 179,
-                        originalPrice: 248,
-                        quantity: 1,
-                        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&auto=format&fit=crop&q=80",
-                        selected: false
-                    }
-                ]
-            },
-            {
-                storeId: "store-3",
-                storeName: "Dazy SPICE",
-                items: [
-                    {
-                        id: 5,
-                        title: "DAZY 女款寬鬆休閒度假風襯衫，夏季新...",
-                        variant: "黄色 / M",
-                        variantColor: "#facc15",
-                        price: 301,
-                        originalPrice: 417,
-                        quantity: 1,
-                        image: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=300&auto=format&fit=crop&q=80",
-                        selected: false
-                    }
-                ]
-            },
-            {
-                storeId: "store-4",
-                storeName: "Soleia",
-                items: [
-                    {
-                        id: 6,
-                        title: "Soleia 長袖不對稱肩針織提花寬鬆開衫...",
-                        variant: "杏色 / S",
-                        variantColor: "#fde68a",
-                        price: 245,
-                        originalPrice: 350,
-                        quantity: 1,
-                        image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=300&auto=format&fit=crop&q=80",
-                        selected: false
-                    }
-                ]
+                id: 1001,
+                title: "DAZY 女士休閒純色系帶短袖T恤，夏季",
+                variant: "黃色 / M",
+                variantColor: "#facc15",
+                price: 157,
+                originalPrice: 217,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=300&auto=format&fit=crop&q=80",
+                selected: true
             }
-        ];
+        ]
+    },
+    {
+        storeId: "store-2",
+        storeName: "FRIFUL Weekend",
+        items: [
+            {
+                id: 1002,
+                title: "FRIFUL 女士休閒純色荷葉邊吊帶上衣",
+                variant: "白色 / M",
+                variantColor: "#e5e5e5",
+                price: 179,
+                originalPrice: 248,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&auto=format&fit=crop&q=80",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-3",
+        storeName: "Dazy SPICE",
+        items: [
+            {
+                id: 1003,
+                title: "DAZY 女款寬鬆休閒度假風襯衫，夏季新款",
+                variant: "黃色 / M",
+                variantColor: "#facc15",
+                price: 301,
+                originalPrice: 417,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=300&auto=format&fit=crop&q=80",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-4",
+        storeName: "Soleia",
+        items: [
+            {
+                id: 1004,
+                title: "Soleia 長袖不對稱肩針織提花寬鬆開衫",
+                variant: "杏色 / S",
+                variantColor: "#fde68a",
+                price: 245,
+                originalPrice: 350,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=300&auto=format&fit=crop&q=80",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-5",
+        storeName: "Anewsta",
+        items: [
+            {
+                id: 1005,
+                title: "Anewsta 復古高腰直筒水洗牛仔長褲",
+                variant: "淺藍色 / M",
+                variantColor: "#93c5fd",
+                price: 420,
+                originalPrice: 590,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=300&auto=format&fit=crop&q=80",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-6",
+        storeName: "Honeyspot",
+        items: [
+            {
+                id: 1006,
+                title: "Honeyspot 韓系簡約針織羅紋短版背心",
+                variant: "奶白色 / S",
+                variantColor: "#f5f5f4",
+                price: 149,
+                originalPrice: 210,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=300&auto=format&fit=crop&q=80",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-7",
+        storeName: "MOD",
+        items: [
+            {
+                id: 1007,
+                title: "SHEIN MOD 法式方領泡泡袖碎花連身裙",
+                variant: "碎花藍 / M",
+                variantColor: "#60a5fa",
+                price: 385,
+                originalPrice: 520,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=300&auto=format&fit=crop&q=80",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-8",
+        storeName: "EZwear",
+        items: [
+            {
+                id: 1008,
+                title: "SHEIN EZwear 街頭風字母印花寬鬆衛衣",
+                variant: "深灰色 / L",
+                variantColor: "#52525b",
+                price: 310,
+                originalPrice: 450,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300&auto=format&fit=crop&q=80",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-9",
+        storeName: "LUNE",
+        items: [
+            {
+                id: 1009,
+                title: "SHEIN LUNE 氣質垂墜感西裝寬褲",
+                variant: "卡其色 / M",
+                variantColor: "#d6d3d1",
+                price: 349,
+                originalPrice: 480,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=300&auto=format&fit=crop&q=80",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-10",
+        storeName: "ICON",
+        items: [
+            {
+                id: 1010,
+                title: "SHEIN ICON Y2K 金属扣復古單肩腋下包",
+                variant: "經典黑 / 均碼",
+                variantColor: "#171717",
+                price: 229,
+                originalPrice: 320,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300&auto=format&fit=crop&q=80",
+                selected: false
+            }
+        ]
+    }
+];
 
-        // 渲染購物車介面
-        function renderCart() {
-            const container = document.getElementById('cart-items-container');
-            container.innerHTML = '';
+// 從 localStorage 讀取購物車資料（若無紀錄則初始化預設 10 件商品）
+function loadCartData() {
+    try {
+        const saved = localStorage.getItem(CART_STORAGE_KEY);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) return parsed;
+        }
+    } catch (e) {
+        console.error('讀取購物車失敗:', e);
+    }
+    saveCartData(defaultCartData);
+    return JSON.parse(JSON.stringify(defaultCartData));
+}
 
-            let totalItemsCount = 0;
+// 儲存購物車資料並同步更新所有頁面上的紅底白字徽章
+function saveCartData(data) {
+    try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+        console.error('儲存購物車失敗:', e);
+    }
+    updateCartBadges(data);
+}
 
-            cartData.forEach(store => {
-                totalItemsCount += store.items.length;
-                
-                const storeSection = document.createElement('div');
-                storeSection.className = 'bg-white rounded-lg p-3 mb-2.5 shadow-sm';
+// 計算購物車內所有商品的真實總件數並更新紅底白字數字
+function updateCartBadges(data = cartData) {
+    const totalQty = data.reduce((sum, store) => {
+        return sum + store.items.reduce((s, item) => s + (Number(item.quantity) || 1), 0);
+    }, 0);
 
-                const isStoreSelected = store.items.length > 0 && store.items.every(i => i.selected);
+    // 更新 product_details_101.html 右上角紅底白字徽章
+    const headerBadge = document.getElementById('header-cart-badge');
+    if (headerBadge) {
+        headerBadge.textContent = totalQty;
+    }
 
-                let storeHtml = `
-                    <div class="flex items-center space-x-2.5 mb-3">
+    // 更新其他頁面的購物車徽章（若有）
+    const genericBadge = document.getElementById('cart-badge');
+    if (genericBadge) {
+        genericBadge.textContent = totalQty;
+    }
+
+    // 更新 old_cart.html 頂部購物車總件數標示
+    const totalCountBadge = document.getElementById('total-count-badge');
+    if (totalCountBadge) {
+        totalCountBadge.textContent = `(${totalQty})`;
+    }
+}
+
+let cartData = loadCartData();
+
+// 渲染購物車介面 (old_cart.html / cart.html)
+function renderCart() {
+    const container = document.getElementById('cart-items-container');
+    updateCartBadges(cartData);
+    if (!container) return; // 非購物車頁面僅更新徽章後直接返回
+
+    container.innerHTML = '';
+
+    // 過濾掉已無商品的空商店
+    const activeStores = cartData.filter(store => store.items && store.items.length > 0);
+
+    activeStores.forEach(store => {
+        const storeSection = document.createElement('div');
+        storeSection.className = 'bg-white rounded-lg p-3 mb-2.5 shadow-sm';
+        const isStoreSelected = store.items.length > 0 && store.items.every(i => i.selected);
+
+        let storeHtml = `
+            <div class="flex items-center space-x-2.5 mb-3">
+                <input type="checkbox" class="custom-checkbox" 
+                    ${isStoreSelected ? 'checked' : ''} 
+                    onchange="toggleStoreSelect('${store.storeId}', this.checked)">
+                <div class="flex items-center font-bold text-sm text-textDark cursor-pointer" onclick="toggleStoreSelect('${store.storeId}', ${!isStoreSelected})">
+                    <i class="fa-solid fa-store mr-1.5 text-xs text-gray-800"></i>
+                    <span class="font-bold text-sm">${store.storeName}</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] ml-1 text-gray-500"></i>
+                </div>
+            </div>
+            <div class="space-y-4">
+        `;
+
+        store.items.forEach(item => {
+            storeHtml += `
+                <div class="flex items-start space-x-2.5">
+                    <div class="pt-7">
                         <input type="checkbox" class="custom-checkbox" 
-                            ${isStoreSelected ? 'checked' : ''} 
-                            onchange="toggleStoreSelect('${store.storeId}', this.checked)">
-                        <div class="flex items-center font-bold text-sm text-textDark cursor-pointer" onclick="toggleStoreSelect('${store.storeId}', ${!isStoreSelected})">
-                            <i class="fa-solid fa-store mr-1.5 text-xs text-gray-800"></i>
-                            <span class="font-bold text-sm">${store.storeName}</span>
-                            <i class="fa-solid fa-chevron-right text-[10px] ml-1 text-gray-500"></i>
+                            ${item.selected ? 'checked' : ''} 
+                            onchange="toggleItemSelect(${item.id}, this.checked)">
+                    </div>
+                    <div class="relative w-20 h-24 flex-shrink-0 bg-gray-100 rounded-sm overflow-hidden">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                        <span class="absolute top-1 left-1 bg-black/20 text-white p-0.5 rounded backdrop-blur-xs flex items-center justify-center w-4 h-4">
+                            <i class="fa-solid fa-rotate text-[9px]"></i>
+                        </span>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between h-24 py-0.5">
+                        <div>
+                            <div class="flex items-start justify-between">
+                                <h3 class="text-xs text-textDark line-clamp-1 pr-1 font-normal">${item.title}</h3>
+                                <button onclick="deleteItem(${item.id})" class="text-gray-600 hover:text-red-500 transition px-1">
+                                    <i class="fa-regular fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                            <div class="inline-flex items-center bg-gray-50 text-textMuted text-[10px] px-1.5 py-0.5 rounded mt-1 cursor-pointer">
+                                <span class="w-2 h-2 rounded-full mr-1 inline-block" style="background-color: ${item.variantColor}"></span>
+                                <span>${item.variant}</span>
+                                <i class="fa-solid fa-chevron-right text-[8px] ml-1 text-gray-400"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <div class="flex items-baseline space-x-0.5">
+                                <span class="text-[10px] font-bold text-brandRed">NT $</span>
+                                <span class="text-lg font-bold text-brandRed leading-none">${item.price}</span>
+                                <span class="text-[10px] text-textLight line-through ml-1">NT $${item.originalPrice}</span>
+                            </div>
+                            <div class="relative inline-block">
+                                <select onchange="updateQuantity(${item.id}, this.value)" class="appearance-none bg-gray-100 text-xs font-medium pl-2.5 pr-5 py-0.5 rounded text-textDark border-none focus:outline-none cursor-pointer">
+                                    ${[1,2,3,4,5,6,7,8,9,10].map(qty => `<option value="${qty}" ${item.quantity === qty ? 'selected' : ''}>${qty}</option>`).join('')}
+                                </select>
+                                <i class="fa-solid fa-chevron-down text-[8px] text-gray-600 absolute right-1.5 top-2 pointer-events-none"></i>
+                            </div>
                         </div>
                     </div>
-                    <div class="space-y-4">
-                `;
+                </div>
+            `;
+        });
 
-                store.items.forEach(item => {
-                    storeHtml += `
-                        <div class="flex items-start space-x-2.5">
-                            <div class="pt-7">
-                                <input type="checkbox" class="custom-checkbox" 
-                                    ${item.selected ? 'checked' : ''} 
-                                    onchange="toggleItemSelect(${item.id}, this.checked)">
-                            </div>
+        storeHtml += `</div>`;
+        storeSection.innerHTML = storeHtml;
+        container.appendChild(storeSection);
+    });
 
-                            <div class="relative w-20 h-24 flex-shrink-0 bg-gray-100 rounded-sm overflow-hidden">
-                                <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
-                                <span class="absolute top-1 left-1 bg-black/20 text-white p-0.5 rounded backdrop-blur-xs flex items-center justify-center w-4 h-4">
-                                    <i class="fa-solid fa-rotate text-[9px]"></i>
-                                </span>
-                            </div>
+    const allItems = getAllItems();
+    const allSelected = allItems.length > 0 && allItems.every(i => i.selected);
+    const selectAllTop = document.getElementById('select-all-top');
+    if (selectAllTop) selectAllTop.checked = allSelected;
 
-                            <div class="flex-1 min-w-0 flex flex-col justify-between h-24 py-0.5">
-                                <div>
-                                    <div class="flex items-start justify-between">
-                                        <h3 class="text-xs text-textDark line-clamp-1 pr-1 font-normal">${item.title}</h3>
-                                        <button onclick="deleteItem(${item.id})" class="text-gray-600 hover:text-red-500 transition px-1">
-                                            <i class="fa-regular fa-trash-can text-xs"></i>
-                                        </button>
-                                    </div>
-                                    
-                                    <div class="inline-flex items-center bg-gray-50 text-textMuted text-[10px] px-1.5 py-0.5 rounded mt-1 cursor-pointer">
-                                        <span class="w-2 h-2 rounded-full mr-1 inline-block" style="background-color: ${item.variantColor}"></span>
-                                        <span>${item.variant}</span>
-                                        <i class="fa-solid fa-chevron-right text-[8px] ml-1 text-gray-400"></i>
-                                    </div>
-                                </div>
+    updateTotals();
+}
 
-                                <div class="flex items-baseline justify-between">
-                                    <div class="flex items-baseline space-x-0.5">
-                                        <span class="text-[10px] font-bold text-brandRed">NT $</span>
-                                        <span class="text-lg font-bold text-brandRed leading-none">${item.price}</span>
-                                        <span class="text-[10px] text-textLight line-through ml-1">NT $${item.originalPrice}</span>
-                                    </div>
+function getAllItems() {
+    return cartData.flatMap(s => s.items);
+}
 
-                                    <div class="relative inline-block">
-                                        <select onchange="updateQuantity(${item.id}, this.value)" class="appearance-none bg-gray-100 text-xs font-medium pl-2.5 pr-5 py-0.5 rounded text-textDark border-none focus:outline-none cursor-pointer">
-                                            ${[1,2,3,4,5,6,7,8,9,10].map(qty => `<option value="${qty}" ${item.quantity === qty ? 'selected' : ''}>${qty}</option>`).join('')}
-                                        </select>
-                                        <i class="fa-solid fa-chevron-down text-[8px] text-gray-600 absolute right-1.5 top-2 pointer-events-none"></i>
-                                    </div>
-                                </div>
-                            </div>
+function toggleSelectAll(checked) {
+    cartData.forEach(store => store.items.forEach(item => item.selected = checked));
+    saveCartData(cartData);
+    renderCart();
+}
+
+function toggleStoreSelect(storeId, checked) {
+    const store = cartData.find(s => s.storeId === storeId);
+    if (store) store.items.forEach(item => item.selected = checked);
+    saveCartData(cartData);
+    renderCart();
+}
+
+function toggleItemSelect(itemId, checked) {
+    const item = getAllItems().find(i => i.id === itemId);
+    if (item) item.selected = checked;
+    saveCartData(cartData);
+    renderCart();
+}
+
+function updateQuantity(itemId, newQty) {
+    const item = getAllItems().find(i => i.id === itemId);
+    if (item) item.quantity = parseInt(newQty);
+    saveCartData(cartData);
+    updateTotals();
+}
+
+function deleteItem(itemId) {
+    cartData.forEach(store => store.items = store.items.filter(i => i.id !== itemId));
+    cartData = cartData.filter(store => store.items.length > 0);
+    saveCartData(cartData);
+    renderCart();
+}
+
+function updateTotals() {
+    let totalAmount = 0;
+    getAllItems().forEach(item => {
+        if (item.selected) totalAmount += item.price * item.quantity;
+    });
+    const grandTotal = document.getElementById('grand-total');
+    if (grandTotal) grandTotal.textContent = totalAmount.toLocaleString();
+}
+
+function changeAddress() {
+    const addrEl = document.getElementById('address-text');
+    if (!addrEl) return;
+    const newAddr = prompt("請輸入新的配送地址：", addrEl.textContent);
+    if (newAddr && newAddr.trim() !== "") addrEl.textContent = newAddr.trim();
+}
+
+function checkout() {
+    const selectedItems = getAllItems().filter(i => i.selected);
+    if (selectedItems.length === 0) {
+        alert("請先勾選要結帳的商品！");
+        return;
+    }
+    const total = document.getElementById('grand-total')?.textContent || '0';
+    alert(`已選擇 ${selectedItems.length} 項商品，總計 NT$ ${total}。正在進入結帳頁面...`);
+}
+
+function showOptionsModal() {
+    alert("編輯購物車選單");
+}
+
+// ==========================================
+// 2. 商品詳情頁交互邏輯 (product_details_101.html)
+// ==========================================
+// 各顏色對應的完整照片集（依據 img/coat/coat01/ 實際檔案設定）
+const colorImageGalleries = {
+    '黑色': [
+        'img/coat/coat01/101-black01.png',
+        'img/coat/coat01/101-black02.png',
+        'img/coat/coat01/101-black03.png',
+        'img/coat/coat01/101-black04.png',
+        'img/coat/coat01/101-black05.png',
+        'img/coat/coat01/101-black06.png',
+        'img/coat/coat01/101-black07.png'
+    ],
+    '棕色': [
+        'img/coat/coat01/101-brown01.png',
+        'img/coat/coat01/101-brown02.png',
+        'img/coat/coat01/101-brown03.png',
+        'img/coat/coat01/101-brown04.png',
+        'img/coat/coat01/101-brown05.png',
+        'img/coat/coat01/101-brown06.png',
+        'img/coat/coat01/101-brown07.png'
+    ],
+    '灰色': [
+        'img/coat/coat01/101-gray01.webp',
+        'img/coat/coat01/101-gray02.avif',
+        'img/coat/coat01/101-gray03.avif',
+        'img/coat/coat01/101-gray04.avif',
+        'img/coat/coat01/101-gray05.avif',
+        'img/coat/coat01/101-gray06.avif',
+        'img/coat/coat01/101-gray07.avif',
+        'img/coat/coat01/101-gray08.avif'
+    ],
+    '紅色': [
+        'img/coat/coat01/101-red01.png',
+        'img/coat/coat01/101-red02.png',
+        'img/coat/coat01/101-red03.png',
+        'img/coat/coat01/101-red04.png',
+        'img/coat/coat01/101-red05.png',
+        'img/coat/coat01/101-red06.png',
+        'img/coat/coat01/101-red07.png'
+    ]
+};
+
+// 輪播圖滑動頁碼更新（自動依據目前顏色的總張數顯示分母，例如 1/7 或 1/8）
+function updateCarouselPage(container) {
+    const width = container.offsetWidth;
+    const indicator = document.getElementById('carousel-page-indicator');
+    const totalSlides = container.children.length || 8;
+    if (width > 0 && indicator) {
+        const currentPage = Math.round(container.scrollLeft / width) + 1;
+        indicator.textContent = `${currentPage}/${totalSlides}`;
+    }
+}
+
+// 選擇顏色邏輯（整組替換該顏色的完整照片集）
+function selectColor(element, colorName, fallbackImageUrl) {
+    document.querySelectorAll('.color-option').forEach(el => el.classList.remove('active'));
+    element.classList.add('active');
+
+    const colorText = document.getElementById('selected-color-text');
+    if (colorText) colorText.textContent = colorName;
+
+    const carousel = document.getElementById('image-carousel');
+    const gallery = colorImageGalleries[colorName] || (fallbackImageUrl ? [fallbackImageUrl] : []);
+
+    if (carousel && gallery.length > 0) {
+        carousel.innerHTML = gallery.map((src, index) => `
+            <div class="w-full h-full flex-shrink-0 snap-center">
+                <img ${index === 0 ? 'id="main-product-img"' : ''} src="${src}" alt="Manfinity EMRG ${colorName}外套 ${index + 1}" class="w-full h-full object-cover">
+            </div>
+        `).join('');
+
+        // 切換顏色時捲動回第 1 張並更新頁碼標示
+        carousel.scrollLeft = 0;
+        const indicator = document.getElementById('carousel-page-indicator');
+        if (indicator) {
+            indicator.textContent = `1/${gallery.length}`;
+        }
+    }
+}
+
+function openDeliveryModal() {
+    const backdrop = document.getElementById('delivery-modal-backdrop');
+    const sheet = document.getElementById('delivery-modal');
+    if (!backdrop || !sheet) return;
+    backdrop.classList.remove('hidden');
+    setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('hidden-sheet');
+    }, 10);
+    document.body.style.overflow = 'hidden';
+}
+
+function closeDeliveryModal() {
+    const backdrop = document.getElementById('delivery-modal-backdrop');
+    const sheet = document.getElementById('delivery-modal');
+    if (!backdrop || !sheet) return;
+    sheet.classList.add('hidden-sheet');
+    backdrop.classList.add('opacity-0');
+    setTimeout(() => {
+        backdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+    }, 300);
+}
+
+function openReviewModal(filterType) {
+    const backdrop = document.getElementById('review-modal-backdrop');
+    const sheet = document.getElementById('review-modal');
+    if (!backdrop || !sheet) return;
+
+    if (filterType) {
+        const targetBtn = document.querySelector(`.review-filter-btn[onclick*="'${filterType}'"]`);
+        if (targetBtn) filterReviews(filterType, targetBtn);
+    }
+
+    backdrop.classList.remove('hidden');
+    setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('hidden-sheet');
+    }, 10);
+    document.body.style.overflow = 'hidden';
+}
+
+function closeReviewModal() {
+    const backdrop = document.getElementById('review-modal-backdrop');
+    const sheet = document.getElementById('review-modal');
+    if (!backdrop || !sheet) return;
+    sheet.classList.add('hidden-sheet');
+    backdrop.classList.add('opacity-0');
+    setTimeout(() => {
+        backdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+    }, 300);
+}
+
+// 開啟商品「描述」規格彈窗（並同步顯示當前選取的顏色）
+function openSpecModal() {
+    const backdrop = document.getElementById('spec-modal-backdrop');
+    const sheet = document.getElementById('spec-modal');
+    if (!backdrop || !sheet) return;
+
+    const currentColor = document.getElementById('selected-color-text')?.textContent.trim();
+    const specColorEl = document.getElementById('spec-modal-color');
+    if (currentColor && specColorEl) {
+        specColorEl.textContent = currentColor;
+    }
+
+    backdrop.classList.remove('hidden');
+    sheet.classList.remove('pointer-events-none');
+    setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+    }, 10);
+    document.body.style.overflow = 'hidden';
+}
+
+// 關閉商品「描述」規格彈窗
+function closeSpecModal() {
+    const backdrop = document.getElementById('spec-modal-backdrop');
+    const sheet = document.getElementById('spec-modal');
+    if (!backdrop || !sheet) return;
+
+    sheet.classList.add('translate-y-full', 'pointer-events-none');
+    backdrop.classList.add('opacity-0');
+    setTimeout(() => {
+        backdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+    }, 300);
+}
+
+// 複製 SKU 或商品編號
+function copySpecCode(code) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+            showToast(`已複製：${code}`, 'fa-check', 'text-emerald-400');
+        });
+    } else {
+        alert(`已複製：${code}`);
+    }
+}
+
+function selectSize(element, sizeName) {
+    document.querySelectorAll('.size-option').forEach(el => el.classList.remove('active'));
+    element.classList.add('active');
+    const sizeText = document.getElementById('selected-size-text');
+    if (sizeText) sizeText.textContent = sizeName;
+}
+
+let isWishlisted = false;
+function toggleWishlist() {
+    isWishlisted = !isWishlisted;
+    const icon = document.getElementById('wishlist-icon');
+    const modalIcon = document.querySelector('#modal-wishlist-btn i');
+    if (isWishlisted) {
+        if (icon) icon.className = 'fa-solid fa-heart text-base text-brandRed';
+        if (modalIcon) modalIcon.className = 'fa-solid fa-heart text-xl text-brandRed';
+    } else {
+        if (icon) icon.className = 'fa-regular fa-heart text-base text-gray-700';
+        if (modalIcon) modalIcon.className = 'fa-regular fa-heart text-xl text-gray-700';
+    }
+}
+
+function toggleHelpful(btn) {
+    btn.classList.toggle('text-black');
+    btn.classList.toggle('font-bold');
+    const icon = btn.querySelector('i');
+    const countSpan = btn.querySelector('.helpful-count');
+    if (icon && countSpan) {
+        let count = parseInt(countSpan.textContent) || 0;
+        if (icon.classList.contains('fa-regular')) {
+            icon.className = 'fa-solid fa-thumbs-up';
+            countSpan.textContent = count + 1;
+        } else {
+            icon.className = 'fa-regular fa-thumbs-up';
+            countSpan.textContent = Math.max(0, count - 1);
+        }
+    }
+}
+
+// ==========================================
+// 3. 買家評價動態載入與星星渲染系統 (reviews_101.json)
+// ==========================================
+let allProductReviews = [];
+let currentReviewFilter = 'all';
+let visibleReviewLimit = 25;
+
+// 根據星等 (1-5) 生成對應數量的實心與空心星星 Icon
+function renderStarIcons(rating) {
+    const score = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+    let starsHtml = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= score) {
+            starsHtml += '<i class="fa-solid fa-star text-amber-400"></i>';
+        } else {
+            starsHtml += '<i class="fa-regular fa-star text-gray-300"></i>';
+        }
+    }
+    return starsHtml;
+}
+
+// 格式化日期 (2026-11-10 -> 2026年11月10日)
+function formatReviewDate(dateStr) {
+    if (!dateStr) return '';
+    const parts = dateStr.split('-');
+    if (parts.length === 3) {
+        return `${parts[0]}年${parseInt(parts[1])}月${parseInt(parts[2])}日`;
+    }
+    return dateStr;
+}
+
+// 開啟/關閉買家實穿照燈箱
+function openLightbox(imgSrc) {
+    const lb = document.getElementById('review-lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    if (lb && lbImg) {
+        lbImg.src = imgSrc;
+        lb.classList.remove('hidden');
+    }
+}
+
+function closeLightbox() {
+    const lb = document.getElementById('review-lightbox');
+    if (lb) lb.classList.add('hidden');
+}
+
+// 載入 reviews_101.json 並初始化評價區塊
+async function initProductReviews() {
+    const previewContainer = document.getElementById('preview-reviews-container');
+    if (!previewContainer) return; // 僅在商品詳情頁執行
+
+    try {
+        const res = await fetch('reviews_101.json');
+        if (!res.ok) throw new Error('無法讀取 reviews_101.json');
+        const rawReviews = await res.json();
+
+        // 一律依照日期由新到舊排序（最新日期在最上方）
+        allProductReviews = rawReviews.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        updateReviewStatistics(allProductReviews);
+        renderPreviewReviews(allProductReviews);
+        renderModalReviews();
+    } catch (err) {
+        console.error('載入評論資料失敗:', err);
+        previewContainer.innerHTML = `<div class="text-xs text-red-500 py-2">無法載入評論檔案 (請確認使用本機伺服器如 Live Server 或部署至 Vercel 檢視)</div>`;
+    }
+}
+
+// 動態計算平均星等、總評論數與合身度比例
+function updateReviewStatistics(reviews) {
+    if (!reviews || reviews.length === 0) return;
+    const total = reviews.length;
+    const sumRating = reviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
+    const avg = (sumRating / total).toFixed(2);
+
+    ['top-avg-rating', 'section-avg-rating', 'modal-avg-rating'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = avg;
+    });
+
+    ['top-review-count', 'section-review-count', 'modal-review-count'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `(${total})`;
+    });
+
+    // 更新合身度進度條
+    let smallCount = 0, trueCount = 0, largeCount = 0;
+    reviews.forEach(r => {
+        if (r.fit === '偏小') smallCount++;
+        else if (r.fit === '偏大') largeCount++;
+        else trueCount++;
+    });
+
+    const smallPct = Math.round((smallCount / total) * 100);
+    const largePct = Math.round((largeCount / total) * 100);
+    const truePct = 100 - smallPct - largePct;
+
+    const setFit = (barId, pctId, val) => {
+        const b = document.getElementById(barId);
+        const p = document.getElementById(pctId);
+        if (b) b.style.width = `${val}%`;
+        if (p) p.textContent = `${val}%`;
+    };
+    setFit('fit-small-bar', 'fit-small-pct', smallPct);
+    setFit('fit-true-bar', 'fit-true-pct', truePct);
+    setFit('fit-large-bar', 'fit-large-pct', largePct);
+
+    // 更新篩選按鈕上的各星等數量
+    const countByStar = (star) => reviews.filter(r => r.rating === star).length;
+    const imgCount = reviews.filter(r => Array.isArray(r.images) && r.images.length > 0).length;
+
+    const imgBtnSpan = document.getElementById('filter-img-count');
+    if (imgBtnSpan) imgBtnSpan.textContent = `有圖 (${imgCount})`;
+
+    const filterBtns = document.querySelectorAll('#review-filter-bar .review-filter-btn');
+    filterBtns.forEach(btn => {
+        const oc = btn.getAttribute('onclick') || '';
+        if (oc.includes("'all'")) btn.textContent = `全部 (${total})`;
+        if (oc.includes("'5'")) btn.textContent = `5★ (${countByStar(5)})`;
+        if (oc.includes("'4'")) btn.textContent = `4★ (${countByStar(4)})`;
+        if (oc.includes("'3'")) btn.textContent = `3★ (${countByStar(3)})`;
+        if (oc.includes("'2'")) btn.textContent = `2★ (${countByStar(2)})`;
+        if (oc.includes("'1'")) btn.textContent = `1★ (${countByStar(1)})`;
+    });
+}
+
+// 渲染主頁第 7 區精選 2 則評論
+function renderPreviewReviews(reviews) {
+    const container = document.getElementById('preview-reviews-container');
+    if (!container) return;
+
+    // 優先挑選有實質內容且有幫助數較高的代表性評論作為首頁預覽
+    const featured = [
+        reviews.find(r => r.id === 'r076') || reviews[0],
+        reviews.find(r => r.id === 'r010') || reviews[1]
+    ].filter(Boolean);
+
+    container.innerHTML = featured.map((rev, idx) => `
+        <div class="text-xs space-y-1 ${idx > 0 ? 'pt-2.5 border-t border-gray-50' : ''}">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-1.5">
+                    <span class="font-bold text-textDark">${rev.user}</span>
+                    <div class="flex space-x-0.5 text-[10px]">
+                        ${renderStarIcons(rev.rating)}
+                    </div>
+                </div>
+                <span class="text-[10px] text-textLight">顏色: ${rev.color} / 尺寸: ${rev.size}</span>
+            </div>
+            <p class="text-textDark leading-relaxed line-clamp-2">${rev.comment}</p>
+            <div class="flex items-center justify-between text-[10px] text-textMuted pt-0.5">
+                <span>${formatReviewDate(rev.date)}</span>
+                <button onclick="toggleHelpful(this)" class="flex items-center space-x-1 hover:text-black">
+                    <i class="fa-regular fa-thumbs-up"></i>
+                    <span>有幫助 (<span class="helpful-count">${rev.helpful}</span>)</span>
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// 篩選評價彈窗列表
+function filterReviews(filterType, btnEl) {
+    currentReviewFilter = filterType;
+    visibleReviewLimit = 25;
+
+    document.querySelectorAll('#review-filter-bar .review-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-black', 'text-white');
+        btn.classList.add('bg-gray-100', 'text-textDark');
+    });
+    if (btnEl) {
+        btnEl.classList.add('bg-black', 'text-white');
+        btnEl.classList.remove('bg-gray-100', 'text-textDark');
+    }
+
+    renderModalReviews();
+    const listEl = document.getElementById('modal-reviews-list');
+    if (listEl) listEl.scrollTop = 0;
+}
+
+function loadMoreModalReviews() {
+    visibleReviewLimit += 30;
+    renderModalReviews();
+}
+
+// 渲染第 12 區評價彈窗清單 (支援每則評論正確的 1-5 星 Icon 與圖片陣列)
+function renderModalReviews() {
+    const listContainer = document.getElementById('modal-reviews-list');
+    if (!listContainer) return;
+
+    let filtered = allProductReviews;
+    if (currentReviewFilter === 'with_images') {
+        filtered = allProductReviews.filter(r => Array.isArray(r.images) && r.images.length > 0);
+    } else if (['1', '2', '3', '4', '5'].includes(currentReviewFilter)) {
+        const targetStar = parseInt(currentReviewFilter);
+        filtered = allProductReviews.filter(r => r.rating === targetStar);
+    }
+
+    if (filtered.length === 0) {
+        listContainer.innerHTML = `<div class="text-center text-xs text-textMuted py-12">目前此篩選條件下尚無評論</div>`;
+        return;
+    }
+
+    const slice = filtered.slice(0, visibleReviewLimit);
+    let html = slice.map(rev => {
+        const hasImages = Array.isArray(rev.images) && rev.images.length > 0;
+        const imagesHtml = hasImages ? `
+            <div class="flex space-x-2 overflow-x-auto no-scrollbar pt-1">
+                ${rev.images.map(imgUrl => `
+                    <div onclick="openLightbox('${imgUrl}')" class="w-24 h-24 rounded-lg overflow-hidden border border-gray-100 bg-gray-50 flex-shrink-0 cursor-pointer">
+                        <img src="${imgUrl}" alt="買家實穿照" class="w-full h-full object-cover hover:scale-105 transition">
+                    </div>
+                `).join('')}
+            </div>
+        ` : '';
+
+        return `
+            <div class="space-y-2 border-b border-gray-100 pb-4">
+                <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center space-x-2">
+                        <span class="font-bold text-textDark">${rev.user}</span>
+                        <div class="flex space-x-0.5 text-[10px]">
+                            ${renderStarIcons(rev.rating)}
                         </div>
-                    `;
-                });
+                    </div>
+                    <span class="text-textLight text-[11px]">${formatReviewDate(rev.date)}</span>
+                </div>
+                
+                <div class="text-[11px] text-textMuted flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span>顏色: ${rev.color}</span>
+                    <span>|</span>
+                    <span>尺寸: ${rev.size}</span>
+                    <span>|</span>
+                    <span>合體度: ${rev.fit}</span>
+                </div>
 
-                storeHtml += `</div>`;
-                storeSection.innerHTML = storeHtml;
-                container.appendChild(storeSection);
-            });
+                ${rev.body ? `<div class="text-[10px] text-textLight bg-gray-50 px-2 py-1 rounded inline-block">${rev.body}</div>` : ''}
 
-            document.getElementById('total-count-badge').textContent = `(${totalItemsCount})`;
+                <p class="text-xs text-textDark leading-relaxed">${rev.comment}</p>
+                
+                ${imagesHtml}
 
-            const allItems = getAllItems();
-            const allSelected = allItems.length > 0 && allItems.every(i => i.selected);
-            document.getElementById('select-all-top').checked = allSelected;
+                <div class="flex items-center justify-between text-[11px] text-textMuted pt-1">
+                    <span class="bg-gray-100 text-textMuted text-[10px] px-1.5 py-0.5 rounded">已翻譯</span>
+                    <button onclick="toggleHelpful(this)" class="flex items-center space-x-1 hover:text-black">
+                        <i class="fa-regular fa-thumbs-up"></i>
+                        <span>有幫助 (<span class="helpful-count">${rev.helpful}</span>)</span>
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
 
-            updateTotals();
-        }
+    if (filtered.length > visibleReviewLimit) {
+        html += `
+            <div class="pt-2 pb-4 text-center">
+                <button onclick="loadMoreModalReviews()" class="bg-gray-100 hover:bg-gray-200 text-textDark text-xs font-bold px-5 py-2.5 rounded-full transition">
+                    載入更多評論 (還有 ${filtered.length - visibleReviewLimit} 則)
+                </button>
+            </div>
+        `;
+    }
 
-        // 取得所有商品的陣列
-        function getAllItems() {
-            return cartData.flatMap(s => s.items);
-        }
+    listContainer.innerHTML = html;
+}
 
-        // 切換「全選」狀態
-        function toggleSelectAll(checked) {
-            cartData.forEach(store => {
-                store.items.forEach(item => {
-                    item.selected = checked;
-                });
-            });
-            renderCart();
-        }
+// ==========================================
+// 4. 其他頁面共用功能 (index.html / search.html)
+// ==========================================
+function toggleHeaderHeart() {
+    const icon = document.getElementById('header-heart-icon');
+    if (!icon) return;
+    if (icon.classList.contains('fa-regular')) {
+        icon.className = 'fa-solid fa-heart text-xl text-rose-500';
+        showToast('已加入我的收藏', 'fa-heart', 'text-rose-500');
+    } else {
+        icon.className = 'fa-regular fa-heart text-xl text-gray-800';
+        showToast('已取消收藏', 'fa-heart-crack', 'text-gray-400');
+    }
+}
 
-        // 切換「單一商家全選」狀態
-        function toggleStoreSelect(storeId, checked) {
-            const store = cartData.find(s => s.storeId === storeId);
-            if (store) {
-                store.items.forEach(item => {
-                    item.selected = checked;
-                });
-            }
-            renderCart();
-        }
+function toggleCardHeart(event, btn) {
+    event.stopPropagation();
+    const icon = btn.querySelector('i');
+    if (!icon) return;
+    if (icon.classList.contains('fa-regular')) {
+        icon.className = 'fa-solid fa-heart text-xs text-[#e06d75] animate-bounce';
+        setTimeout(() => icon.classList.remove('animate-bounce'), 500);
+    } else {
+        icon.className = 'fa-regular fa-heart text-xs text-gray-600';
+    }
+}
 
-        // 切換「單一商品」選取狀態
-        function toggleItemSelect(itemId, checked) {
-            const item = getAllItems().find(i => i.id === itemId);
-            if (item) {
-                item.selected = checked;
-            }
-            renderCart();
-        }
+function selectCategory(selectedBtn) {
+    document.querySelectorAll('.category-tab').forEach(btn => {
+        btn.classList.remove('active', 'text-white', 'font-bold');
+        btn.classList.add('text-rose-100');
+    });
+    selectedBtn.classList.add('active', 'text-white');
+    selectedBtn.classList.remove('text-rose-100');
+}
 
-        // 更新商品數量
-        function updateQuantity(itemId, newQty) {
-            const item = getAllItems().find(i => i.id === itemId);
-            if (item) {
-                item.quantity = parseInt(newQty);
-            }
-            updateTotals();
-        }
+function selectFeedTab(selectedBtn) {
+    document.querySelectorAll('.feed-tab').forEach(btn => {
+        btn.classList.remove('active', 'bg-black', 'text-white');
+        btn.classList.add('bg-white', 'text-textMuted');
+    });
+    selectedBtn.classList.add('active', 'bg-black', 'text-white');
+    selectedBtn.classList.remove('bg-white', 'text-textMuted');
+}
 
-        // 刪除商品
-        function deleteItem(itemId) {
-            cartData.forEach(store => {
-                store.items = store.items.filter(i => i.id !== itemId);
-            });
-            renderCart();
-        }
+function setActiveNav(selectedBtn) {
+    document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('text-[#e06d75]');
+        btn.classList.add('text-textMuted');
+        const span = btn.querySelector('span:last-child');
+        if (span) span.classList.replace('font-bold', 'font-medium');
+    });
+    selectedBtn.classList.add('text-[#e06d75]');
+    selectedBtn.classList.remove('text-textMuted');
+    const activeSpan = selectedBtn.querySelector('span:last-child');
+    if (activeSpan) activeSpan.classList.replace('font-medium', 'font-bold');
+}
 
-        // 計算底部總金額
-        function updateTotals() {
-            let totalAmount = 0;
+let cartCount = 99;
+let isGridView = true;
 
-            getAllItems().forEach(item => {
-                if (item.selected) {
-                    totalAmount += item.price * item.quantity;
-                }
-            });
+function handleInputChange() {
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-input-btn');
+    if (!searchInput || !clearBtn) return;
+    if (searchInput.value.trim().length > 0) {
+        clearBtn.style.opacity = '1';
+        clearBtn.style.pointerEvents = 'auto';
+    } else {
+        clearBtn.style.opacity = '0';
+        clearBtn.style.pointerEvents = 'none';
+    }
+}
 
-            document.getElementById('grand-total').textContent = totalAmount.toLocaleString();
-        }
+function clearInput() {
+    const searchInput = document.getElementById('search-input');
+    if (!searchInput) return;
+    searchInput.value = '';
+    searchInput.focus();
+    handleInputChange();
+    showToast('已清除搜尋內容', 'fa-circle-xmark', 'text-amber-400');
+}
 
-        // 變更配送地址
-        function changeAddress() {
-            const current = document.getElementById('address-text').textContent;
-            const newAddr = prompt("請輸入新的配送地址：", current);
-            if (newAddr && newAddr.trim() !== "") {
-                document.getElementById('address-text').textContent = newAddr.trim();
-            }
-        }
+function handleKeyPress(event) {
+    const searchInput = document.getElementById('search-input');
+    if (event.key === 'Enter' && searchInput) {
+        const query = searchInput.value.trim();
+        if (query) showToast(`正在搜尋：「${query}」`, 'fa-magnifying-glass', 'text-blue-400');
+    }
+}
 
-        // 結帳邏輯
-        function checkout() {
-            const selectedItems = getAllItems().filter(i => i.selected);
-            if (selectedItems.length === 0) {
-                alert("請先勾選要結帳的商品！");
-                return;
-            }
-            const total = document.getElementById('grand-total').textContent;
-            alert(`已選擇 ${selectedItems.length} 項商品，總計 NT$ ${total}。正在進入結帳頁面...`);
-        }
+function toggleLayout() {
+    const productContainer = document.getElementById('product-container');
+    const layoutIcon = document.getElementById('layout-icon');
+    if (!productContainer || !layoutIcon) return;
+    isGridView = !isGridView;
+    if (isGridView) {
+        productContainer.className = 'grid grid-cols-2 gap-2';
+        layoutIcon.className = 'fa-solid fa-border-all text-lg';
+        showToast('已切換為雙欄視圖', 'fa-border-all', 'text-purple-400');
+    } else {
+        productContainer.className = 'grid grid-cols-1 gap-3';
+        layoutIcon.className = 'fa-solid fa-list text-lg';
+        showToast('已切換為單欄大圖視圖', 'fa-list', 'text-purple-400');
+    }
+}
 
-        // 更多選項功能
-        function showOptionsModal() {
-            alert("編輯購物車選單");
-        }
+function addToCart(productName) {
+    const colorEl = document.getElementById('selected-color-text');
+    const sizeEl = document.getElementById('selected-size-text');
 
-        // 頁面載入後自動渲染購物車
-        window.onload = function() {
-            renderCart();
+    // 若在商品詳情頁 (product_details_101.html) 點擊加入購物車
+    if (colorEl && sizeEl) {
+        const selectedColor = colorEl.textContent.trim();
+        const selectedSize = sizeEl.textContent.trim();
+        const variantStr = `${selectedColor} / ${selectedSize}`;
+
+        // 對應顏色圓點色碼與該顏色的首張商品圖
+        const colorHexMap = {
+            '黑色': '#1f2937',
+            '棕色': '#78350f',
+            '灰色': '#9ca3af',
+            '紅色': '#b91c1c'
         };
+        const productImg = (typeof colorImageGalleries !== 'undefined' && colorImageGalleries[selectedColor])
+            ? colorImageGalleries[selectedColor][0]
+            : (document.getElementById('main-product-img')?.src || 'img/coat/coat01/101-gray01.webp');
 
-        // 輪播圖滑動頁碼更新
-        function updateCarouselPage(container) {
-            const width = container.offsetWidth;
-            if (width > 0) {
-                const currentPage = Math.round(container.scrollLeft / width) + 1;
-                document.getElementById('carousel-page-indicator').textContent = `${currentPage}/8`;
-            }
+        // 讀取最新購物車狀態
+        cartData = loadCartData();
+
+        // 尋找或建立「Manfinity EMRG」商店分組
+        let targetStore = cartData.find(s => s.storeId === 'store-manfinity');
+        if (!targetStore) {
+            targetStore = {
+                storeId: 'store-manfinity',
+                storeName: 'Manfinity EMRG',
+                items: []
+            };
+            // 插入在購物車最上方方便受試者看到
+            cartData.unshift(targetStore);
         }
 
-        // 開啟交貨資訊彈窗
-        function openDeliveryModal() {
-            const backdrop = document.getElementById('delivery-modal-backdrop');
-            const sheet = document.getElementById('delivery-modal');
-            backdrop.classList.remove('hidden');
-            setTimeout(() => {
-                backdrop.classList.remove('opacity-0');
-                sheet.classList.remove('hidden-sheet');
-            }, 10);
-            document.body.style.overflow = 'hidden';
-        }
-
-        // 關閉交貨資訊彈窗
-        function closeDeliveryModal() {
-            const backdrop = document.getElementById('delivery-modal-backdrop');
-            const sheet = document.getElementById('delivery-modal');
-            sheet.classList.add('hidden-sheet');
-            backdrop.classList.add('opacity-0');
-            setTimeout(() => {
-                backdrop.classList.add('hidden');
-                document.body.style.overflow = '';
-            }, 300);
-        }
-
-        // 開啟評價彈窗
-        function openReviewModal() {
-            const backdrop = document.getElementById('review-modal-backdrop');
-            const sheet = document.getElementById('review-modal');
-            backdrop.classList.remove('hidden');
-            setTimeout(() => {
-                backdrop.classList.remove('opacity-0');
-                sheet.classList.remove('hidden-sheet');
-            }, 10);
-            document.body.style.overflow = 'hidden';
-        }
-
-        // 關閉評價彈窗
-        function closeReviewModal() {
-            const backdrop = document.getElementById('review-modal-backdrop');
-            const sheet = document.getElementById('review-modal');
-            sheet.classList.add('hidden-sheet');
-            backdrop.classList.add('opacity-0');
-            setTimeout(() => {
-                backdrop.classList.add('hidden');
-                document.body.style.overflow = '';
-            }, 300);
-        }
-
-        // 選擇顏色邏輯
-        function selectColor(element, colorName, imageUrl) {
-            document.querySelectorAll('.color-option').forEach(el => el.classList.remove('active'));
-            element.classList.add('active');
-            document.getElementById('selected-color-text').textContent = colorName;
-            
-            if(imageUrl) {
-                document.getElementById('main-product-img').src = imageUrl;
-                // 切換顏色時自動捲動回第一張圖
-                const carousel = document.getElementById('image-carousel');
-                if(carousel) carousel.scrollLeft = 0;
-            }
-        }
-
-        // 選擇尺寸邏輯
-        function selectSize(element, sizeName) {
-            document.querySelectorAll('.size-option').forEach(el => el.classList.remove('active'));
-            element.classList.add('active');
-            document.getElementById('selected-size-text').textContent = sizeName;
-        }
-
-        // 收藏切換
-        let isWishlisted = false;
-        function toggleWishlist() {
-            isWishlisted = !isWishlisted;
-            const icon = document.getElementById('wishlist-icon');
-            if(isWishlisted) {
-                if(icon) icon.className = 'fa-solid fa-heart text-base text-brandRed';
-            } else {
-                if(icon) icon.className = 'fa-regular fa-heart text-base text-gray-700';
-            }
-        }
-
-        // 評價點贊
-        function toggleHelpful(btn) {
-            btn.classList.toggle('text-black');
-            btn.classList.toggle('font-bold');
-        }
-
-        // 加入購物車通知
-        function addToCart() {
-            const color = document.getElementById('selected-color-text').textContent;
-            const size = document.getElementById('selected-size-text').textContent;
-            alert(`已成功將商品（顏色: ${color}，尺寸: ${size}）加入購物車！`);
-        }
-
-        // Header Heart Button Toggle
-        let isHeaderHearted = false;
-        function toggleHeaderHeart() {
-            isHeaderHearted = !isHeaderHearted;
-            const icon = document.getElementById('header-heart-icon');
-            if (isHeaderHearted) {
-                icon.className = 'fa-solid fa-heart text-xl text-white scale-110 transition';
-            } else {
-                icon.className = 'fa-regular fa-heart text-xl text-white transition';
-            }
-        }
-
-        // Product Card Heart Button Toggle
-        function toggleCardHeart(event, btn) {
-            event.stopPropagation(); // Prevent card navigation click
-            const icon = btn.querySelector('i');
-            if (icon.classList.contains('fa-regular')) {
-                icon.className = 'fa-solid fa-heart text-xs text-[#e06d75] animate-bounce';
-                setTimeout(() => icon.classList.remove('animate-bounce'), 500);
-            } else {
-                icon.className = 'fa-regular fa-heart text-xs text-gray-600';
-            }
-        }
-
-        // Category Tab Switcher
-        function selectCategory(selectedBtn) {
-            document.querySelectorAll('.category-tab').forEach(btn => {
-                btn.classList.remove('active', 'text-white', 'font-bold');
-                btn.classList.add('text-rose-100');
+        // 若購物車內已有相同顏色與尺寸，直接增加數量；否則新增一筆商品
+        const existingItem = targetStore.items.find(i => i.variant === variantStr);
+        if (existingItem) {
+            existingItem.quantity += 1;
+            existingItem.selected = true;
+        } else {
+            targetStore.items.push({
+                id: Date.now(),
+                title: 'Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款',
+                variant: variantStr,
+                variantColor: colorHexMap[selectedColor] || '#9ca3af',
+                price: 486,
+                originalPrice: 780,
+                quantity: 1,
+                image: productImg,
+                selected: true
             });
-            selectedBtn.classList.add('active', 'text-white');
-            selectedBtn.classList.remove('text-rose-100');
         }
 
-        // Feed Tab Switcher
-        function selectFeedTab(selectedBtn) {
-            document.querySelectorAll('.feed-tab').forEach(btn => {
-                btn.classList.remove('active', 'bg-black', 'text-white');
-                btn.classList.add('bg-white', 'text-textMuted');
-            });
-            selectedBtn.classList.add('active', 'bg-black', 'text-white');
-            selectedBtn.classList.remove('bg-white', 'text-textMuted');
-        }
+        // 存入 localStorage 並立刻更新右上角紅底白字數字
+        saveCartData(cartData);
+        alert(`已成功將商品（顏色: ${selectedColor}，尺寸: ${selectedSize}）加入購物車！`);
+        return;
+    }
 
-        // Bottom Navigation Active Switcher
-        function setActiveNav(selectedBtn) {
-            document.querySelectorAll('.nav-item').forEach(btn => {
-                btn.classList.remove('text-[#e06d75]');
-                btn.classList.add('text-textMuted');
-                const span = btn.querySelector('span:last-child');
-                if (span) span.classList.replace('font-bold', 'font-medium');
-            });
-            selectedBtn.classList.add('text-[#e06d75]');
-            selectedBtn.classList.remove('text-textMuted');
-            const activeSpan = selectedBtn.querySelector('span:last-child');
-            if (activeSpan) activeSpan.classList.replace('font-medium', 'font-bold');
-        }
+    // 其他頁面（搜尋頁等）的加入購物車邏輯
+    const floatingBtn = document.getElementById('floating-cart-btn');
+    if (floatingBtn) {
+        floatingBtn.classList.add('scale-110');
+        setTimeout(() => floatingBtn.classList.remove('scale-110'), 200);
+    }
+    showToast('已成功加入購物車！', 'fa-cart-plus', 'text-emerald-400');
+}
 
-         // Global Application State
-        let cartCount = 99;
-        let isGridView = true; // true = 2-column, false = 1-column list
-        let isHeaderFavorited = false;
-
-        const searchInput = document.getElementById('search-input');
-        const clearBtn = document.getElementById('clear-input-btn');
-        const productContainer = document.getElementById('product-container');
-        const layoutIcon = document.getElementById('layout-icon');
-        const cartBadge = document.getElementById('cart-badge');
-
-        // Initialize state
+function filterCategory(categoryName) {
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.value = `灰色外套 ${categoryName}`;
         handleInputChange();
+    }
+    showToast(`已篩選分類：「${categoryName}」`, 'fa-filter', 'text-indigo-400');
+}
 
-        // 1. Search Bar Input logic
-        function handleInputChange() {
-            if (searchInput.value.trim().length > 0) {
-                clearBtn.style.opacity = '1';
-                clearBtn.style.pointerEvents = 'auto';
-            } else {
-                clearBtn.style.opacity = '0';
-                clearBtn.style.pointerEvents = 'none';
-            }
-        }
+function toggleChip(buttonElement, filterName) {
+    buttonElement.classList.toggle('active');
+    const isActive = buttonElement.classList.contains('active');
+    showToast(isActive ? `已套用「${filterName}」篩選` : `已取消「${filterName}」篩選`, isActive ? 'fa-check' : 'fa-xmark', isActive ? 'text-emerald-400' : 'text-gray-400');
+}
 
-        function clearInput() {
-            searchInput.value = '';
-            searchInput.focus();
-            handleInputChange();
-            showToast('已清除搜尋內容', 'fa-circle-xmark', 'text-amber-400');
-        }
+function switchSort(sortType) {
+    const recommendBtn = document.getElementById('sort-recommend');
+    const popularBtn = document.getElementById('sort-popular');
+    const priceBtn = document.getElementById('sort-price');
+    if (!recommendBtn || !popularBtn || !priceBtn) return;
 
-        function handleKeyPress(event) {
-            if (event.key === 'Enter') {
-                const query = searchInput.value.trim();
-                if (query) {
-                    showToast(`正在搜尋：「${query}」`, 'fa-magnifying-glass', 'text-blue-400');
-                }
-            }
-        }
+    recommendBtn.className = 'text-gray-600 hover:text-black flex items-center';
+    popularBtn.className = 'text-gray-600 hover:text-black';
+    priceBtn.className = 'text-gray-600 hover:text-black flex items-center';
 
-        // 2. Layout Grid Toggle (2-Column Grid vs 1-Column List)
-        function toggleLayout() {
-            isGridView = !isGridView;
-            if (isGridView) {
-                productContainer.className = 'grid grid-cols-2 gap-2';
-                layoutIcon.className = 'fa-solid fa-border-all text-lg';
-                showToast('已切換為雙欄視圖', 'fa-border-all', 'text-purple-400');
-            } else {
-                productContainer.className = 'grid grid-cols-1 gap-3';
-                layoutIcon.className = 'fa-solid fa-list text-lg';
-                showToast('已切換為單欄大圖視圖', 'fa-list', 'text-purple-400');
-            }
-        }
+    if (sortType === 'recommend') {
+        recommendBtn.className = 'font-bold text-textDark flex items-center space-x-0.5';
+        showToast('已按「推薦」排序', 'fa-arrow-down-short-wide');
+    } else if (sortType === 'popular') {
+        popularBtn.className = 'font-bold text-textDark';
+        showToast('已按「最受歡迎」排序', 'fa-fire', 'text-amber-500');
+    } else if (sortType === 'price') {
+        priceBtn.className = 'font-bold text-textDark flex items-center';
+        showToast('已按「價格」排序', 'fa-arrow-down-up-across-line');
+    }
+}
 
-        // 3. Header Heart Wishlist Toggle
-        function toggleHeaderHeart() {
-            isHeaderFavorited = !isHeaderFavorited;
-            const heartIcon = document.getElementById('header-heart-icon');
-            const heartBtn = document.getElementById('header-heart-btn');
+function triggerCamera() { showToast('開啟以圖搜圖相機...', 'fa-camera', 'text-rose-400'); }
+function goBack() { showToast('返回搜尋頁面', 'fa-chevron-left'); }
+function openCart() { showToast(`前往購物車 (${cartCount})`, 'fa-cart-shopping'); }
+function toggleFilterDrawer() { showToast('開啟高級篩選面板', 'fa-sliders', 'text-purple-400'); }
 
-            heartBtn.classList.add('heart-bounce');
-            setTimeout(() => heartBtn.classList.remove('heart-bounce'), 300);
+let toastTimeout;
+function showToast(message, iconClass = 'fa-circle-check', iconColorClass = 'text-emerald-400') {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    const toastIcon = document.getElementById('toast-icon');
+    if (!toast || !toastMsg || !toastIcon) return;
 
-            if (isHeaderFavorited) {
-                heartIcon.className = 'fa-solid fa-heart text-xl text-rose-500';
-                showToast('已加入我的收藏', 'fa-heart', 'text-rose-500');
-            } else {
-                heartIcon.className = 'fa-regular fa-heart text-xl text-gray-800';
-                showToast('已取消收藏', 'fa-heart-crack', 'text-gray-400');
-            }
-        }
+    toastMsg.textContent = message;
+    toastIcon.className = `fa-solid ${iconClass} ${iconColorClass}`;
+    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+    toast.classList.add('opacity-100', 'translate-y-0');
 
-        // 4. Add Product to Cart Action
-        function addToCart(productName) {
-            cartCount++;
-            cartBadge.textContent = cartCount > 99 ? '99+' : cartCount;
-            
-            // Bounce animation on floating cart button
-            const floatingBtn = document.getElementById('floating-cart-btn');
-            floatingBtn.classList.add('scale-110');
-            setTimeout(() => floatingBtn.classList.remove('scale-110'), 200);
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+    }, 2000);
+}
 
-            showToast(`已成功加入購物車！`, 'fa-cart-plus', 'text-emerald-400');
-        }
+// ==========================================
+// 5. 統一初始化入口與跨頁同步
+// ==========================================
+window.addEventListener('DOMContentLoaded', () => {
+    cartData = loadCartData();
+    renderCart();
+    handleInputChange();
+    initProductReviews();
+});
 
-        // 5. Category Circle Filter
-        function filterCategory(categoryName) {
-            searchInput.value = `灰色外套 ${categoryName}`;
-            handleInputChange();
-            showToast(`已篩選分類：「${categoryName}」`, 'fa-filter', 'text-indigo-400');
-        }
-
-        // 6. Secondary Dropdown Filter Chips Toggle
-        function toggleChip(buttonElement, filterName) {
-            buttonElement.classList.toggle('active');
-            const isActive = buttonElement.classList.contains('active');
-            if (isActive) {
-                showToast(`已套用「${filterName}」篩選`, 'fa-check', 'text-emerald-400');
-            } else {
-                showToast(`已取消「${filterName}」篩選`, 'fa-xmark', 'text-gray-400');
-            }
-        }
-
-        // 7. Sort Options Handler
-        function switchSort(sortType) {
-            const recommendBtn = document.getElementById('sort-recommend');
-            const popularBtn = document.getElementById('sort-popular');
-            const priceBtn = document.getElementById('sort-price');
-
-            // Reset active classes
-            recommendBtn.className = 'text-gray-600 hover:text-black flex items-center';
-            popularBtn.className = 'text-gray-600 hover:text-black';
-            priceBtn.className = 'text-gray-600 hover:text-black flex items-center';
-
-            if (sortType === 'recommend') {
-                recommendBtn.className = 'font-bold text-textDark flex items-center space-x-0.5';
-                showToast('已按「推薦」排序', 'fa-arrow-down-short-wide');
-            } else if (sortType === 'popular') {
-                popularBtn.className = 'font-bold text-textDark';
-                showToast('已按「最受歡迎」排序', 'fa-fire', 'text-amber-500');
-            } else if (sortType === 'price') {
-                priceBtn.className = 'font-bold text-textDark flex items-center';
-                showToast('已按「價格」排序', 'fa-arrow-down-up-across-line');
-            }
-        }
-
-        // Helper Functions
-        function triggerCamera() {
-            showToast('開啟以圖搜圖相機...', 'fa-camera', 'text-rose-400');
-        }
-
-        function goBack() {
-            showToast('返回搜尋頁面', 'fa-chevron-left');
-        }
-
-        function openCart() {
-            showToast(`前往購物車 (${cartCount})`, 'fa-cart-shopping');
-        }
-
-        function toggleFilterDrawer() {
-            showToast('開啟高級篩選面板', 'fa-sliders', 'text-purple-400');
-        }
-
-        // Toast Notification System
-        let toastTimeout;
-        function showToast(message, iconClass = 'fa-circle-check', iconColorClass = 'text-emerald-400') {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-msg');
-            const toastIcon = document.getElementById('toast-icon');
-
-            toastMsg.textContent = message;
-            toastIcon.className = `fa-solid ${iconClass} ${iconColorClass}`;
-
-            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
-            }, 2000);
-        }
+// 當從 old_cart.html 按上一頁返回時，強制同步最新購物車數量
+window.addEventListener('pageshow', () => {
+    cartData = loadCartData();
+    renderCart();
+});

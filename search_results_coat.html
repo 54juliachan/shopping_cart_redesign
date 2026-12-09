@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHEIN - 灰色外套 搜尋結果</title>
+    <title>SHEIN - 灰色連帽外套 搜尋結果</title>
     
     <!-- External Libraries: Tailwind CSS & FontAwesome Icons -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -40,8 +40,8 @@
         <!-- 1. Top Header Bar (Sticky Top) -->
         <header class="bg-white sticky top-0 z-40 px-3 py-2 border-b border-gray-100 flex items-center justify-between space-x-2">
             
-            <!-- Left Back Button -->
-            <button onclick="goBack()" class="p-1.5 text-gray-800 hover:text-black transition" aria-label="返回">
+            <!-- Left Back Button（點擊直接回到 search.html） -->
+            <button onclick="location.href='search.html'" class="p-1.5 text-gray-800 hover:text-black transition cursor-pointer" aria-label="返回">
                 <i class="fa-solid fa-chevron-left text-lg"></i>
             </button>
 
@@ -51,7 +51,7 @@
                     <input 
                         type="text" 
                         id="search-input" 
-                        value="灰色外套" 
+                        value="灰色連帽外套" 
                         placeholder="搜尋商品..." 
                         oninput="handleInputChange()"
                         onkeydown="handleKeyPress(event)"
@@ -134,15 +134,15 @@
                 </div>
             </div>
 
-            <!-- 5. Dynamic Product Grid / List Section -->
+        <!-- 5. Dynamic Product Grid / List Section -->
             <section class="p-2">
                 <div id="product-container" class="grid grid-cols-2 gap-2">
                     
-                    <!-- Product Card 1 -->
-                    <div class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group">
+                    <!-- Product Card 1 -> product_details_101.html -->
+                    <div onclick="location.href='product_details_101.html'" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
                         <div>
                             <div class="product-img-wrapper bg-gray-100">
-                                <img src="img\coat\coat01\101-1.webp" alt="拼色連帽拉鏈外套" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <img src="img/coat/coat01/101-gray01.webp" alt="拼色連帽拉鏈外套" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                 <span class="absolute top-2 left-2 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">INAWLY</span>
                                 <div class="absolute bottom-2 right-2 flex space-x-1 bg-black/40 backdrop-blur-xs px-1.5 py-0.5 rounded-full">
                                     <span class="w-2 h-2 rounded-full bg-gray-400 border border-white"></span>
@@ -166,17 +166,17 @@
                                     <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-36%</span>
                                 </div>
                             </div>
-                            <button onclick="addToCart('INAWLY 女士寬鬆休閒連帽拉鏈夾克外套')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                            <button onclick="event.stopPropagation(); addToCart('Manfinity EMRG 對比色拼接拉鍊連帽夾克')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
                                 <i class="fa-solid fa-cart-shopping text-xs"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Product Card 2 -->
-                    <div class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group">
+                    <!-- Product Card 2 -> product_details_102.html -->
+                    <div onclick="openProductDetail('product_details_102.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
                         <div>
                             <div class="product-img-wrapper bg-gray-100">
-                                <img src="img\coat\coat02\102-1.webp" alt="INAWLY 袋鼠口袋外套" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <img src="img/coat/coat02/102-1.webp" alt="INAWLY 袋鼠口袋外套" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                 <span class="absolute top-2 left-2 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">INAWLY</span>
                                 <div class="absolute bottom-2 right-2 flex space-x-1 bg-black/40 backdrop-blur-xs px-1.5 py-0.5 rounded-full">
                                     <span class="w-2 h-2 rounded-full bg-gray-300 border border-white"></span>
@@ -202,17 +202,17 @@
                                     <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-39%</span>
                                 </div>
                             </div>
-                            <button onclick="addToCart('INAWLY 袋鼠口袋落肩抽繩保暖連帽外套')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                            <button onclick="event.stopPropagation(); addToCart('Manfinity Hypemode 白色創意文字圖案刺繡金屬拉鍊連帽衫')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
                                 <i class="fa-solid fa-cart-shopping text-xs"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Product Card 3 -->
-                    <div class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group">
+                    <!-- Product Card 3 -> product_details_103.html -->
+                    <div onclick="openProductDetail('product_details_103.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
                         <div>
                             <div class="product-img-wrapper bg-gray-100">
-                                <img src="img\coat\coat03\103-1.png" alt="FRIFUL 女款連帽外套" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <img src="img/coat/coat03/103-1.png" alt="FRIFUL 女款連帽外套" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                             </div>
                             <div class="p-2 space-y-1">
                                 <div class="flex items-center space-x-1">
@@ -236,14 +236,14 @@
                                     <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-28%</span>
                                 </div>
                             </div>
-                            <button onclick="addToCart('FRIFUL 女款連帽素色寬鬆休閒防風外套')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                            <button onclick="event.stopPropagation(); addToCart('PAVTROS 復古風針織連帽開衫')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
                                 <i class="fa-solid fa-cart-shopping text-xs"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Product Card 4 -->
-                    <div class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group">
+                    <!-- Product Card 4 -> product_details_104.html -->
+                    <div onclick="openProductDetail('product_details_104.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
                         <div>
                             <div class="product-img-wrapper bg-gray-100">
                                 <img src="img/coat/coat04/104-1.png" alt="yohuperloth 多拉鏈夾克" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
@@ -266,17 +266,17 @@
                                     <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-28%</span>
                                 </div>
                             </div>
-                            <button onclick="addToCart('女款落肩長袖休閒多拉鏈寬鬆連帽夾克')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                            <button onclick="event.stopPropagation(); addToCart('灰色字母條紋運動衫秋季夾克')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
                                 <i class="fa-solid fa-cart-shopping text-xs"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Product Card 5 -->
-                    <div class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group">
+                    <!-- Product Card 5 -> product_details_105.html -->
+                    <div onclick="openProductDetail('product_details_105.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
                         <div>
                             <div class="product-img-wrapper bg-gray-100">
-                                <img src="img\coat\coat05\105-1.png" alt="DAZY 拼接色夾克" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <img src="img/coat/coat05/105-1.png" alt="DAZY 拼接色夾克" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                 <span class="absolute top-2 left-2 text-white font-serif text-sm font-semibold tracking-wider shadow-sm">Dazy</span>
                             </div>
                             <div class="p-2 space-y-1">
@@ -301,17 +301,17 @@
                                     <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-48%</span>
                                 </div>
                             </div>
-                            <button onclick="addToCart('DAZY 女式字母印花拼接色夾克外套')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                            <button onclick="event.stopPropagation(); addToCart('INAWLY 純色拉鍊抽繩保暖連帽衫')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
                                 <i class="fa-solid fa-cart-shopping text-xs"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Product Card 6 -->
-                     <div class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group">
+                    <!-- Product Card 6 -> product_details_106.html -->
+                    <div onclick="openProductDetail('product_details_106.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
                         <div>
                             <div class="product-img-wrapper bg-gray-100">
-                                <img src="img\coat\coat06\106-1.png" alt="INAWLY 袋鼠口袋外套" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <img src="img/coat/coat06/106-1.png" alt="INAWLY 袋鼠口袋外套" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                 <span class="absolute top-2 left-2 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">INAWLY</span>
                                 <div class="absolute bottom-2 right-2 flex space-x-1 bg-black/40 backdrop-blur-xs px-1.5 py-0.5 rounded-full">
                                     <span class="w-2 h-2 rounded-full bg-gray-300 border border-white"></span>
@@ -337,12 +337,10 @@
                                     <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-39%</span>
                                 </div>
                             </div>
-                            <button onclick="addToCart('INAWLY 袋鼠口袋落肩抽繩保暖連帽外套')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                            <button onclick="event.stopPropagation(); addToCart('短版寬鬆拉鍊連帽針織開襟衫')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
                                 <i class="fa-solid fa-cart-shopping text-xs"></i>
                             </button>
                         </div>
-                    </div>
-                    
                     </div>
 
                 </div>
@@ -350,10 +348,10 @@
         </main>
 
         <!-- 6. Floating Action Button (Cart Floating Circle with Count Badge) -->
-        <button id="floating-cart-btn" onclick="openCart()" class="fixed bottom-6 right-4 sm:right-[calc(50vw-13rem)] w-12 h-12 bg-white border border-gray-200 text-black rounded-full shadow-2xl flex items-center justify-center z-50 transition active:scale-90" aria-label="查看購物車">
+        <button id="floating-cart-btn" onclick="location.href='old_cart.html'" class="fixed bottom-6 right-4 sm:right-[calc(50vw-13rem)] w-12 h-12 bg-white border border-gray-200 text-black rounded-full shadow-2xl flex items-center justify-center z-50 transition active:scale-90 cursor-pointer" aria-label="查看購物車">
             <div class="relative">
                 <i class="fa-solid fa-cart-shopping text-xl"></i>
-                <span id="cart-badge" class="absolute -top-2 -right-3.5 bg-brandRed text-white text-[9px] font-extrabold px-1.5 py-0.2 rounded-full border border-white shadow-xs">99+</span>
+                <span id="cart-badge" class="absolute -top-2 -right-3.5 bg-brandRed text-white text-[9px] font-extrabold px-1.5 py-0.2 rounded-full border border-white shadow-xs">10</span>
             </div>
         </button>
 

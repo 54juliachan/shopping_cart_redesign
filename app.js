@@ -1124,3 +1124,221 @@ window.addEventListener('pageshow', () => {
     cartData = loadCartData();
     renderCart();
 });
+
+// ==========================================
+// 6. 尺寸指南彈窗與 cm/in 單位即時換算系統
+// ==========================================
+let currentSizeUnit = 'cm';
+let currentSizeTab = 'product';
+
+// 產品尺寸數據（cm 基準值，所有尺寸統一樣式）
+const productSizeData = {
+    headers: ['尺寸', '肩寬', '胸圍', '長度', '袖長', '臂圍','袖口'],
+    rows: [
+        { size: 'XS',  values: [58,   116, 67, 57.5, 45.2, 22.6] },
+        { size: 'S',   values: [60,   120, 69, 58,   46.6, 23.8] },
+        { size: 'M',   values: [62,   124, 71, 58.5, 48,   25  ] },
+        { size: 'L',   values: [64.5, 129, 73, 59,   49.4, 26.2] },
+        { size: 'XL',  values: [67,   134, 75, 59.5, 50.8, 27.4] },
+        { size: 'XXL', values: [69.5, 139, 77, 60,   52.2, 28.6] }
+    ]
+};
+
+// 身體測量數據（cm 基準值）
+const bodySizeData = {
+    headers: ['尺寸', '胸圍', '腰圍', '臀圍'],
+    rows: [
+        { size: 'XS',  values: [82,  62,  87]  },
+        { size: 'S',   values: [86,  66,  91]  },
+        { size: 'M',   values: [90,  70,  95]  },
+        { size: 'L',   values: [96,  76,  101] },
+        { size: 'XL',  values: [102, 82,  107] },
+        { size: 'XXL', values: [108, 88,  113] }
+    ]
+};
+
+// 格式化數值（若切換為 in 則除以 2.54 並保留 1 位小數）
+function formatDimensionValue(cmVal) {
+    if (currentSizeUnit === 'cm') {
+        return Number.isInteger(cmVal) ? cmVal : cmVal.toFixed(1);
+    }
+    return (cmVal / 2.54).toFixed(1);
+}
+
+// 渲染尺寸指南表格
+function renderSizeGuideTable() {
+    const thead = document.getElementById('size-guide-thead');
+    const tbody = document.getElementById('size-guide-tbody');
+    if (!thead || !tbody) return;
+
+    const dataset = currentSizeTab === 'product' ? productSizeData : bodySizeData;
+
+    thead.innerHTML = `
+        <tr>
+            ${dataset.headers.map((h, i) => `
+                <th class="py-2.5 px-2 whitespace-nowrap ${i === 0 ? 'sticky left-0 bg-gray-50 z-10' : ''}">${h}</th>
+            `).join('')}
+        </tr>
+    `;
+
+    tbody.innerHTML = dataset.rows.map((row, idx) => {
+        const isEven = idx % 2 === 1;
+        const rowBg = isEven ? 'bg-gray-50/70' : 'bg-white';
+
+        return `
+            <tr class="${rowBg} text-textDark">
+                <td class="py-3 px-2 whitespace-nowrap sticky left-0 ${isEven ? 'bg-[#f9fafb]' : 'bg-white'} z-10 font-bold">${row.size}</td>
+                ${row.values.map(val => `<td class="py-3 px-2 whitespace-nowrap">${formatDimensionValue(val)}</td>`).join('')}
+            </tr>
+        `;
+    }).join('');
+}
+
+// 切換 cm / in 單位
+function switchSizeUnit(unit) {
+    currentSizeUnit = unit;
+    const cmBtn = document.getElementById('unit-btn-cm');
+    const inBtn = document.getElementById('unit-btn-in');
+    if (cmBtn && inBtn) {
+        if (unit === 'cm') {
+            cmBtn.className = 'px-2.5 py-0.5 rounded-full bg-black text-white transition cursor-pointer';
+            inBtn.className = 'px-2.5 py-0.5 rounded-full text-textMuted hover:text-black transition cursor-pointer';
+        } else {
+            inBtn.className = 'px-2.5 py-0.5 rounded-full bg-black text-white transition cursor-pointer';
+            cmBtn.className = 'px-2.5 py-0.5 rounded-full text-textMuted hover:text-black transition cursor-pointer';
+        }
+    }
+    renderSizeGuideTable();
+    renderBuyerFitTable();
+}
+
+// 切換「產品尺寸」與「身體測量」分頁
+function switchSizeTab(tab) {
+    currentSizeTab = tab;
+    const prodTab = document.getElementById('size-tab-product');
+    const bodyTab = document.getElementById('size-tab-body');
+    if (prodTab && bodyTab) {
+        if (tab === 'product') {
+            prodTab.className = 'pb-2 font-bold text-textDark border-b-2 border-black text-xs cursor-pointer';
+            bodyTab.className = 'pb-2 font-medium text-textMuted border-b-2 border-transparent hover:text-textDark text-xs cursor-pointer';
+        } else {
+            bodyTab.className = 'pb-2 font-bold text-textDark border-b-2 border-black text-xs cursor-pointer';
+            prodTab.className = 'pb-2 font-medium text-textMuted border-b-2 border-transparent hover:text-textDark text-xs cursor-pointer';
+        }
+    }
+    renderSizeGuideTable();
+}
+
+// 展開/收合「如何測量產品尺寸？」說明
+function toggleMeasureHelp() {
+    const content = document.getElementById('measure-help-content');
+    const icon = document.getElementById('measure-help-icon');
+    if (!content) return;
+    content.classList.toggle('hidden');
+    if (icon) {
+        icon.classList.toggle('rotate-180');
+    }
+}
+
+// 開啟尺寸指南彈窗
+function openSizeGuideModal() {
+    const backdrop = document.getElementById('size-guide-backdrop');
+    const sheet = document.getElementById('size-guide-modal');
+    if (!backdrop || !sheet) return;
+
+    renderSizeGuideTable();
+    renderBuyerFitTable();
+    backdrop.classList.remove('hidden');
+    sheet.classList.remove('pointer-events-none');
+    setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+    }, 10);
+    document.body.style.overflow = 'hidden';
+}
+
+// 關閉尺寸指南彈窗
+function closeSizeGuideModal() {
+    const backdrop = document.getElementById('size-guide-backdrop');
+    const sheet = document.getElementById('size-guide-modal');
+    if (!backdrop || !sheet) return;
+
+    sheet.classList.add('translate-y-full', 'pointer-events-none');
+    backdrop.classList.add('opacity-0');
+    setTimeout(() => {
+        backdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+    }, 300);
+}
+
+// 買家實測數據（完全比照截圖 13 筆資料，cm 基準值，null 代表顯示 '-'）
+const buyerFitData = [
+    { height: 185, weight: 81, size: 'S',   bust: 107,  waist: 91, hips: 106  },
+    { height: 150, weight: 52, size: 'S',   bust: 82,   waist: 72, hips: 82   },
+    { height: 183, weight: 76, size: 'S',   bust: 108,  waist: 95, hips: 109  },
+    { height: 163, weight: 80, size: 'M',   bust: 90,   waist: 70, hips: 100  },
+    { height: 158, weight: 68, size: 'M',   bust: 102,  waist: 92, hips: 108  },
+    { height: 162, weight: 66, size: 'M',   bust: 92,   waist: 88, hips: 104  },
+    { height: 183, weight: 76, size: 'L',   bust: 108,  waist: 95, hips: 109  },
+    { height: 172, weight: 74, size: 'L',   bust: 112,  waist: 93, hips: 106  },
+    { height: 171, weight: 68, size: 'L',   bust: 103,  waist: 91, hips: 104  },
+    { height: 159, weight: 48, size: 'XL',  bust: 90,   waist: 90, hips: 90   },
+    { height: 180, weight: 91, size: 'XL',  bust: null, waist: 91, hips: null },
+    { height: 194, weight: 95, size: 'XXL', bust: 110,  waist: 88, hips: 113  },
+    { height: 183, weight: 90, size: 'XXL', bust: 112,  waist: 91, hips: null }
+];
+
+// 渲染「買家對尺寸適合度的評語」下方的 13 筆購買者實測表格
+function renderBuyerFitTable() {
+    const tbody = document.getElementById('buyer-fit-tbody');
+    if (!tbody) return;
+
+    const unitLabel = document.getElementById('buyer-unit-label');
+    if (unitLabel) {
+        unitLabel.textContent = currentSizeUnit === 'cm' ? '(cm/kg)' : '(in/kg)';
+    }
+
+    const formatCell = (val) => {
+        if (val === null || val === undefined) return '-';
+        return formatDimensionValue(val);
+    };
+
+    tbody.innerHTML = buyerFitData.map((row, idx) => {
+        const isEven = idx % 2 === 1;
+        const rowBg = isEven ? 'bg-gray-50/70' : 'bg-white';
+        const heightText = currentSizeUnit === 'cm'
+            ? row.height
+            : (row.height / 2.54).toFixed(1);
+
+        return `
+            <tr class="${rowBg} text-textDark">
+                <td class="py-3 px-1.5 whitespace-nowrap">
+                    <span class="inline-flex items-center justify-center space-x-1.5 font-bold">
+                        <span class="w-4 h-4 rounded-full bg-gray-200 text-gray-400 inline-flex items-center justify-center text-[9px] flex-shrink-0">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <span>${heightText}/${row.weight}</span>
+                    </span>
+                </td>
+                <td class="py-3 px-1.5 font-medium">${row.size}</td>
+                <td class="py-3 px-1.5">${formatCell(row.bust)}</td>
+                <td class="py-3 px-1.5">${formatCell(row.waist)}</td>
+                <td class="py-3 px-1.5">${formatCell(row.hips)}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+// ==========================================
+// 7. 搜尋結果頁商品詳情跳轉防呆 (search_results_coat.html)
+// ==========================================
+async function openProductDetail(targetUrl) {
+    try {
+        const res = await fetch(targetUrl, { method: 'HEAD' });
+        if (res.ok) {
+            window.location.href = targetUrl;
+            return;
+        }
+    } catch (e) {}
+    showToast(`此商品詳情頁建置中 (${targetUrl})`, 'fa-circle-info', 'text-amber-400');
+}

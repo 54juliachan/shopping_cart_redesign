@@ -69,7 +69,7 @@
 <body class="bg-[#f4f4f4] min-h-screen">
 
     <!-- ================================================================= -->
-    <!-- [HTML Section: index.html] -->
+    <!-- [HTML Section: search.html] -->
     <!-- Main Mobile Container (Centered on desktop, full width on mobile) -->
     <!-- ================================================================= -->
     <div class="w-full max-w-md mx-auto bg-white min-h-screen relative shadow-lg flex flex-col">
@@ -87,10 +87,12 @@
                 <div class="flex items-center space-x-2 flex-1 mr-1">
                     <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs"></i>
                     <input 
-                        type="text" 
+                        type="search" 
                         id="search-input" 
                         value="兩用後背包" 
                         placeholder="搜尋商品、品牌..." 
+                        autofocus
+                        enterkeyhint="search"
                         oninput="handleInputChange()"
                         onkeydown="handleKeyPress(event)"
                         class="w-full bg-transparent text-xs text-textDark focus:outline-none font-medium placeholder-gray-400"
@@ -114,10 +116,10 @@
                 </div>
             </div>
 
-            <!-- Cart Icon with 99+ Badge -->
+            <!-- Cart Icon with Badge -->
             <button onclick="openCart()" class="p-1.5 relative text-gray-700 hover:text-black transition" aria-label="購物車">
                 <i class="fa-solid fa-cart-shopping text-xl"></i>
-                <span class="absolute top-0 -right-1 bg-[#e06d75] text-white text-[8px] font-extrabold px-1 rounded-full border border-white">99+</span>
+                <span id="search-cart-badge" class="absolute top-0 -right-1 bg-[#e06d75] text-white text-[8px] font-extrabold px-1 rounded-full border border-white">10</span>
             </button>
         </header>
 
@@ -265,7 +267,7 @@
     </div>
 
     <!-- ================================================================= -->
-    <!-- [JavaScript Section: app.js] -->
+    <!-- [JavaScript Section] -->
     <!-- ================================================================= -->
     <script>
         const searchInput = document.getElementById('search-input');
@@ -273,8 +275,39 @@
         const historyChips = document.getElementById('history-chips');
         const historyEmpty = document.getElementById('history-empty');
 
-        // Check initial input state
-        handleInputChange();
+        // 進入搜尋頁時自動聚焦輸入框並嘗試喚起手機虛擬鍵盤
+        function autoFocusSearchInput() {
+            if (!searchInput) return;
+            searchInput.focus();
+            // 將游標移至文字最後方
+            const len = searchInput.value.length;
+            if (searchInput.setSelectionRange) {
+                searchInput.setSelectionRange(len, len);
+            }
+        }
+
+        // 同步購物車徽章數量（與其他頁面共享 localStorage）
+        function syncSearchCartBadge() {
+            const badge = document.getElementById('search-cart-badge');
+            if (!badge) return;
+            try {
+                const saved = localStorage.getItem('shein_sim_cart_v1');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    const totalQty = data.reduce((sum, store) => {
+                        return sum + (store.items || []).reduce((s, item) => s + (Number(item.quantity) || 1), 0);
+                    }, 0);
+                    badge.textContent = totalQty;
+                }
+            } catch (e) {}
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            handleInputChange();
+            syncSearchCartBadge();
+            autoFocusSearchInput();
+            setTimeout(autoFocusSearchInput, 150);
+        });
 
         // Input change detection for clear button visibility
         function handleInputChange() {
@@ -298,23 +331,31 @@
         function selectTag(term) {
             searchInput.value = term;
             handleInputChange();
-            showToast(`已搜尋：「${term}」`);
+            submitSearch();
         }
 
         // Enter key press in search bar
         function handleKeyPress(event) {
             if (event.key === 'Enter') {
+                event.preventDefault();
                 submitSearch();
             }
         }
 
-        // Submit Search Trigger
+        // Submit Search Trigger（輸入「灰色連帽外套」或相關關鍵字自動跳轉至 search_results_coat.html）
         function submitSearch() {
             const query = searchInput.value.trim();
             if (!query) {
                 showToast('請輸入搜尋關鍵字', 'fa-circle-exclamation');
                 return;
             }
+
+            if (query === '灰色連帽外套' || query.includes('灰色連帽外套') || query.includes('灰色外套')) {
+                localStorage.setItem('shein_last_search_query', query);
+                window.location.href = `search_results_coat.html?q=${encodeURIComponent(query)}`;
+                return;
+            }
+
             showToast(`正在搜尋：「${query}」`);
         }
 
@@ -339,15 +380,19 @@
 
         // Go Back
         function goBack() {
-            showToast('返回上一頁');
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
         }
 
         // Open Cart
         function openCart() {
-            showToast('前往購物車 (99+)');
+            window.location.href = 'old_cart.html';
         }
 
-        // Custom Toast Notification System (replaces alert)
+        // Custom Toast Notification System
         let toastTimeout;
         function showToast(message, iconClass = 'fa-circle-check') {
             const toast = document.getElementById('toast');

@@ -1,0 +1,61 @@
+{
+  "measureDiagram": "img/coat/coat01/101_measure.png",
+  "fitScale": {
+    "fitPosition": "72%",
+    "stretchPosition": "0%"
+  },
+  "fitSummary": {
+    "smallPct": 2,
+    "standardPct": 87,
+    "largePct": 11
+  },
+  "productSize": {
+    "headers": ["尺寸", "肩寬", "胸圍", "長度", "袖長", "臂圍", "袖口"],
+    "rows": [
+      { "size": "XS",  "values": [58,   116, 67, 57.5, 45.2, 22.6] },
+      { "size": "S",   "values": [60,   120, 69, 58,   46.6, 23.8] },
+      { "size": "M",   "values": [62,   124, 71, 58.5, 48,   25]   },
+      { "size": "L",   "values": [64.5, 129, 73, 59,   49.4, 26.2] },
+      { "size": "XL",  "values": [67,   134, 75, 59.5, 50.8, 27.4] },
+      { "size": "XXL", "values": [69.5, 139, 77, 60,   52.2, 28.6] }
+    ]
+  },
+  "bodySize": {
+    "headers": ["尺寸", "胸圍", "腰圍", "臀圍"],
+    "rows": [
+      { "size": "XS",  "values": [82,  62,  87]  },
+      { "size": "S",   "values": [86,  66,  91]  },
+      { "size": "M",   "values": [90,  70,  95]  },
+      { "size": "L",   "values": [96,  76,  101] },
+      { "size": "XL",  "values": [102, 82,  107] },
+      { "size": "XXL", "values": [108, 88,  113] }
+    ]
+  },
+  "buyerFit": {
+    "small": [
+      { "height": 183, "weight": 88,  "size": "M",   "bust": 99,   "waist": 81,  "hips": 107  },
+      { "height": 185, "weight": 130, "size": "XXL", "bust": null, "waist": null,"hips": null }
+    ],
+    "standard": [
+      { "height": 185, "weight": 81, "size": "S",   "bust": 107,  "waist": 91, "hips": 106  },
+      { "height": 150, "weight": 52, "size": "S",   "bust": 82,   "waist": 72, "hips": 82   },
+      { "height": 183, "weight": 76, "size": "S",   "bust": 108,  "waist": 95, "hips": 109  },
+      { "height": 163, "weight": 80, "size": "M",   "bust": 90,   "waist": 70, "hips": 100  },
+      { "height": 158, "weight": 68, "size": "M",   "bust": 102,  "waist": 92, "hips": 108  },
+      { "height": 162, "weight": 66, "size": "M",   "bust": 92,   "waist": 88, "hips": 104  },
+      { "height": 183, "weight": 76, "size": "L",   "bust": 108,  "waist": 95, "hips": 109  },
+      { "height": 172, "weight": 74, "size": "L",   "bust": 112,  "waist": 93, "hips": 106  },
+      { "height": 171, "weight": 68, "size": "L",   "bust": 103,  "waist": 91, "hips": 104  },
+      { "height": 159, "weight": 48, "size": "XL",  "bust": 90,   "waist": 90, "hips": 90   },
+      { "height": 180, "weight": 91, "size": "XL",  "bust": null, "waist": 91, "hips": null },
+      { "height": 194, "weight": 95, "size": "XXL", "bust": 110,  "waist": 88, "hips": 113  },
+      { "height": 183, "weight": 90, "size": "XXL", "bust": 112,  "waist": 91, "hips": null }
+    ],
+    "large": [
+      { "height": 135, "weight": 35,  "size": "XS",  "bust": 70,  "waist": 55,  "hips": 80  },
+      { "height": 161, "weight": 63,  "size": "L",   "bust": 100, "waist": 78,  "hips": 110 },
+      { "height": 172, "weight": 105, "size": "XXL", "bust": 130, "waist": 108, "hips": 119 },
+      { "height": 175, "weight": 99,  "size": "XXL", "bust": 91,  "waist": 86,  "hips": 100 }
+    ]
+  }
+}

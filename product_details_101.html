@@ -38,7 +38,7 @@
 
         <!-- 1. 頂部懸浮導覽列 (Floating Navigation Header) -->
         <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-3 py-2 flex items-center justify-between border-b border-gray-100">
-            <button onclick="history.back()" class="w-8 h-8 flex items-center justify-center text-textDark hover:bg-gray-100 rounded-full">
+            <button onclick="location.href='search_results_coat.html'" class="w-8 h-8 flex items-center justify-center text-textDark hover:bg-gray-100 rounded-full">
                 <i class="fa-solid fa-chevron-left text-lg"></i>
             </button>
             
@@ -93,14 +93,8 @@
                 </div>
             </div>
 
-            <!-- 右下角回購率標籤 -->
-            <div class="absolute bottom-3 right-3 bg-black/80 text-white px-2 py-1 rounded text-[10px] flex items-center space-x-1 pointer-events-none">
-                <span class="font-bold">回購率≥80%</span>
-                <i class="fa-solid fa-fire text-amber-400 text-[9px]"></i>
-            </div>
-
             <!-- 動態頁碼標示 -->
-            <div id="carousel-page-indicator" class="absolute bottom-3 right-28 bg-black/50 text-white px-2 py-0.5 rounded-full text-[10px] pointer-events-none">
+            <div id="carousel-page-indicator" class="absolute bottom-3 right-3 bg-black/50 text-white px-2 py-0.5 rounded-full text-[10px] pointer-events-none">
                 1/8
             </div>
         </div>
@@ -115,7 +109,7 @@
                 </div>
                 <div class="flex items-center text-brandRed text-[11px] font-medium bg-red-50 px-2 py-0.5 rounded">
                     <i class="fa-regular fa-clock mr-1"></i>
-                    <span>還最後一天</span>
+                    <span>還剩最後一天</span>
                 </div>
             </div>
 
@@ -582,10 +576,6 @@
                 <div class="flex items-center justify-between">
                     <span class="font-bold text-textDark text-xs">切換到</span>
                     <div class="flex items-center space-x-2">
-                        <div class="inline-flex items-center space-x-1 border border-gray-200 rounded-full px-2.5 py-1 text-[11px] text-textDark">
-                            <span>類型</span>
-                            <i class="fa-solid fa-chevron-down text-[9px] text-gray-500"></i>
-                        </div>
                         <div class="inline-flex items-center bg-gray-100 rounded-full p-0.5 text-[11px] font-bold">
                             <button type="button" id="unit-btn-cm" onclick="switchSizeUnit('cm')" class="px-2.5 py-0.5 rounded-full bg-black text-white transition cursor-pointer">cm</button>
                             <button type="button" id="unit-btn-in" onclick="switchSizeUnit('in')" class="px-2.5 py-0.5 rounded-full text-textMuted hover:text-black transition cursor-pointer">in</button>
@@ -620,19 +610,41 @@
                     *此數據是通過手動測量產品獲得的，測量值可能會有1-2 CM的差距。
                 </p>
 
-                <!-- 如何測量產品尺寸？（可點擊展開/收合） -->
-                <div class="border-t border-b border-gray-100 py-3">
+                <!-- 如何測量產品尺寸？（可點擊展開/收合，左側文字 + 右側示意圖） -->
+                 <div class="border-t border-b border-gray-100 py-3">
                     <button type="button" onclick="toggleMeasureHelp()" class="w-full flex items-center justify-between text-xs font-bold text-textDark cursor-pointer">
                         <span>如何測量產品尺寸？</span>
                         <i id="measure-help-icon" class="fa-solid fa-chevron-down text-[10px] text-gray-400 transition-transform duration-200"></i>
                     </button>
-                    <div id="measure-help-content" class="hidden mt-2.5 pt-2.5 border-t border-gray-50 text-[11px] text-textMuted space-y-1.5 leading-relaxed">
-                        <p><strong class="text-textDark">1. 肩寬：</strong>從左側肩線頂點直線測量至右側肩線頂點。</p>
-                        <p><strong class="text-textDark">2. 胸圍：</strong>在腋下最寬處水平繞量一圈的周長。</p>
-                        <p><strong class="text-textDark">3. 長度：</strong>從後領中心點垂直向下測量至衣擺下緣。</p>
-                        <p><strong class="text-textDark">4. 袖長：</strong>從肩線頂點沿袖子外側測量至袖口邊緣。</p>
+                    <div id="measure-help-content" class="hidden mt-3 pt-3 border-t border-gray-50">
+                    <div class="flex items-center justify-between gap-3">
+                    <!-- 左側測量項目文字說明 -->
+                    <div class="flex-1 space-y-2.5 text-[11px] leading-relaxed">
+                        <div>
+                            <div class="font-bold text-textDark">1. 肩寬</div>
+                            <div class="text-textMuted">測量兩肩側縫線之間的距離。</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-textDark">2. 胸圍</div>
+                            <div class="text-textMuted">測量腋下兩側縫線之間的距離。</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-textDark">3. 衣長</div>
+                            <div class="text-textMuted">從肩縫線與領口的交點到下擺的距離。</div>
+                        </div>
+                        <div>
+                            <div class="font-bold text-textDark">4. 袖長</div>
+                            <div class="text-textMuted">肩縫線與袖子的交點到袖口的距離。</div>
+                        </div>
+                    </div>
+
+                    <!-- 右側測量線條示意圖 -->
+                    <div class="w-36 flex-shrink-0 flex items-center justify-center">
+                        <img src="img/coat/coat01/101_measure.jpg" alt="外套尺寸測量示意圖" class="w-full h-auto object-contain">
                     </div>
                 </div>
+            </div>
+        </div>
 
                 <!-- 合身類型 & 彈力 刻度指示條 -->
                 <div class="space-y-4 py-1">
@@ -646,7 +658,7 @@
                                 <span>超大號</span>
                             </div>
                             <div class="relative h-1 bg-gray-200 rounded-full">
-                                <div class="absolute top-1/2 -translate-y-1/2 left-[72%] w-6 h-1.5 bg-black rounded-xs"></div>
+                                <div id="fit-scale-indicator" class="absolute top-1/2 -translate-y-1/2 left-[72%] w-6 h-1.5 bg-black rounded-xs"></div>
                             </div>
                         </div>
                     </div>
@@ -662,7 +674,7 @@
                                 <span>高</span>
                             </div>
                             <div class="relative h-1 bg-gray-200 rounded-full">
-                                <div class="absolute top-1/2 -translate-y-1/2 left-0 w-6 h-1.5 bg-black rounded-xs"></div>
+                                <div id="stretch-scale-indicator" class="absolute top-1/2 -translate-y-1/2 left-0 w-6 h-1.5 bg-black rounded-xs"></div>
                             </div>
                         </div>
                     </div>
@@ -672,9 +684,15 @@
                 <div class="pt-3 border-t border-gray-100 space-y-2">
                     <h4 class="text-xs font-bold text-textDark">買家對尺寸適合度的評語</h4>
                     <div class="flex items-center space-x-4 text-xs">
-                        <span class="text-textMuted">偏小 : 2%</span>
-                        <span class="font-bold text-textDark border-b-2 border-black pb-0.5">尺寸標準 : 87%</span>
-                        <span class="text-textMuted">偏大 : 11%</span>
+                        <button type="button" id="fit-tab-small" onclick="switchBuyerFitTab('small')" class="pb-1 text-textMuted hover:text-textDark border-b-2 border-transparent transition cursor-pointer">
+                            偏小 : 2%
+                        </button>
+                        <button type="button" id="fit-tab-standard" onclick="switchBuyerFitTab('standard')" class="pb-1 font-bold text-textDark border-b-2 border-black transition cursor-pointer">
+                            尺寸標準 : 87%
+                        </button>
+                        <button type="button" id="fit-tab-large" onclick="switchBuyerFitTab('large')" class="pb-1 text-textMuted hover:text-textDark border-b-2 border-transparent transition cursor-pointer">
+                            偏大 : 11%
+                        </button>
                     </div>
                     <p class="text-[11px] text-textLight">精選來自真實用戶對於尺寸數據的評論，供參考。</p>
                     

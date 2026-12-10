@@ -1117,6 +1117,7 @@ window.addEventListener('DOMContentLoaded', () => {
     renderCart();
     handleInputChange();
     initProductReviews();
+    initSizeGuideData();
 });
 
 // 當從 old_cart.html 按上一頁返回時，強制同步最新購物車數量
@@ -1126,36 +1127,62 @@ window.addEventListener('pageshow', () => {
 });
 
 // ==========================================
-// 6. 尺寸指南彈窗與 cm/in 單位即時換算系統
+// 6. 尺寸指南彈窗與 cm/in 單位即時換算系統 (動態讀取 size_xxx.json)
 // ==========================================
 let currentSizeUnit = 'cm';
 let currentSizeTab = 'product';
+let currentBuyerFitTab = 'standard';
 
-// 產品尺寸數據（cm 基準值，所有尺寸統一樣式）
-const productSizeData = {
-    headers: ['尺寸', '肩寬', '胸圍', '長度', '袖長', '臂圍','袖口'],
-    rows: [
-        { size: 'XS',  values: [58,   116, 67, 57.5, 45.2, 22.6] },
-        { size: 'S',   values: [60,   120, 69, 58,   46.6, 23.8] },
-        { size: 'M',   values: [62,   124, 71, 58.5, 48,   25  ] },
-        { size: 'L',   values: [64.5, 129, 73, 59,   49.4, 26.2] },
-        { size: 'XL',  values: [67,   134, 75, 59.5, 50.8, 27.4] },
-        { size: 'XXL', values: [69.5, 139, 77, 60,   52.2, 28.6] }
-    ]
-};
+let productSizeData = { headers: [], rows: [] };
+let bodySizeData = { headers: [], rows: [] };
+let buyerFitDataMap = { small: [], standard: [], large: [] };
 
-// 身體測量數據（cm 基準值）
-const bodySizeData = {
-    headers: ['尺寸', '胸圍', '腰圍', '臀圍'],
-    rows: [
-        { size: 'XS',  values: [82,  62,  87]  },
-        { size: 'S',   values: [86,  66,  91]  },
-        { size: 'M',   values: [90,  70,  95]  },
-        { size: 'L',   values: [96,  76,  101] },
-        { size: 'XL',  values: [102, 82,  107] },
-        { size: 'XXL', values: [108, 88,  113] }
-    ]
-};
+// 自動依據當前頁面檔名 (如 product_details_101.html) 載入對應的 size_101.json
+async function initSizeGuideData() {
+    if (!document.getElementById('size-guide-modal')) return;
+
+    const match = window.location.pathname.match(/product_details_(\d+)\.html/);
+    const productId = match ? match[1] : '101';
+
+    try {
+        const res = await fetch(`size_${productId}.json`);
+        if (!res.ok) throw new Error(`無法讀取 size_${productId}.json`);
+        const config = await res.json();
+
+        if (config.productSize) productSizeData = config.productSize;
+        if (config.bodySize) bodySizeData = config.bodySize;
+        if (config.buyerFit) buyerFitDataMap = config.buyerFit;
+
+        // 同步更新測量示意圖（若有設定）
+        if (config.measureDiagram) {
+            const diagramImg = document.querySelector('#measure-help-content img');
+            if (diagramImg) diagramImg.src = config.measureDiagram;
+        }
+
+        // 同步更新合身類型與彈力刻度位置（若有設定）
+        if (config.fitScale) {
+            const fitBar = document.getElementById('fit-scale-indicator');
+            const stretchBar = document.getElementById('stretch-scale-indicator');
+            if (fitBar && config.fitScale.fitPosition) fitBar.style.left = config.fitScale.fitPosition;
+            if (stretchBar && config.fitScale.stretchPosition) stretchBar.style.left = config.fitScale.stretchPosition;
+        }
+
+        // 同步更新「偏小 / 尺寸標準 / 偏大」分頁標籤上的百分比文字（若有設定）
+        if (config.fitSummary) {
+            const smallBtn = document.getElementById('fit-tab-small');
+            const stdBtn = document.getElementById('fit-tab-standard');
+            const largeBtn = document.getElementById('fit-tab-large');
+            if (smallBtn && config.fitSummary.smallPct !== undefined) smallBtn.textContent = `偏小 : ${config.fitSummary.smallPct}%`;
+            if (stdBtn && config.fitSummary.standardPct !== undefined) stdBtn.textContent = `尺寸標準 : ${config.fitSummary.standardPct}%`;
+            if (largeBtn && config.fitSummary.largePct !== undefined) largeBtn.textContent = `偏大 : ${config.fitSummary.largePct}%`;
+        }
+
+        renderSizeGuideTable();
+        renderBuyerFitTable();
+    } catch (err) {
+        console.error('載入尺寸設定檔失敗:', err);
+    }
+}
 
 // 格式化數值（若切換為 in 則除以 2.54 並保留 1 位小數）
 function formatDimensionValue(cmVal) {
@@ -1172,6 +1199,7 @@ function renderSizeGuideTable() {
     if (!thead || !tbody) return;
 
     const dataset = currentSizeTab === 'product' ? productSizeData : bodySizeData;
+    if (!dataset.headers || dataset.headers.length === 0) return;
 
     thead.innerHTML = `
         <tr>
@@ -1271,31 +1299,30 @@ function closeSizeGuideModal() {
     }, 300);
 }
 
-// 買家實測數據（完全比照截圖 13 筆資料，cm 基準值，null 代表顯示 '-'）
-const buyerFitData = [
-    { height: 185, weight: 81, size: 'S',   bust: 107,  waist: 91, hips: 106  },
-    { height: 150, weight: 52, size: 'S',   bust: 82,   waist: 72, hips: 82   },
-    { height: 183, weight: 76, size: 'S',   bust: 108,  waist: 95, hips: 109  },
-    { height: 163, weight: 80, size: 'M',   bust: 90,   waist: 70, hips: 100  },
-    { height: 158, weight: 68, size: 'M',   bust: 102,  waist: 92, hips: 108  },
-    { height: 162, weight: 66, size: 'M',   bust: 92,   waist: 88, hips: 104  },
-    { height: 183, weight: 76, size: 'L',   bust: 108,  waist: 95, hips: 109  },
-    { height: 172, weight: 74, size: 'L',   bust: 112,  waist: 93, hips: 106  },
-    { height: 171, weight: 68, size: 'L',   bust: 103,  waist: 91, hips: 104  },
-    { height: 159, weight: 48, size: 'XL',  bust: 90,   waist: 90, hips: 90   },
-    { height: 180, weight: 91, size: 'XL',  bust: null, waist: 91, hips: null },
-    { height: 194, weight: 95, size: 'XXL', bust: 110,  waist: 88, hips: 113  },
-    { height: 183, weight: 90, size: 'XXL', bust: 112,  waist: 91, hips: null }
-];
+// 切換「偏小 / 尺寸標準 / 偏大」買家實測分頁
+function switchBuyerFitTab(tabKey) {
+    currentBuyerFitTab = tabKey;
+    const tabs = ['small', 'standard', 'large'];
+    tabs.forEach(key => {
+        const btn = document.getElementById(`fit-tab-${key}`);
+        if (!btn) return;
+        if (key === tabKey) {
+            btn.className = 'pb-1 font-bold text-textDark border-b-2 border-black transition cursor-pointer';
+        } else {
+            btn.className = 'pb-1 text-textMuted hover:text-textDark border-b-2 border-transparent transition cursor-pointer';
+        }
+    });
+    renderBuyerFitTable();
+}
 
-// 渲染「買家對尺寸適合度的評語」下方的 13 筆購買者實測表格
+// 渲染「買家對尺寸適合度的評語」下方的購買者實測表格
 function renderBuyerFitTable() {
     const tbody = document.getElementById('buyer-fit-tbody');
     if (!tbody) return;
 
     const unitLabel = document.getElementById('buyer-unit-label');
     if (unitLabel) {
-        unitLabel.textContent = currentSizeUnit === 'cm' ? '(cm/kg)' : '(in/kg)';
+        unitLabel.textContent = currentSizeUnit === 'cm' ? '(cm/kg)' : '(inch/kg)';
     }
 
     const formatCell = (val) => {
@@ -1303,7 +1330,9 @@ function renderBuyerFitTable() {
         return formatDimensionValue(val);
     };
 
-    tbody.innerHTML = buyerFitData.map((row, idx) => {
+    const rows = buyerFitDataMap[currentBuyerFitTab] || buyerFitDataMap.standard || [];
+
+    tbody.innerHTML = rows.map((row, idx) => {
         const isEven = idx % 2 === 1;
         const rowBg = isEven ? 'bg-gray-50/70' : 'bg-white';
         const heightText = currentSizeUnit === 'cm'

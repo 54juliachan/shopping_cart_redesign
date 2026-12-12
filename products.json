@@ -105,12 +105,12 @@
   },
   "102": {
     "id": "102",
-    "pageTitle": "商品詳情 - Major Grit 男士毛絨刺繡拉鍊連帽外套",
-    "title": "Major Grit 男士毛絨刺繡拉鍊連帽外套，假兩件設計，秋季街頭潮流",
+    "pageTitle": "商品詳情 - Manfinity Hypemode 文字連帽衫",
+    "title": "Manfinity Hypemode 白色創意文字圖案刺繡金屬拉鍊連帽衫",
     "badge": "Trend",
-    "price": 399,
-    "originalPrice": 560,
-    "storeName": "Major Grit",
+    "price": 275,
+    "originalPrice": 412,
+    "storeName": "Manfinity Hypemode",
     "storeLogo": "img/coat/coat02/102_logo.jpg",
     "storeStats": "97% 滿意評價 · 熱銷商品 800+",
     "sizes": [
@@ -143,41 +143,41 @@
       "pattern": "刺繡 / 印花"
     },
     "specs": {
-      "材質": "毛絨抓絨",
-      "成分": "65% 棉, 35% 聚酯纖維",
-      "細節": "刺繡, 口袋, 拉鍊",
+      "材質": "針織面料",
+      "成分": "100% 滌綸",
+      "細節": "抽繩, 口袋, 拉鍊",
       "合身類型": "寬鬆",
       "領口": "連帽, 拉鍊",
-      "圖案": "字母, 刺繡",
+      "圖案": "繪圖, 字母",
       "袖型": "落肩袖",
-      "風格": "街頭潮流",
+      "風格": "先鋒潮流-街頭休閒, 休閒-基本款",
       "類型": "拉鍊連帽衫",
-      "下擺形狀": "羅紋下擺",
-      "適用人群": "常規",
-      "顏色": "灰色",
+      "下擺形狀": "下擺收口",
+      "適用人群": "中性",
+      "顏色": "淺灰色",
       "袖長": "長袖",
       "長度": "常規",
       "套裝數": "1件套",
-      "布料彈性": "微彈",
-      "護理說明/注意事項": "可機洗, 不可漂白",
-      "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
+      "布料彈性": "低彈",
+      "是否加絨": "是",
+      "護理說明/注意事項": "手洗,不可乾洗",
+      "成衣厚薄標準標籤": "冬季款(10/50以下)",
       "是否透明": "否",
-      "SKU": "sm24091088471102",
+      "SKU": "sm260630192786825146369",
       "商品編號": "152347677"
     }
   },
   "103": {
     "id": "103",
-    "pageTitle": "商品詳情 - 街頭寬鬆純色連帽拉鍊外套",
-    "title": "Manfinity EMRG 男士街頭寬鬆純色連帽拉鍊外套，秋季重磅衛衣",
+    "pageTitle": "商品詳情 - PAVTROS 復古連帽衛衣",
+    "title": "PAVTROS 街頭服飾，復古風，連帽衛衣，針織連帽開衫，運動服，鮑文絨面面料，奢華品質，品牌標誌，個性化訂製，街頭服飾，休閒，時尚，返校季，節日禮物，禮物",
     "badge": "Trend",
-    "price": 420,
-    "originalPrice": 590,
-    "storeName": "Manfinity EMRG",
-    "storeLogo": "img/coat/coat01/101_logo.jpg",
+    "price": 486,
+    "originalPrice": 780,
+    "storeName": "PAVTROS",
+    "storeLogo": "img/coat/coat03/103_logo.jpg",
     "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
     "sizes": [
-      "XS",
       "S",
       "M",
       "L",
@@ -187,6 +187,33 @@
     "defaultColor": "灰色",
     "defaultSize": "M",
     "colors": [
+      {
+        "name": "黑色",
+        "swatch": "img/coat/coat01/101-black01.png",
+        "images": [
+          "img/coat/coat03/103-black01.png",
+          "img/coat/coat03/103-black02.png",
+          "img/coat/coat03/103-black03.png",
+          "img/coat/coat03/103-black04.png",
+          "img/coat/coat03/103-black05.png",
+          "img/coat/coat03/103-black06.png",
+          "img/coat/coat03/103-black07.png",
+            "img/coat/coat03/103-black08.png"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/coat/coat03/103-red01.png",
+        "images": [
+          "img/coat/coat03/103-red01.png",
+          "img/coat/coat03/103-red02.png",
+          "img/coat/coat03/103-red03.png",
+          "img/coat/coat03/103-red04.png",
+          "img/coat/coat03/103-red05.png",
+          "img/coat/coat03/103-red06.png",
+            "img/coat/coat03/103-red07.png"
+        ]
+      },
       {
         "name": "灰色",
         "swatch": "img/coat/coat03/103-gray01.png",
@@ -201,36 +228,122 @@
           "img/coat/coat03/103-gray08.png",
           "img/coat/coat03/103-gray09.png"
         ]
+      },
+      {
+        "name": "綠色",
+        "swatch": "img/coat/coat03/103-green01.png",
+        "images": [
+          "img/coat/coat03/103-green01.png",
+          "img/coat/coat03/103-green02.png",
+          "img/coat/coat03/103-green03.png",
+          "img/coat/coat03/103-green04.png",
+          "img/coat/coat03/103-green05.png",
+          "img/coat/coat03/103-green06.png",
+          "img/coat/coat03/103-green07.png"
+        ]
       }
     ],
     "summaryDetails": {
-      "material": "抓絨衛衣布",
-      "composition": "100% 聚酯纖維",
-      "style": "休閒街頭",
-      "pattern": "純色"
+      "material": "織物",
+      "composition": "100% 滌綸",
+      "style": "運動戶外",
+      "pattern": "拼色"
     },
     "specs": {
-      "材質": "抓絨衛衣布",
-      "成分": "100% 聚酯纖維",
-      "細節": "口袋, 拉鍊, 抽繩",
-      "合身類型": "寬鬆",
+      "材質": "織物",
+      "成分": "100% 滌綸",
+      "細節": "口袋, 拉鍊, 羅紋針織",
+      "合身類型": "超寬鬆",
       "領口": "連帽, 拉鍊",
-      "圖案": "純色",
-      "袖型": "落肩袖",
-      "風格": "休閒街頭",
+      "圖案": "撞色",
+      "袖型": "常規袖",
+      "風格": "運動戶外-健身通勤",
       "類型": "拉鍊連帽衫",
       "下擺形狀": "常規",
       "適用人群": "常規",
-      "顏色": "灰色",
+      "節日": "萬聖節",
+      "顏色": "綠色",
       "袖長": "長袖",
-      "長度": "常規",
+      "長度": "短",
       "套裝數": "1件套",
-      "布料彈性": "無彈",
-      "護理說明/注意事項": "可機洗",
+      "布料彈性": "低彈",
+      "護理說明/注意事項": "可機洗,可乾洗",
       "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
       "是否透明": "否",
-      "SKU": "sm24091088471103",
+      "SKU": "sm260916115075297350268",
       "商品編號": "152347678"
     }
+  },
+  "104": {
+    "id": "104",
+    "pageTitle": "商品詳情 - 灰色條紋運動夾克",
+    "title": "灰色字母條紋運動衫秋季夾克休閒街頭風日常百搭",
+    "badge": "Trend",
+    "price": 202,
+    "originalPrice": 346,
+    "storeName": "SHEIN EVRYDAY Kids",
+    "storeLogo": "img/coat/coat04/104_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "13Y(152-158cm)",
+      "14Y(158-162cm)",
+      "15Y(162-166cm)",
+      "16Y(166-170cm)"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "黑色",
+        "swatch": "img/coat/coat01/101-black01.png",
+        "images": [
+          "img/coat/coat04/104-black01.png",
+          "img/coat/coat04/104-black02.png",
+          "img/coat/coat04/104-black03.png",
+          "img/coat/coat04/104-black04.png",
+          "img/coat/coat04/104-black05.png",
+          "img/coat/coat04/104-black06.png"
+        ]
+      },
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat04/104-gray01.png",
+        "images": [
+          "img/coat/coat04/104-gray01.png",
+          "img/coat/coat04/104-gray02.png",
+          "img/coat/coat04/104-gray03.png",
+          "img/coat/coat04/104-gray04.png",
+          "img/coat/coat04/104-gray05.png",
+          "img/coat/coat04/104-gray06.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "滌綸",
+  "composition": "100% 滌綸",
+  "style": "日常休閒",
+  "pattern": "字母, 條紋"
+    },
+    "specs": {
+  "細節": "貼布, 拉鍊, 口袋",
+  "領口": "連帽",
+  "圖案": "字母, 條紋",
+  "袖型": "落肩袖",
+  "風格": "日常休閒",
+  "類型": "開襟",
+  "下擺形狀": "下擺收口",
+  "是否加絨": "是",
+  "顏色": "灰色",
+  "袖長": "七分袖",
+  "長度": "常規",
+  "合身類型": "寬鬆",
+  "布料彈性": "低彈",
+  "材質": "滌綸",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "可機洗,不可乾洗",
+  "內襯": "無內襯",
+  "是否透明": "否",
+  "SKU": "sk260703174602296713709"
+}
   }
 }

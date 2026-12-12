@@ -1422,11 +1422,23 @@ async function initSizeGuideData() {
 }
 
 // 格式化數值（若切換為 in 則除以 2.54 並保留 1 位小數）
+// 格式化數值（支援單一數字與 "152-158" 範圍字串，切換為 in 時自動換算）
 function formatDimensionValue(cmVal) {
-    if (currentSizeUnit === 'cm') {
-        return Number.isInteger(cmVal) ? cmVal : cmVal.toFixed(1);
+    if (typeof cmVal === 'string' && cmVal.includes('-')) {
+        if (currentSizeUnit === 'cm') return cmVal;
+        return cmVal
+            .split('-')
+            .map(v => (parseFloat(v) / 2.54).toFixed(1))
+            .join('-');
     }
-    return (cmVal / 2.54).toFixed(1);
+
+    const num = Number(cmVal);
+    if (isNaN(num)) return cmVal;
+
+    if (currentSizeUnit === 'cm') {
+        return Number.isInteger(num) ? num : num.toFixed(1);
+    }
+    return (num / 2.54).toFixed(1);
 }
 
 // 渲染尺寸指南表格

@@ -1,0 +1,50 @@
+{
+  "measureDiagram": "img/coat/coat03/103_measure.png",
+  "fitScale": {
+    "fitPosition": "100%",
+    "stretchPosition": "33%"
+  },
+  "fitSummary": {
+    "smallPct": 8,
+    "standardPct": 88,
+    "largePct": 4
+  },
+  "productSize": {
+    "headers": ["尺寸", "肩寬", "胸圍", "長度", "袖長", "袖口"],
+    "rows": [
+      { "size": "XS",  "values": [63,   124, 58, 55,   18.6] },
+      { "size": "S",   "values": [65,   128, 60, 55.5, 19.8] },
+      { "size": "M",   "values": [67,   132, 62, 56,   21]   },
+      { "size": "L",   "values": [69.5, 137, 64, 56.5, 22.2] },
+      { "size": "XL",  "values": [72,   142, 66, 57,   23.4] },
+      { "size": "XXL", "values": [74.5, 147, 68, 57.5, 24.6] }
+    ]
+  },
+  "bodySize": {
+    "headers": [],
+    "rows": []
+  },
+  "buyerFit": {
+    "small": [
+      { "height": 178, "weight": 78, "size": "M", "bust": 99,  "waist": 80, "hips": 97  },
+      { "height": 179, "weight": 72, "size": "L", "bust": 100, "waist": 85, "hips": 100 }
+    ],
+    "standard": [
+      { "height": 156, "weight": 69,  "size": "XS",  "bust": 115,  "waist": 98,   "hips": 100  },
+      { "height": 170, "weight": 76,  "size": "XS",  "bust": 107,  "waist": 84,   "hips": 101  },
+      { "height": 148, "weight": 47,  "size": "XS",  "bust": null, "waist": null, "hips": null },
+      { "height": 162, "weight": 63,  "size": "S",   "bust": 100,  "waist": 86,   "hips": 97   },
+      { "height": 175, "weight": 50,  "size": "S",   "bust": 80,   "waist": 70,   "hips": 80   },
+      { "height": 150, "weight": 70,  "size": "S",   "bust": 95,   "waist": 95,   "hips": 107  },
+      { "height": 162, "weight": 64,  "size": "M",   "bust": 81,   "waist": 80,   "hips": 100  },
+      { "height": 155, "weight": 51,  "size": "M",   "bust": null, "waist": 72,   "hips": null },
+      { "height": 163, "weight": 86,  "size": "M",   "bust": 95,   "waist": 87,   "hips": 115  },
+      { "height": 176, "weight": 57,  "size": "L",   "bust": 96,   "waist": 98,   "hips": 80   },
+      { "height": 170, "weight": 105, "size": "XXL", "bust": null, "waist": null, "hips": null }
+    ],
+    "large": [
+      { "height": 170, "weight": 56, "size": "M",  "bust": 80, "waist": 67, "hips": 85 },
+      { "height": 158, "weight": 50, "size": "XL", "bust": 70, "waist": 82, "hips": 80 }
+    ]
+  }
+}

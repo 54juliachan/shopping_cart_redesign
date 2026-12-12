@@ -345,5 +345,176 @@
   "是否透明": "否",
   "SKU": "sk260703174602296713709"
 }
+  },
+  "105": {
+    "id": "105",
+    "pageTitle": "商品詳情 - 純色抽繩連帽衫",
+    "title": "INAWLY 純色拉鍊抽繩保暖連帽衫，長袖上衣，適合畢業季、教師節、秋季返校季穿著",
+    "badge": "Trend",
+    "price": 274,
+    "originalPrice": 302,
+    "storeName": "INAWLY",
+    "storeLogo": "img/coat/coat04/105_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "黑色",
+        "swatch": "img/coat/coat05/105-black01.png",
+        "images": [
+          "img/coat/coat05/105-black01.png",
+          "img/coat/coat05/105-black02.png",
+          "img/coat/coat05/105-black03.png",
+          "img/coat/coat05/105-black04.png"
+        ]
+      },
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat05/105-gray01.png",
+        "images": [
+          "img/coat/coat05/105-gray01.png",
+          "img/coat/coat05/105-gray02.png",
+          "img/coat/coat05/105-gray03.png",
+          "img/coat/coat05/105-gray04.png",
+          "img/coat/coat05/105-gray05.png"
+        ]
+      },
+      {
+        "name": "白色",
+        "swatch": "img/coat/coat05/105-white01.png",
+        "images": [
+          "img/coat/coat05/105-white01.png",
+          "img/coat/coat05/105-white02.png",
+          "img/coat/coat05/105-white03.png",
+          "img/coat/coat05/105-white04.png"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/coat/coat05/105-red01.png",
+        "images": [
+          "img/coat/coat05/105-red01.png",
+          "img/coat/coat05/105-red02.png",
+          "img/coat/coat05/105-red03.png",
+          "img/coat/coat05/105-red04.png"
+        ]
+      },
+      {
+        "name": "玫紅色",
+        "swatch": "img/coat/coat05/105-pink01.png",
+        "images": [
+          "img/coat/coat05/105-pink01.png",
+          "img/coat/coat05/105-pink02.png",
+          "img/coat/coat05/105-pink03.png",
+          "img/coat/coat05/105-pink04.png"
+        ]
+      },
+      {
+        "name": "綠色",
+        "swatch": "img/coat/coat05/105-green01.png",
+        "images": [
+          "img/coat/coat05/105-green01.png",
+          "img/coat/coat05/105-green02.png",
+          "img/coat/coat05/105-green03.png",
+          "img/coat/coat05/105-green04.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "織物",
+  "composition": "100% 滌綸",
+  "style": "日常休閒",
+  "pattern": "純色"
+    },
+    "specs": {
+  "領口": "連帽",
+  "圖案": "純色",
+  "袖型": "落肩袖",
+  "是否加絨": "否",
+  "下擺形狀": "常規",
+  "節日": "教師節, 開學/畢業季",
+  "顏色": "玫紅色",
+  "細節": "抽繩, 口袋, 拉鍊",
+  "風格": "休閒",
+  "場合": "居家, 日常",
+  "類型": "開襟",
+  "內襯": "無內襯",
+  "袖長": "長袖",
+  "是否透明": "否",
+  "長度": "常規",
+  "合身類型": "超寬鬆",
+  "布料彈性": "低彈",
+  "成分": "100% 滌綸",
+  "材質": "織物",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "成衣厚薄標準標籤": "春季/秋季 (18-25°C/63-77)",
+  "SKU": "sw2108130801058568"
+}
+  },
+  "106": {
+    "id": "106",
+    "pageTitle": "商品詳情 - 純色抽繩連帽衫",
+    "title": "INAWLY 純色拉鍊抽繩保暖連帽衫，長袖上衣，適合畢業季、教師節、秋季返校季穿著",
+    "badge": "Trend",
+    "price": 420,
+    "originalPrice": 609,
+    "storeName": "Yiwu clothing",
+    "storeLogo": "img/coat/coat06/106_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat06/106-gray01.png",
+        "images": [
+          "img/coat/coat06/106-gray01.png",
+          "img/coat/coat06/106-gray02.png",
+          "img/coat/coat06/106-gray03.png",
+          "img/coat/coat06/106-gray04.png",
+          "img/coat/coat06/106-gray05.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "100% 滌綸",
+  "style": "日常休閒",
+  "pattern": "純色"
+    },
+    "specs": {
+  "領口": "連帽",
+  "袖型": "常規袖",
+  "下擺形狀": "常規",
+  "是否加絨": "否",
+  "節日": "萬聖節, 感恩節, 返校季",
+  "顏色": "灰色",
+  "細節": "拉鍊",
+  "風格": "休閒",
+  "場合": "日常",
+  "袖長": "長袖",
+  "長度": "短",
+  "合身類型": "寬鬆",
+  "布料彈性": "中度彈力",
+  "材質": "針織面料",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "是否透明": "否",
+  "SKU": "sz25060553484847575"
+}
   }
 }

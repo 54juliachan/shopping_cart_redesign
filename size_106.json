@@ -1,0 +1,48 @@
+{
+  "measureDiagram": "img/coat/coat01/103_measure.png",
+  "fitScale": {
+    "fitPosition": "75%",
+    "stretchPosition": "67%"
+  },
+  "fitSummary": {
+    "smallPct": 5,
+    "standardPct": 92,
+    "largePct": 3
+  },
+  "productSize": {
+    "headers": ["尺寸", "胸圍", "長度", "袖長"],
+    "rows": [
+      { "size": "S", "values": [100, 57.5, 59] },
+      { "size": "M", "values": [104, 58.5, 60] },
+      { "size": "L", "values": [110, 59.5, 61] },
+      { "size": "XL", "values": [116, 60.5, 62] }
+    ]
+  },
+  "bodySize": {
+    "headers": ["尺寸", "高度", "胸圍", "腰圍", "臀圍"],
+    "rows": [
+      { "size": "S", "values": ["165-170", "86-90", "66-70", "91-95"] },
+      { "size": "M", "values": ["165-170", "90-94", "70-74", "95-99"] },
+      { "size": "L", "values": ["170-175", "94-100", "74-80", "99-105"] },
+      { "size": "XL", "values": ["170-175", "100-106", "80-86", "105-111"] }
+    ]
+  },
+  "buyerFit": {
+    "small": [],
+    "standard": [
+      { "height": 168, "weight": 61, "size": "S", "bust": null, "waist": null, "hips": null },
+      { "height": 150, "weight": 45, "size": "S", "bust": 75, "waist": 58, "hips": 88 },
+      { "height": 155, "weight": 49, "size": "S", "bust": 85, "waist": 64, "hips": 94 },
+      { "height": 171, "weight": 58, "size": "M", "bust": 90, "waist": 74, "hips": 97 },
+      { "height": 160, "weight": 56, "size": "M", "bust": 83, "waist": 78, "hips": 92 },
+      { "height": 162, "weight": 50, "size": "M", "bust": 94, "waist": 64, "hips": 84 },
+      { "height": 153, "weight": 53, "size": "L", "bust": 90, "waist": 66, "hips": 90 },
+      { "height": 155, "weight": 74, "size": "L", "bust": 110, "waist": 97, "hips": 110 },
+      { "height": 166, "weight": 63, "size": "L", "bust": 91, "waist": 73, "hips": 103 },
+      { "height": 160, "weight": 55, "size": "XL", "bust": 102, "waist": 80, "hips": 90 },
+      { "height": 170, "weight": 68, "size": "XL", "bust": 95, "waist": 80, "hips": 102 },
+      { "height": 174, "weight": 68, "size": "XL", "bust": 100, "waist": 79, "hips": 111 }
+    ],
+    "large": []
+  }
+}

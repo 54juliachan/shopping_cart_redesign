@@ -652,14 +652,19 @@ function closeLightbox() {
     if (lb) lb.classList.add('hidden');
 }
 
-// 載入 reviews_101.json 並初始化評價區塊
+// 載入對應商品編號的 reviews_xxx.json 並初始化評價區塊
 async function initProductReviews() {
     const previewContainer = document.getElementById('preview-reviews-container');
     if (!previewContainer) return; // 僅在商品詳情頁執行
 
+    // 自動從網址 (例如 product_details_102.html) 擷取編號，預設為 101
+    const match = window.location.pathname.match(/product_details_(\d+)\.html/);
+    const productId = match ? match[1] : '101';
+    const reviewFile = `reviews_${productId}.json`;
+
     try {
-        const res = await fetch('reviews_101.json');
-        if (!res.ok) throw new Error('無法讀取 reviews_101.json');
+        const res = await fetch(reviewFile);
+        if (!res.ok) throw new Error(`無法讀取 ${reviewFile}`);
         const rawReviews = await res.json();
 
         // 一律依照日期由新到舊排序（最新日期在最上方）
@@ -670,7 +675,7 @@ async function initProductReviews() {
         renderModalReviews();
     } catch (err) {
         console.error('載入評論資料失敗:', err);
-        previewContainer.innerHTML = `<div class="text-xs text-red-500 py-2">無法載入評論檔案 (請確認使用本機伺服器如 Live Server 或部署至 Vercel 檢視)</div>`;
+        previewContainer.innerHTML = `<div class="text-xs text-red-500 py-2">無法載入評論檔案 ${reviewFile} (請確認檔案存在並透過本機伺服器或 Vercel 檢視)</div>`;
     }
 }
 
@@ -737,11 +742,12 @@ function renderPreviewReviews(reviews) {
     const container = document.getElementById('preview-reviews-container');
     if (!container) return;
 
-    // 優先挑選有實質內容且有幫助數較高的代表性評論作為首頁預覽
-    const featured = [
-        reviews.find(r => r.id === 'r076') || reviews[0],
-        reviews.find(r => r.id === 'r010') || reviews[1]
-    ].filter(Boolean);
+    // 過濾掉無實質文字的評分，並優先依照「有幫助」票數排序挑出前 2 則
+    const meaningfulReviews = reviews
+        .filter(r => r.comment && r.comment !== '顧客僅提交了星級評分' && r.comment !== '未提供書面評論')
+        .sort((a, b) => (b.helpful || 0) - (a.helpful || 0));
+
+    const featured = (meaningfulReviews.length >= 2 ? meaningfulReviews : reviews).slice(0, 2);
 
     container.innerHTML = featured.map((rev, idx) => `
         <div class="text-xs space-y-1 ${idx > 0 ? 'pt-2.5 border-t border-gray-50' : ''}">
@@ -982,51 +988,75 @@ function addToCart(productName) {
     const colorEl = document.getElementById('selected-color-text');
     const sizeEl = document.getElementById('selected-size-text');
 
-    // 若在商品詳情頁 (product_details_101.html) 點擊加入購物車
+    // 若在商品詳情頁 (product_details_xxx.html) 點擊加入購物車
     if (colorEl && sizeEl) {
+        const match = window.location.pathname.match(/product_details_(\d+)\.html/);
+        const productId = match ? match[1] : '101';
+
         const selectedColor = colorEl.textContent.trim();
         const selectedSize = sizeEl.textContent.trim();
         const variantStr = `${selectedColor} / ${selectedSize}`;
 
-        // 對應顏色圓點色碼與該顏色的首張商品圖
+        // 1. 動態讀取當前頁面的商品標題、售價、原價與店家名稱
+        const titleEl = document.getElementById('product-title') || document.querySelector('h1');
+        const productTitle = titleEl ? titleEl.textContent.trim() : (productName || 'SHEIN 精選連帽外套');
+
+        const priceEl = document.getElementById('product-price');
+        const productPrice = priceEl ? parseInt(priceEl.textContent.replace(/[^\d]/g, ''), 10) : 486;
+
+        const origPriceEl = document.getElementById('product-original-price');
+        const productOrigPrice = origPriceEl ? parseInt(origPriceEl.textContent.replace(/[^\d]/g, ''), 10) : Math.round(productPrice * 1.4);
+
+        const storeEl = document.getElementById('product-store-name');
+        const storeName = storeEl ? storeEl.textContent.trim() : 'Manfinity EMRG';
+        const storeId = `store-${storeName.toLowerCase().replace(/\s+/g, '-')}`;
+
+        // 2. 優先抓取當前輪播圖的第一張圖片，避免吃到 101 的寫死路徑
+        const firstCarouselImg = document.querySelector('#image-carousel img') || document.getElementById('main-product-img');
+        const productImg = firstCarouselImg ? firstCarouselImg.getAttribute('src') : 'img/coat/coat01/101-gray01.webp';
+
+        // 對應顏色圓點色碼
         const colorHexMap = {
             '黑色': '#1f2937',
             '棕色': '#78350f',
             '灰色': '#9ca3af',
-            '紅色': '#b91c1c'
+            '淺灰色': '#d1d5db',
+            '紅色': '#b91c1c',
+            '淺藍色': '#93c5fd',
+            '粉色': '#f9a8d4'
         };
-        const productImg = (typeof colorImageGalleries !== 'undefined' && colorImageGalleries[selectedColor])
-            ? colorImageGalleries[selectedColor][0]
-            : (document.getElementById('main-product-img')?.src || 'img/coat/coat01/101-gray01.webp');
 
         // 讀取最新購物車狀態
         cartData = loadCartData();
 
-        // 尋找或建立「Manfinity EMRG」商店分組
-        let targetStore = cartData.find(s => s.storeId === 'store-manfinity');
+        // 尋找或建立對應的商店分組
+        let targetStore = cartData.find(s => s.storeId === storeId);
         if (!targetStore) {
             targetStore = {
-                storeId: 'store-manfinity',
-                storeName: 'Manfinity EMRG',
+                storeId: storeId,
+                storeName: storeName,
                 items: []
             };
-            // 插入在購物車最上方方便受試者看到
             cartData.unshift(targetStore);
         }
 
-        // 若購物車內已有相同顏色與尺寸，直接增加數量；否則新增一筆商品
-        const existingItem = targetStore.items.find(i => i.variant === variantStr);
+        // 用「商品編號 + 規格」比對是否已存在，避免 101 與 102 同為「灰色 / M」時被誤併成同一件
+        const existingItem = targetStore.items.find(
+            i => String(i.productId) === String(productId) && i.variant === variantStr
+        );
+
         if (existingItem) {
             existingItem.quantity += 1;
             existingItem.selected = true;
         } else {
             targetStore.items.push({
                 id: Date.now(),
-                title: 'Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款',
+                productId: productId,
+                title: productTitle,
                 variant: variantStr,
                 variantColor: colorHexMap[selectedColor] || '#9ca3af',
-                price: 486,
-                originalPrice: 780,
+                price: productPrice,
+                originalPrice: productOrigPrice,
                 quantity: 1,
                 image: productImg,
                 selected: true
@@ -1035,7 +1065,7 @@ function addToCart(productName) {
 
         // 存入 localStorage 並立刻更新右上角紅底白字數字
         saveCartData(cartData);
-        alert(`已成功將商品（顏色: ${selectedColor}，尺寸: ${selectedSize}）加入購物車！`);
+        showToast('成功加入購物車', 'fa-cart-shopping', 'text-white');
         return;
     }
 
@@ -1091,21 +1121,38 @@ function openCart() { showToast(`前往購物車 (${cartCount})`, 'fa-cart-shopp
 function toggleFilterDrawer() { showToast('開啟高級篩選面板', 'fa-sliders', 'text-purple-400'); }
 
 let toastTimeout;
-function showToast(message, iconClass = 'fa-circle-check', iconColorClass = 'text-emerald-400') {
-    const toast = document.getElementById('toast');
+function showToast(message, iconClass = 'fa-cart-shopping', iconColorClass = 'text-white') {
+    let toast = document.getElementById('toast');
+
+    // 若頁面沒有 #toast 則自動建立
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.innerHTML = `
+            <i id="toast-icon"></i>
+            <span id="toast-msg"></span>
+        `;
+        document.body.appendChild(toast);
+    }
+
+    // 強制統一套用黑色半透明簡約風樣式，覆蓋原本 HTML 裡寫死的舊樣式
+    toast.className = 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[9999] bg-black/80 backdrop-blur-md text-white px-5 py-3.5 rounded-xl shadow-xl flex flex-col items-center justify-center space-y-2 transition-all duration-200 min-w-[140px] opacity-100 scale-100 pointer-events-none';
+
     const toastMsg = document.getElementById('toast-msg');
     const toastIcon = document.getElementById('toast-icon');
-    if (!toast || !toastMsg || !toastIcon) return;
+    if (toastMsg) {
+        toastMsg.textContent = message;
+        toastMsg.className = 'text-xs font-medium tracking-wide whitespace-nowrap text-white';
+    }
+    if (toastIcon) {
+        toastIcon.className = `fa-solid ${iconClass} text-xl ${iconColorClass}`;
+    }
 
-    toastMsg.textContent = message;
-    toastIcon.className = `fa-solid ${iconClass} ${iconColorClass}`;
-    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
-    toast.classList.add('opacity-100', 'translate-y-0');
-
+    // 2 秒後自動淡出消失
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'scale-100');
+        toast.classList.add('opacity-0', 'scale-95');
     }, 2000);
 }
 
@@ -1150,7 +1197,15 @@ async function initSizeGuideData() {
         const config = await res.json();
 
         if (config.productSize) productSizeData = config.productSize;
-        if (config.bodySize) bodySizeData = config.bodySize;
+        const bodyTabBtn = document.getElementById('size-tab-body');
+        if (config.bodySize && config.bodySize.rows && config.bodySize.rows.length > 0) {
+            bodySizeData = config.bodySize;
+            if (bodyTabBtn) bodyTabBtn.classList.remove('hidden');
+        } else {
+            bodySizeData = { headers: [], rows: [] };
+            if (bodyTabBtn) bodyTabBtn.classList.add('hidden');
+            currentSizeTab = 'product';
+        }
         if (config.buyerFit) buyerFitDataMap = config.buyerFit;
 
         // 同步更新測量示意圖（若有設定）
@@ -1193,13 +1248,18 @@ function formatDimensionValue(cmVal) {
 }
 
 // 渲染尺寸指南表格
+// 渲染尺寸指南表格
 function renderSizeGuideTable() {
     const thead = document.getElementById('size-guide-thead');
     const tbody = document.getElementById('size-guide-tbody');
     if (!thead || !tbody) return;
 
     const dataset = currentSizeTab === 'product' ? productSizeData : bodySizeData;
-    if (!dataset.headers || dataset.headers.length === 0) return;
+    if (!dataset || !dataset.headers || dataset.headers.length === 0) {
+        thead.innerHTML = '';
+        tbody.innerHTML = '<tr><td class="py-6 text-center text-xs text-textMuted">暫無測量數據</td></tr>';
+        return;
+    }
 
     thead.innerHTML = `
         <tr>

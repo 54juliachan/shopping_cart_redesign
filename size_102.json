@@ -1,0 +1,38 @@
+{
+  "measureDiagram": "img/coat/coat02/102_measure.png",
+  "fitScale": {
+    "fitPosition": "75%",
+    "stretchPosition": "33%"
+  },
+  "fitSummary": {
+    "smallPct": 6,
+    "standardPct": 92,
+    "largePct": 2
+  },
+  "productSize": {
+    "headers": ["尺寸", "肩寬", "胸圍", "長度", "袖長", "臂圍", "袖口"],
+    "rows": [
+      { "size": "XS",  "values": [56,   112, 64, 59,   43.6, 19.6] },
+      { "size": "S",   "values": [58,   116, 66, 59.5, 44.8, 20.8] },
+      { "size": "M",   "values": [60,   120, 68, 60,   46,   22]   },
+      { "size": "L",   "values": [62.5, 125, 70, 60.5, 47.4, 23.2] },
+      { "size": "XL",  "values": [65,   130, 72, 61,   48.8, 24.4] },
+      { "size": "XXL", "values": [67.5, 135, 74, 61.5, 50.2, 25.6] }
+    ]
+  },
+  "bodySize": null,
+  "buyerFit": {
+    "small": [
+      { "height": 183, "weight": 72, "size": "L", "bust": 96, "waist": 85, "hips": 90 }
+    ],
+    "standard": [
+      { "height": 165, "weight": 48, "size": "S", "bust": 71,   "waist": 55,   "hips": 80   },
+      { "height": 152, "weight": 43, "size": "S", "bust": 81,   "waist": 68,   "hips": 82   },
+      { "height": 175, "weight": 55, "size": "S", "bust": null, "waist": null, "hips": null },
+      { "height": 135, "weight": 40, "size": "M", "bust": 72,   "waist": 57,   "hips": 83   },
+      { "height": 180, "weight": 68, "size": "M", "bust": 100,  "waist": 89,   "hips": 108  },
+      { "height": 160, "weight": 58, "size": "M", "bust": null, "waist": null, "hips": null }
+    ],
+    "large": []
+  }
+}

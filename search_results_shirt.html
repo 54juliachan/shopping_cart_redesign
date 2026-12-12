@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHEIN - 白色t恤 搜尋結果</title>
+    
+    <!-- External Libraries: Tailwind CSS & FontAwesome Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sheinRed: '#E06D75',
+                        sheinDarkRed: '#C8575F',
+                        brandRed: '#FA6338',
+                        tagBg: '#F3F4F6',
+                        textDark: '#111111',
+                        textMuted: '#666666',
+                        textLight: '#999999'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="bg-[#f4f4f4] min-h-screen">
+    <div class="w-full max-w-md mx-auto bg-white min-h-screen relative shadow-xl flex flex-col pb-16">
+
+        <!-- 1. Top Header Bar (Sticky Top) -->
+        <header class="bg-white sticky top-0 z-40 px-3 py-2 border-b border-gray-100 flex items-center justify-between space-x-2">
+            
+            <!-- Left Back Button（點擊直接回到 search.html） -->
+            <button onclick="location.href='search.html'" class="p-1.5 text-gray-800 hover:text-black transition cursor-pointer" aria-label="返回">
+                <i class="fa-solid fa-chevron-left text-lg"></i>
+            </button>
+
+            <!-- Search Input Box Wrapper -->
+            <div class="flex-1 bg-gray-100 rounded-full px-3 py-1.5 flex items-center justify-between focus-within:ring-1 focus-within:ring-gray-400 border border-transparent transition">
+                <div class="flex items-center space-x-2 flex-1 mr-1">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        value="白色T恤" 
+                        placeholder="搜尋商品..." 
+                        oninput="handleInputChange()"
+                        onkeydown="handleKeyPress(event)"
+                        class="w-full bg-transparent text-xs text-textDark font-medium focus:outline-none placeholder-gray-400"
+                    >
+                </div>
+                <div class="flex items-center space-x-2">
+                    <!-- Clear Input Button (x) -->
+                    <button id="clear-input-btn" onclick="clearInput()" class="text-gray-400 hover:text-gray-600 transition p-0.5" aria-label="清除關鍵字">
+                        <i class="fa-solid fa-circle-xmark text-xs"></i>
+                    </button>
+                    <!-- Camera Search Icon -->
+                    <button onclick="triggerCamera()" class="text-gray-600 hover:text-black transition p-0.5" aria-label="相機搜尋">
+                        <i class="fa-solid fa-camera text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Header Actions (Grid View Switch & Wishlist Heart) -->
+            <div class="flex items-center space-x-1.5 pl-1">
+                <!-- Grid Switch Icon (2-Column / 1-Column Toggle) -->
+                <button id="layout-toggle-btn" onclick="toggleLayout()" class="p-1.5 text-gray-800 hover:text-black transition" aria-label="切換版面">
+                    <i id="layout-icon" class="fa-solid fa-[#111] fa-border-all text-lg"></i>
+                </button>
+
+                <!-- Header Wishlist Heart Icon -->
+                <button id="header-heart-btn" onclick="toggleHeaderHeart()" class="p-1.5 text-gray-800 hover:text-rose-500 transition" aria-label="收藏">
+                    <i id="header-heart-icon" class="fa-regular fa-heart text-xl"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1">
+
+            <!-- 4. Sorting & Filter Toolbar (Sticky Below Navigation Header) -->
+            <div class="sticky top-[49px] bg-white z-30 shadow-xs border-b border-gray-100">
+                <!-- Row 1: Primary Sorting Options -->
+                <div class="flex items-center justify-between px-3 py-2 text-xs border-b border-gray-100">
+                    <button onclick="switchSort('recommend')" id="sort-recommend" class="font-bold text-textDark flex items-center space-x-0.5">
+                        <span>推薦</span>
+                        <i class="fa-solid fa-chevron-down text-[9px] ml-0.5"></i>
+                    </button>
+                    <button onclick="switchSort('popular')" id="sort-popular" class="text-gray-600 hover:text-black">
+                        最受歡迎
+                    </button>
+                    <button onclick="switchSort('price')" id="sort-price" class="text-gray-600 hover:text-black flex items-center">
+                        <span>價格</span>
+                        <i class="fa-solid fa-arrow-down-up-across-line text-[10px] ml-1"></i>
+                    </button>
+                    <button onclick="toggleFilterDrawer()" class="text-gray-800 font-medium flex items-center space-x-1 border-l border-gray-200 pl-3">
+                        <span>篩選</span>
+                        <i class="fa-solid fa-[#111] fa-sliders text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Row 2: Secondary Dropdown Filter Chips (Horizontal Scroll View) -->
+                <div class="flex space-x-2 overflow-x-auto no-scrollbar px-3 py-2 text-xs bg-white">
+                    <button onclick="toggleChip(this, '類別')" class="filter-chip flex-shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-md flex items-center space-x-1">
+                        <span>類別</span> <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i>
+                    </button>
+                    <button onclick="toggleChip(this, '尺寸')" class="filter-chip flex-shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-md flex items-center space-x-1">
+                        <span>尺寸</span> <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i>
+                    </button>
+                    <button onclick="toggleChip(this, '細節')" class="filter-chip flex-shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-md flex items-center space-x-1">
+                        <span>細節</span> <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i>
+                    </button>
+                    <button onclick="toggleChip(this, '顏色')" class="filter-chip flex-shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-md flex items-center space-x-1">
+                        <span>顏色</span> <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i>
+                    </button>
+                    <button onclick="toggleChip(this, '材質')" class="filter-chip flex-shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-md flex items-center space-x-1">
+                        <span>材質</span> <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i>
+                    </button>
+                    <button onclick="toggleChip(this, '成分')" class="filter-chip flex-shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-md flex items-center space-x-1">
+                        <span>成分</span> <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i>
+                    </button>
+                    <button onclick="toggleChip(this, '圖案')" class="filter-chip flex-shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-md flex items-center space-x-1">
+                        <span>圖案</span> <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+        <!-- 5. Dynamic Product Grid / List Section -->
+            <section class="p-2">
+                <div id="product-container" class="grid grid-cols-2 gap-2">
+                    
+                    <!-- Product Card 1 -> product_details_201.html -->
+                    <div onclick="location.href='product_details_201.html'" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
+                        <div>
+                            <div class="product-img-wrapper bg-gray-100">
+                                <img src="img/shirt/shirt01/201-white01.png" alt="拼色連帽拉鏈外套" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <span class="absolute top-2 left-2 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">INAWLY</span>
+                                <div class="absolute bottom-2 right-2 flex space-x-1 bg-black/40 backdrop-blur-xs px-1.5 py-0.5 rounded-full">
+                                    <span class="w-2 h-2 rounded-full bg-gray-400 border border-white"></span>
+                                    <span class="w-2 h-2 rounded-full bg-black border border-white"></span>
+                                    <span class="w-2 h-2 rounded-full bg-slate-600 border border-white"></span>
+                                    <span class="text-[8px] text-white font-semibold ml-0.5">9</span>
+                                </div>
+                            </div>
+                            <div class="p-2 space-y-1">
+                                <h3 class="text-xs text-textDark font-normal line-clamp-1 leading-tight">Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款，灰色，短版拉鍊連帽衫</h3>
+                                <div class="inline-flex items-center text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded font-medium">
+                                    <i class="fa-solid fa-trophy text-[9px] mr-1 text-amber-500"></i> #1 熱銷榜 Top 在 口袋 女士外套 &gt;
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-2 pt-0 flex items-center justify-between">
+                            <div>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-[10px] text-brandRed font-bold">NT$</span>
+                                    <span class="text-base text-brandRed font-extrabold leading-none">206</span>
+                                    <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-36%</span>
+                                </div>
+                            </div>
+                            <button onclick="event.stopPropagation(); addToCart('Manfinity EMRG 對比色拼接拉鍊連帽夾克')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -> product_details_202.html -->
+                    <div onclick="openProductDetail('product_details_202.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
+                        <div>
+                            <div class="product-img-wrapper bg-gray-100">
+                                <img src="img/shirt/shirt02/202-white01.png" alt="Manfinity BRENVOR 休閒T恤" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <span class="absolute top-2 left-2 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">BRENVOR</span>
+                                <div class="absolute bottom-2 right-2 flex space-x-1 bg-black/40 backdrop-blur-xs px-1.5 py-0.5 rounded-full">
+                                    <span class="w-2 h-2 rounded-full bg-gray-300 border border-white"></span>
+                                    <span class="w-2 h-2 rounded-full bg-amber-800 border border-white"></span>
+                                    <span class="text-[8px] text-white font-semibold ml-0.5">5</span>
+                                </div>
+                            </div>
+                            <div class="p-2 space-y-1">
+                                <h3 class="text-xs text-textDark font-normal line-clamp-1 leading-tight">Manfinity Hypemode 白色創意文字圖案刺繡金屬拉鍊連帽衫，黑色</h3>
+                                <div class="flex items-center space-x-1 text-[10px] text-gray-500">
+                                    <div class="text-amber-400 space-x-0.5">
+                                        <i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i>
+                                    </div>
+                                    <span>(1000+)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-2 pt-0 flex items-center justify-between">
+                            <div>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-[10px] text-brandRed font-bold">NT$</span>
+                                    <span class="text-base text-brandRed font-extrabold leading-none">151</span>
+                                    <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-39%</span>
+                                </div>
+                            </div>
+                            <button onclick="event.stopPropagation(); addToCart('Manfinity Hypemode 白色創意文字圖案刺繡金屬拉鍊連帽衫')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -> product_details_203.html -->
+                    <div onclick="openProductDetail('product_details_203.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
+                        <div>
+                            <div class="product-img-wrapper bg-gray-100">
+                                <img src="img/shirt/shirt03/203-white01.png" alt="Manfinity BRENVOR 休閒T恤" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="p-2 space-y-1">
+                                <div class="flex items-center space-x-1">
+                                    <span class="bg-indigo-600 text-white text-[9px] italic font-extrabold px-1.5 py-0.2 rounded">Trends</span>
+                                    <span class="text-[10px] text-purple-600 font-medium">#動感街頭夾克 &gt;</span>
+                                </div>
+                                <h3 class="text-xs text-textDark font-normal line-clamp-1 leading-tight">PAVTROS 街頭服飾，復古風，連帽衛衣，針織連帽開衫，運動服，鮑文絨面面料，奢華品質，品牌標誌，個性化訂製，街頭服飾，休閒，時尚，返校季，節日禮物，禮物</h3>
+                                <div class="flex items-center space-x-1 text-[10px] text-gray-500">
+                                    <div class="text-amber-400 space-x-0.5">
+                                        <i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i>
+                                    </div>
+                                    <span>(500+)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-2 pt-0 flex items-center justify-between">
+                            <div>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-[10px] text-brandRed font-bold">NT$</span>
+                                    <span class="text-base text-brandRed font-extrabold leading-none">522</span>
+                                    <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-28%</span>
+                                </div>
+                            </div>
+                            <button onclick="event.stopPropagation(); addToCart('PAVTROS 復古風針織連帽開衫')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -> product_details_204.html -->
+                    <div onclick="openProductDetail('product_details_204.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
+                        <div>
+                            <div class="product-img-wrapper bg-gray-100">
+                                <img src="img/shirt/shirt04/204-white01.png" alt="yohuperloth 多拉鏈夾克" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            </div>
+                            <div class="p-2 space-y-1">
+                                <div class="flex items-center space-x-1">
+                                    <span class="bg-indigo-600 text-white text-[9px] italic font-extrabold px-1.5 py-0.2 rounded">Trends</span>
+                                    <span class="text-[10px] text-gray-600 font-medium flex items-center">
+                                        <i class="fa-solid fa-store text-[9px] mr-0.5"></i> yohuperloth &gt;
+                                    </span>
+                                </div>
+                                <h3 class="text-xs text-textDark font-normal line-clamp-1 leading-tight">灰色字母條紋運動衫秋季夾克休閒街頭風日常百搭</h3>
+                            </div>
+                        </div>
+                        <div class="p-2 pt-0 flex items-center justify-between">
+                            <div>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-[10px] text-brandRed font-bold">NT$</span>
+                                    <span class="text-base text-brandRed font-extrabold leading-none">582</span>
+                                    <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-28%</span>
+                                </div>
+                            </div>
+                            <button onclick="event.stopPropagation(); addToCart('灰色字母條紋運動衫秋季夾克')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 5 -> product_details_205.html -->
+                    <div onclick="openProductDetail('product_details_205.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
+                        <div>
+                            <div class="product-img-wrapper bg-gray-100">
+                                <img src="img/shirt/shirt05/205-white01.png" alt="Manfinity BRENVOR 休閒T恤" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <span class="absolute top-2 left-2 text-white font-serif text-sm font-semibold tracking-wider shadow-sm">BRENVOR</span>
+                            </div>
+                            <div class="p-2 space-y-1">
+                                <div class="flex items-center space-x-1">
+                                    <span class="bg-indigo-600 text-white text-[9px] italic font-extrabold px-1.5 py-0.2 rounded">Trends</span>
+                                    <span class="text-[10px] text-purple-600 font-medium">#動感街頭夾克 &gt;</span>
+                                </div>
+                                <h3 class="text-xs text-textDark font-normal line-clamp-1 leading-tight">INAWLY 純色拉鍊抽繩保暖連帽衫，長袖上衣，適合畢業季、教師節、秋季返校季穿著</h3>
+                                <div class="flex items-center space-x-1 text-[10px] text-gray-500">
+                                    <div class="text-amber-400 space-x-0.5">
+                                        <i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i>
+                                    </div>
+                                    <span>(1000+)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-2 pt-0 flex items-center justify-between">
+                            <div>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-[10px] text-brandRed font-bold">NT$</span>
+                                    <span class="text-base text-brandRed font-extrabold leading-none">258</span>
+                                    <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-48%</span>
+                                </div>
+                            </div>
+                            <button onclick="event.stopPropagation(); addToCart('INAWLY 純色拉鍊抽繩保暖連帽衫')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 6 -> product_details_206.html -->
+                    <div onclick="openProductDetail('product_details_206.html')" class="product-card bg-white rounded-md overflow-hidden flex flex-col justify-between border border-gray-100/80 shadow-xs group cursor-pointer">
+                        <div>
+                            <div class="product-img-wrapper bg-gray-100">
+                                <img src="img/shirt/shirt06/206-white01.png" alt="Manfinity BRENVOR 休閒T恤" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <span class="absolute top-2 left-2 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">BRENVOR</span>
+                                <div class="absolute bottom-2 right-2 flex space-x-1 bg-black/40 backdrop-blur-xs px-1.5 py-0.5 rounded-full">
+                                    <span class="w-2 h-2 rounded-full bg-gray-300 border border-white"></span>
+                                    <span class="w-2 h-2 rounded-full bg-amber-800 border border-white"></span>
+                                    <span class="text-[8px] text-white font-semibold ml-0.5">5</span>
+                                </div>
+                            </div>
+                            <div class="p-2 space-y-1">
+                                <h3 class="text-xs text-textDark font-normal line-clamp-1 leading-tight">短版寬鬆拉鍊連帽針織開襟衫，秋冬款</h3>
+                                <div class="flex items-center space-x-1 text-[10px] text-gray-500">
+                                    <div class="text-amber-400 space-x-0.5">
+                                        <i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i><i class="fa-solid fa-star text-[9px]"></i>
+                                    </div>
+                                    <span>(1000+)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-2 pt-0 flex items-center justify-between">
+                            <div>
+                                <div class="flex items-baseline space-x-1">
+                                    <span class="text-[10px] text-brandRed font-bold">NT$</span>
+                                    <span class="text-base text-brandRed font-extrabold leading-none">151</span>
+                                    <span class="text-[9px] bg-rose-50 text-rose-600 font-bold px-1 rounded">-39%</span>
+                                </div>
+                            </div>
+                            <button onclick="event.stopPropagation(); addToCart('短版寬鬆拉鍊連帽針織開襟衫')" class="w-7 h-7 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition active:scale-95" aria-label="加入購物車">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- 6. Floating Action Button (Cart Floating Circle with Count Badge) -->
+        <button id="floating-cart-btn" onclick="location.href='old_cart.html'" class="fixed bottom-6 right-4 sm:right-[calc(50vw-13rem)] w-12 h-12 bg-white border border-gray-200 text-black rounded-full shadow-2xl flex items-center justify-center z-50 transition active:scale-90 cursor-pointer" aria-label="查看購物車">
+            <div class="relative">
+                <i class="fa-solid fa-cart-shopping text-xl"></i>
+                <span id="cart-badge" class="absolute -top-2 -right-3.5 bg-brandRed text-white text-[9px] font-extrabold px-1.5 py-0.2 rounded-full border border-white shadow-xs">10</span>
+            </div>
+        </button>
+
+        <!-- Toast Notification Bar -->
+        <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-gray-900/90 text-white text-xs px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none z-50 flex items-center space-x-1.5">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-msg">已加入購物車</span>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

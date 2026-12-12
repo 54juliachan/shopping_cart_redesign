@@ -516,5 +516,437 @@
   "是否透明": "否",
   "SKU": "sz25060553484847575"
 }
+  },
+  "201": {
+    "id": "201",
+    "pageTitle": "商品詳情 - 針織休閒T恤",
+    "title": "Manfinity BRENVOR 休閒T恤，寬鬆版型，日常休閒穿著，針織紋理面料",
+    "badge": "Trend",
+    "price": 117,
+    "originalPrice": 312,
+    "storeName": "BRENVOR",
+    "storeLogo": "img/shirt/shirt01/201_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt01/201-white01.png",
+        "images": [
+          "img/shirt/shirt01/201-white01.png",
+          "img/shirt/shirt01/201-white02.png",
+          "img/shirt/shirt01/201-white03.png",
+          "img/shirt/shirt01/201-white04.png",
+          "img/shirt/shirt01/201-white05.png",
+            "img/shirt/shirt01/201-white06.png",
+            "img/shirt/shirt01/201-white07.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "96% 滌綸, 4% 彈力纖維",
+  "style": "休閒-基本款",
+  "pattern": "純色"
+    },
+"specs": {
+  "細節": "貼布",
+  "圖案": "字母",
+  "季節": "夏",
+  "袖型": "常規袖",
+  "風格": "休閒-基本款",
+  "下擺形狀": "常規",
+  "適用人群": "常規",
+  "顏色": "白色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "常規",
+  "合身類型": "合體",
+  "布料彈性": "低彈",
+  "材質": "針織面料",
+  "成分": "96% 滌綸, 4% 彈力纖維",
+  "護理說明/注意事項": "可機洗,不可乾洗",
+  "是否透明": "否",
+  "SKU": "sm251205546364114030"
+}
+  },
+    "202": {
+    "id": "202",
+    "pageTitle": "商品詳情 - 圓領寬鬆T恤",
+    "title": "SUMWON 寬鬆圓領短袖休閒日常基本款T恤",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "SUMWON",
+    "storeLogo": "img/shirt/shirt02/202_logo.png",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt02/202-white01.png",
+        "images": [
+          "img/shirt/shirt02/202-white01.png",
+          "img/shirt/shirt02/202-white02.png",
+          "img/shirt/shirt02/202-white03.png",
+          "img/shirt/shirt02/202-white04.png",
+          "img/shirt/shirt02/202-white05.png",
+            "img/shirt/shirt02/202-white06.png",
+            "img/shirt/shirt02/202-white07.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "100% 滌綸",
+  "style": "休閒-基本款",
+  "pattern": "純色"
+    },
+"specs": {
+  "圖案": "純色",
+  "季節": "夏",
+  "袖型": "落肩袖",
+  "風格": "休閒-基本款",
+  "下擺形狀": "常規",
+  "適用人群": "中性, 常規",
+  "顏色": "白色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "常規",
+  "合身類型": "寬鬆",
+  "布料彈性": "中度彈力",
+  "材質": "針織面料",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "是否透明": "否",
+  "SKU": "sm260320095468227982509"
+}
+  },
+    "203": {
+    "id": "203",
+    "pageTitle": "商品詳情 - 時尚百搭T恤",
+    "title": "AXEPEAK 休閒寬鬆舒適時尚百搭T恤",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "AXEPEAK",
+    "storeLogo": "img/shirt/shirt03/203_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt03/203-white01.png",
+        "images": [
+          "img/shirt/shirt03/203-white01.png",
+          "img/shirt/shirt03/203-white02.png",
+          "img/shirt/shirt03/203-white03.png",
+          "img/shirt/shirt03/203-white04.png",
+          "img/shirt/shirt03/203-white05.png",
+            "img/shirt/shirt03/203-white06.png"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/shirt/shirt03/203-red01.png",
+        "images": [
+          "img/shirt/shirt03/203-red01.png",
+          "img/shirt/shirt03/203-red02.png",
+          "img/shirt/shirt03/203-red03.png",
+          "img/shirt/shirt03/203-red04.png",
+          "img/shirt/shirt03/203-red05.png",
+            "img/shirt/shirt03/203-red06.png"
+        ]
+      },
+      {
+        "name": "黑色",
+        "swatch": "img/shirt/shirt03/203-black01.png",
+        "images": [
+          "img/shirt/shirt03/203-black01.png",
+          "img/shirt/shirt03/203-black02.png",
+          "img/shirt/shirt03/203-black03.png",
+          "img/shirt/shirt03/203-black04.png",
+          "img/shirt/shirt03/203-black05.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "100% 滌綸",
+  "style": "運動休閒",
+  "pattern": "純色"
+    },
+"specs": {
+  "細節": "貼布, 羅紋針織",
+  "圖案": "幾何, 字母",
+  "季節": "夏",
+  "袖型": "插肩袖",
+  "風格": "運動戶外-運動休閒",
+  "下擺形狀": "常規",
+  "適用人群": "常規",
+  "顏色": "酒紅色",
+  "領口": "小圓領",
+  "袖長": "半袖",
+  "長度": "短",
+  "合身類型": "寬鬆",
+  "布料彈性": "無彈",
+  "材質": "針織面料",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "是否透明": "否",
+  "SKU": "sm260512214790919664378"
+}
+  },
+      "204": {
+    "id": "204",
+    "pageTitle": "商品詳情 - 字母壓花T恤",
+    "title": "Daypath 休閒純色字母壓花T恤，夏季",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "Daypath",
+    "storeLogo": "img/shirt/shirt04/204_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt04/204-white01.png",
+        "images": [
+          "img/shirt/shirt04/204-white01.png",
+          "img/shirt/shirt04/204-white02.png",
+          "img/shirt/shirt04/204-white03.png",
+          "img/shirt/shirt04/204-white04.png",
+          "img/shirt/shirt04/204-white05.png",
+            "img/shirt/shirt04/204-white06.png",
+            "img/shirt/shirt04/204-white07.png",
+            "img/shirt/shirt04/204-white08.png",
+            "img/shirt/shirt04/204-white09.png"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/shirt/shirt04/204-red01.png",
+        "images": [
+          "img/shirt/shirt04/204-red01.png",
+          "img/shirt/shirt04/204-red02.png",
+          "img/shirt/shirt04/204-red03.png",
+          "img/shirt/shirt04/204-red04.png",
+          "img/shirt/shirt04/204-red05.png"
+        ]
+      },
+      {
+        "name": "藍色",
+        "swatch": "img/shirt/shirt04/204-blue01.png",
+        "images": [
+          "img/shirt/shirt04/204-blue01.png",
+          "img/shirt/shirt04/204-blue02.png",
+          "img/shirt/shirt04/204-blue03.png",
+          "img/shirt/shirt04/204-blue04.png",
+          "img/shirt/shirt04/204-blue05.png"
+        ]
+      },
+      {
+        "name": "黑色",
+        "swatch": "img/shirt/shirt04/204-black01.png",
+        "images": [
+          "img/shirt/shirt04/204-black01.png",
+          "img/shirt/shirt04/204-black02.png",
+          "img/shirt/shirt04/204-black03.png",
+          "img/shirt/shirt04/204-black04.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "95% 滌綸, 5% 彈力纖維",
+  "style": "時尚休閒",
+  "pattern": "純色"
+    },
+"specs": {
+  "圖案": "字母",
+  "季節": "春/秋, 夏",
+  "袖型": "落肩袖",
+  "風格": "休閒-時尚休閒",
+  "下擺形狀": "常規",
+  "適用人群": "常規",
+  "顏色": "黑色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "常規",
+  "合身類型": "合體",
+  "布料彈性": "低彈",
+  "材質": "滌綸",
+  "成分": "95% 滌綸, 5% 彈力纖維",
+  "護理說明/注意事項": "手洗,不可乾洗",
+  "是否透明": "否",
+  "SKU": "sm260522173241265129610"
+}
+  },
+    "205": {
+    "id": "205",
+    "pageTitle": "商品詳情 - 刺繡水洗短袖T恤",
+    "title": "PAVTROS 休閒刺繡水洗短袖T恤，白色，夏季，基礎款，度假，復古街頭風，棉質，情人節，Y2K，狂歡節",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "PAVTROS",
+    "storeLogo": "img/coat/coat03/103_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt05/205-white01.png",
+        "images": [
+          "img/shirt/shirt05/205-white01.png",
+          "img/shirt/shirt05/205-white02.png",
+          "img/shirt/shirt05/205-white03.png",
+          "img/shirt/shirt05/205-white04.png",
+          "img/shirt/shirt05/205-white05.png",
+            "img/shirt/shirt05/205-white06.png",
+            "img/shirt/shirt05/205-white07.png",
+            "img/shirt/shirt05/205-white08.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "70% 棉, 30% 滌綸",
+  "style": "休閒-基本款",
+  "pattern": "純色"
+    },
+"specs": {
+  "細節": "刺繡",
+  "圖案": "繪圖",
+  "季節": "夏, 秋/冬",
+  "袖型": "落肩袖",
+  "風格": "休閒-基本款",
+  "下擺形狀": "常規",
+  "適用人群": "中性",
+  "節日": "萬聖節",
+  "顏色": "白色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "短",
+  "合身類型": "寬鬆",
+  "布料彈性": "低彈",
+  "材質": "滌綸",
+  "成分": "70% 棉, 30% 滌綸",
+  "護理說明/注意事項": "可機洗,可乾洗",
+  "是否透明": "否",
+  "SKU": "sm251205036933953320"
+}
+  },
+      "206": {
+    "id": "206",
+    "pageTitle": "商品詳情 - 純色休閒T恤",
+    "title": "圓領短袖純色休閒T 恤，簡約時尚，適合日常穿著，春夏",
+    "badge": "Trend",
+    "price": 207,
+    "originalPrice": 459,
+    "storeName": "FUMIN",
+    "storeLogo": "img/shirt/shirt06/206_logo.png",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+        "XXL",
+        "XXXL"
+    ],
+    "defaultColor": "白色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "白色",
+        "swatch": "img/shirt/shirt06/206-white01.png",
+        "images": [
+          "img/shirt/shirt06/206-white01.png",
+          "img/shirt/shirt06/206-white02.png",
+          "img/shirt/shirt06/206-white03.png",
+          "img/shirt/shirt06/206-white04.png",
+          "img/shirt/shirt06/206-white05.png",
+            "img/shirt/shirt06/206-white06.png"
+        ]
+      },
+      {
+        "name": "黑色",
+        "swatch": "img/shirt/shirt06/206-black01.png",
+        "images": [
+          "img/shirt/shirt06/206-black01.png",
+          "img/shirt/shirt06/206-black02.png",
+          "img/shirt/shirt06/206-black03.png",
+          "img/shirt/shirt06/206-black04.png",
+          "img/shirt/shirt06/206-black05.png",
+            "img/shirt/shirt06/206-black06.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+  "material": "針織面料",
+  "composition": "95% 滌綸, 5% 彈力纖維",
+  "style": "休閒-基本款",
+  "pattern": "純色"
+    },
+"specs": {
+  "細節": "貼布",
+  "季節": "夏",
+  "袖型": "落肩袖",
+  "下擺形狀": "常規",
+  "節日": "萬聖節",
+  "顏色": "黑色",
+  "領口": "小圓領",
+  "袖長": "短袖",
+  "長度": "常規",
+  "合身類型": "寬鬆",
+  "布料彈性": "低彈",
+  "材質": "織物",
+  "成分": "95% 滌綸, 5% 彈力纖維",
+  "護理說明/注意事項": "手洗或乾洗",
+  "是否加絨": "否",
+  "是否透明": "否",
+  "SKU": "sm2406244398816959"
+}
   }
 }

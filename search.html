@@ -355,6 +355,12 @@
                 return;
             }
 
+            if (query === '白色T恤' || query.includes('白色T恤') || query.includes('白色T恤')) {
+                localStorage.setItem('shein_last_search_query', query);
+                window.location.href = `search_results_shirt.html?q=${encodeURIComponent(query)}`;
+                return;
+            }
+
             showToast(`正在搜尋：「${query}」`);
         }
 

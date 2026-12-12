@@ -1,0 +1,35 @@
+{
+  "measureDiagram": "img/shirt/shirt01/201_measure.png",
+  "fitScale": {
+    "fitPosition": "50%",
+    "stretchPosition": "33%"
+  },
+  "fitSummary": {
+    "smallPct": 1,
+    "standardPct": 89,
+    "largePct": 10
+  },
+  "productSize": {
+    "headers": ["尺寸", "肩寬", "胸圍", "長度", "袖長", "袖口"],
+    "rows": [
+      { "size": "S", "values": [48.5, 106.9, "70.1/68.1", 23.6, 37.8] },
+      { "size": "M", "values": [50.0, 111.0, "71.9/70.1", 23.9, 39.1] },
+      { "size": "L", "values": [51.8, 116.1, "73.9/71.9", 24.6, 40.1] },
+      { "size": "XL", "values": [53.6, 120.9, "75.9/73.9", 25.1, 41.4] }
+    ]
+  },
+  "bodySize": {
+    "headers": ["尺寸", "高度", "胸圍", "腰圍", "臀圍"],
+    "rows": [
+      { "size": "S", "values": ["170-175", "92-96", "76-80", "92-96"] },
+      { "size": "M", "values": ["175-180", "96-100", "80-84", "96-100"] },
+      { "size": "L", "values": ["180-185", "100-105", "84-89", "100-105"] },
+      { "size": "XL", "values": ["180-185", "105-110", "89-94", "105-110"] }
+    ]
+  },
+  "buyerFit": {
+    "small": [],
+    "standard": [],
+    "large": []
+  }
+}

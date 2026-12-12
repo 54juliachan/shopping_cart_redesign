@@ -260,6 +260,7 @@ function renderCart() {
         `;
 
         store.items.forEach(item => {
+            const pId = item.productId ? String(item.productId) : '';
             storeHtml += `
                 <div class="flex items-start space-x-2.5">
                     <div class="pt-7">
@@ -267,7 +268,7 @@ function renderCart() {
                             ${item.selected ? 'checked' : ''} 
                             onchange="toggleItemSelect(${item.id}, this.checked)">
                     </div>
-                    <div class="relative w-20 h-24 flex-shrink-0 bg-gray-100 rounded-sm overflow-hidden">
+                    <div onclick="goToProductDetail('${pId}')" class="relative w-20 h-24 flex-shrink-0 bg-gray-100 rounded-sm overflow-hidden cursor-pointer">
                         <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
                         <span class="absolute top-1 left-1 bg-black/20 text-white p-0.5 rounded backdrop-blur-xs flex items-center justify-center w-4 h-4">
                             <i class="fa-solid fa-rotate text-[9px]"></i>
@@ -276,8 +277,8 @@ function renderCart() {
                     <div class="flex-1 min-w-0 flex flex-col justify-between h-24 py-0.5">
                         <div>
                             <div class="flex items-start justify-between">
-                                <h3 class="text-xs text-textDark line-clamp-1 pr-1 font-normal">${item.title}</h3>
-                                <button onclick="deleteItem(${item.id})" class="text-gray-600 hover:text-red-500 transition px-1">
+                                <h3 onclick="goToProductDetail('${pId}')" class="text-xs text-textDark line-clamp-1 pr-1 font-normal cursor-pointer hover:underline">${item.title}</h3>
+                                <button onclick="event.stopPropagation(); deleteItem(${item.id})" class="text-gray-600 hover:text-red-500 transition px-1">
                                     <i class="fa-regular fa-trash-can text-xs"></i>
                                 </button>
                             </div>
@@ -316,6 +317,16 @@ function renderCart() {
     if (selectAllTop) selectAllTop.checked = allSelected;
 
     updateTotals();
+}
+
+// 從購物車點擊商品跳轉至對應的商品詳情頁
+function goToProductDetail(productId) {
+    if (!productId) {
+        showToast('此預設範例商品暫無詳情頁', 'fa-circle-info', 'text-amber-400');
+        return;
+    }
+    const targetUrl = `product_details_${productId}.html`;
+    openProductDetail(targetUrl);
 }
 
 function getAllItems() {
@@ -387,10 +398,10 @@ function showOptionsModal() {
 }
 
 // ==========================================
-// 2. 商品詳情頁交互邏輯 (product_details_101.html)
+// 2. 商品詳情頁交互邏輯與 products.json 動態載入
 // ==========================================
-// 各顏色對應的完整照片集（依據 img/coat/coat01/ 實際檔案設定）
-const colorImageGalleries = {
+// 各顏色對應的完整照片集（預設 101 備援，載入 products.json 後會自動更新為當前商品的圖庫）
+let colorImageGalleries = {
     '黑色': [
         'img/coat/coat01/101-black01.png',
         'img/coat/coat01/101-black02.png',
@@ -429,6 +440,175 @@ const colorImageGalleries = {
         'img/coat/coat01/101-red07.png'
     ]
 };
+
+// 動態從 products.json 載入當前商品編號的基本資訊、圖庫、單/多色選擇器與規格表
+async function initProductDetailPage() {
+    const carousel = document.getElementById('image-carousel');
+    if (!carousel) return; // 僅在商品詳情頁執行
+
+    const match = window.location.pathname.match(/product_details_(\d+)\.html/);
+    const productId = match ? match[1] : '101';
+
+    try {
+        const res = await fetch('products.json');
+        if (!res.ok) return;
+        const allProducts = await res.json();
+        const product = allProducts[productId];
+        if (!product) return;
+
+        // 1. 更新瀏覽器分頁標題
+        if (product.pageTitle) {
+            document.title = product.pageTitle;
+        }
+
+        // 2. 更新價格與原價
+        const priceEl = document.getElementById('product-price');
+        if (priceEl && product.price !== undefined) {
+            priceEl.textContent = product.price;
+        }
+        const origPriceEl = document.getElementById('product-original-price');
+        if (origPriceEl && product.originalPrice !== undefined) {
+            origPriceEl.textContent = `NT$ ${product.originalPrice}`;
+        }
+
+        // 3. 更新商品標籤與名稱
+        const badgeEl = document.getElementById('product-badge');
+        if (badgeEl) {
+            if (product.badge) {
+                badgeEl.textContent = product.badge;
+                badgeEl.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+            }
+        }
+        const titleTextEl = document.getElementById('product-title-text');
+        if (titleTextEl && product.title) {
+            titleTextEl.textContent = product.title;
+        } else {
+            const titleEl = document.getElementById('product-title');
+            if (titleEl && product.title) titleEl.textContent = product.title;
+        }
+
+        // 4. 更新品牌店家資訊
+        const storeLogoEl = document.getElementById('product-store-logo');
+        if (storeLogoEl && product.storeLogo) {
+            storeLogoEl.src = product.storeLogo;
+            storeLogoEl.alt = `${product.storeName || ''} Logo`;
+        }
+        const storeNameEl = document.getElementById('product-store-name');
+        if (storeNameEl && product.storeName) {
+            storeNameEl.textContent = product.storeName;
+        }
+        const storeStatsEl = document.getElementById('product-store-stats');
+        if (storeStatsEl && product.storeStats) {
+            storeStatsEl.textContent = product.storeStats;
+        }
+
+        // 5. 更新顏色圖庫、單/多色選擇器 UI 與預設輪播圖
+        if (Array.isArray(product.colors) && product.colors.length > 0) {
+            const newGalleries = {};
+            product.colors.forEach(c => {
+                newGalleries[c.name] = c.images || (c.swatch ? [c.swatch] : []);
+            });
+            colorImageGalleries = newGalleries;
+
+            const defaultColorObj = product.colors.find(c => c.name === product.defaultColor) || product.colors[0];
+            const activeColorName = defaultColorObj.name;
+
+            const colorTextEl = document.getElementById('selected-color-text');
+            if (colorTextEl) colorTextEl.textContent = activeColorName;
+
+            const colorSection = document.getElementById('color-selector-section');
+            const colorOptionsContainer = document.getElementById('color-options-container');
+
+            if (product.colors.length <= 1) {
+                // 單一顏色商品：自動隱藏顏色選擇區塊，保留 #selected-color-text 供購物車讀取
+                if (colorSection) colorSection.classList.add('hidden');
+            } else {
+                // 多顏色商品：顯示並渲染顏色縮圖圓圈按鈕
+                if (colorSection) colorSection.classList.remove('hidden');
+                if (colorOptionsContainer) {
+                    colorOptionsContainer.innerHTML = product.colors.map(c => {
+                        const isActive = c.name === activeColorName;
+                        const swatchSrc = c.swatch || (c.images && c.images[0]) || '';
+                        return `
+                            <button onclick="selectColor(this, '${c.name}', '${swatchSrc}')" class="color-option ${isActive ? 'active' : ''} w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
+                                <img src="${swatchSrc}" alt="${c.name}" class="w-full h-full object-cover">
+                            </button>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // 渲染預設顏色的輪播圖與頁碼
+            const initialImages = colorImageGalleries[activeColorName] || [];
+            if (initialImages.length > 0) {
+                carousel.innerHTML = initialImages.map((src, index) => `
+                    <div class="w-full h-full flex-shrink-0 snap-center">
+                        <img ${index === 0 ? 'id="main-product-img"' : ''} src="${src}" alt="${product.storeName || ''} ${activeColorName}外套 ${index + 1}" class="w-full h-full object-cover">
+                    </div>
+                `).join('');
+                carousel.scrollLeft = 0;
+                const indicator = document.getElementById('carousel-page-indicator');
+                if (indicator) indicator.textContent = `1/${initialImages.length}`;
+            }
+        }
+
+        // 6. 更新尺寸按鈕列表
+        if (Array.isArray(product.sizes) && product.sizes.length > 0) {
+            const activeSize = product.sizes.includes(product.defaultSize) ? product.defaultSize : product.sizes[0];
+            const sizeTextEl = document.getElementById('selected-size-text');
+            if (sizeTextEl) sizeTextEl.textContent = activeSize;
+
+            const sizeContainer = document.getElementById('size-options-container');
+            if (sizeContainer) {
+                sizeContainer.innerHTML = product.sizes.map(sz => `
+                    <button onclick="selectSize(this, '${sz}')" class="size-option ${sz === activeSize ? 'active' : ''} border border-gray-300 py-1.5 rounded text-xs font-medium text-center">${sz}</button>
+                `).join('');
+            }
+        }
+
+        // 7. 更新第 8 區「詳情」摘要欄位
+        if (product.summaryDetails) {
+            const setElText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val) el.textContent = val;
+            };
+            setElText('detail-summary-material', product.summaryDetails.material);
+            setElText('detail-summary-composition', product.summaryDetails.composition);
+            setElText('detail-summary-style', product.summaryDetails.style);
+            setElText('detail-summary-pattern', product.summaryDetails.pattern);
+        }
+
+        // 8. 更新「描述」規格彈窗列表 (#spec-modal-list)
+        if (product.specs && typeof product.specs === 'object') {
+            const specListEl = document.getElementById('spec-modal-list');
+            if (specListEl) {
+                specListEl.innerHTML = Object.entries(product.specs).map(([key, val]) => {
+                    if (key === '顏色') {
+                        return `<div class="flex py-3"><span class="w-36 text-textMuted flex-shrink-0">${key}:</span><span id="spec-modal-color" class="text-textDark">${val}</span></div>`;
+                    }
+                    if (key === 'SKU' || key === '商品編號') {
+                        return `
+                            <div class="flex py-3 items-center">
+                                <span class="w-36 text-textMuted flex-shrink-0">${key}:</span>
+                                <div class="flex items-center space-x-1.5 text-textDark">
+                                    <span>${val}</span>
+                                    <button type="button" onclick="copySpecCode('${val}')" class="text-gray-500 hover:text-black p-0.5 cursor-pointer" title="複製 ${key}">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    return `<div class="flex py-3"><span class="w-36 text-textMuted flex-shrink-0">${key}:</span><span class="text-textDark">${val}</span></div>`;
+                }).join('');
+            }
+        }
+    } catch (err) {
+        console.error('載入 products.json 失敗:', err);
+    }
+}
 
 // 輪播圖滑動頁碼更新（自動依據目前顏色的總張數顯示分母，例如 1/7 或 1/8）
 function updateCarouselPage(container) {
@@ -998,7 +1178,8 @@ function addToCart(productName) {
         const variantStr = `${selectedColor} / ${selectedSize}`;
 
         // 1. 動態讀取當前頁面的商品標題、售價、原價與店家名稱
-        const titleEl = document.getElementById('product-title') || document.querySelector('h1');
+        const titleTextEl = document.getElementById('product-title-text');
+        const titleEl = titleTextEl || document.getElementById('product-title') || document.querySelector('h1');
         const productTitle = titleEl ? titleEl.textContent.trim() : (productName || 'SHEIN 精選連帽外套');
 
         const priceEl = document.getElementById('product-price');
@@ -1163,6 +1344,7 @@ window.addEventListener('DOMContentLoaded', () => {
     cartData = loadCartData();
     renderCart();
     handleInputChange();
+    initProductDetailPage();
     initProductReviews();
     initSizeGuideData();
 });
@@ -1247,7 +1429,6 @@ function formatDimensionValue(cmVal) {
     return (cmVal / 2.54).toFixed(1);
 }
 
-// 渲染尺寸指南表格
 // 渲染尺寸指南表格
 function renderSizeGuideTable() {
     const thead = document.getElementById('size-guide-thead');

@@ -1,0 +1,236 @@
+{
+  "101": {
+    "id": "101",
+    "pageTitle": "商品詳情 - Manfinity EMRG 男士拼色羊羔絨外套",
+    "title": "Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款，灰色，短版拉鍊連帽衫",
+    "badge": "Trend",
+    "price": 486,
+    "originalPrice": 780,
+    "storeName": "Manfinity EMRG",
+    "storeLogo": "img/coat/coat01/101_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "黑色",
+        "swatch": "img/coat/coat01/101-black01.png",
+        "images": [
+          "img/coat/coat01/101-black01.png",
+          "img/coat/coat01/101-black02.png",
+          "img/coat/coat01/101-black03.png",
+          "img/coat/coat01/101-black04.png",
+          "img/coat/coat01/101-black05.png",
+          "img/coat/coat01/101-black06.png",
+          "img/coat/coat01/101-black07.png"
+        ]
+      },
+      {
+        "name": "棕色",
+        "swatch": "img/coat/coat01/101-brown01.png",
+        "images": [
+          "img/coat/coat01/101-brown01.png",
+          "img/coat/coat01/101-brown02.png",
+          "img/coat/coat01/101-brown03.png",
+          "img/coat/coat01/101-brown04.png",
+          "img/coat/coat01/101-brown05.png",
+          "img/coat/coat01/101-brown06.png",
+          "img/coat/coat01/101-brown07.png"
+        ]
+      },
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat01/101-gray01.webp",
+        "images": [
+          "img/coat/coat01/101-gray01.webp",
+          "img/coat/coat01/101-gray02.avif",
+          "img/coat/coat01/101-gray03.avif",
+          "img/coat/coat01/101-gray04.avif",
+          "img/coat/coat01/101-gray05.avif",
+          "img/coat/coat01/101-gray06.avif",
+          "img/coat/coat01/101-gray07.avif",
+          "img/coat/coat01/101-gray08.avif"
+        ]
+      },
+      {
+        "name": "紅色",
+        "swatch": "img/coat/coat01/101-red01.png",
+        "images": [
+          "img/coat/coat01/101-red01.png",
+          "img/coat/coat01/101-red02.png",
+          "img/coat/coat01/101-red03.png",
+          "img/coat/coat01/101-red04.png",
+          "img/coat/coat01/101-red05.png",
+          "img/coat/coat01/101-red06.png",
+          "img/coat/coat01/101-red07.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+      "material": "羊羔絨",
+      "composition": "100% 聚酯纖維",
+      "style": "休閒街頭",
+      "pattern": "拼色"
+    },
+    "specs": {
+      "材質": "搖粒絨",
+      "成分": "100% 滌綸",
+      "細節": "貼布, 口袋, 拉鍊",
+      "合身類型": "寬鬆",
+      "領口": "連帽, 拉鍊",
+      "圖案": "撞色, 幾何, 繪圖",
+      "袖型": "落肩袖",
+      "風格": "休閒-時尚休閒",
+      "類型": "泰迪毛絨",
+      "下擺形狀": "常規",
+      "適用人群": "常規",
+      "顏色": "灰色",
+      "袖長": "長袖",
+      "長度": "常規",
+      "套裝數": "1件套",
+      "布料彈性": "無彈",
+      "護理說明/注意事項": "可機洗,可乾洗",
+      "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
+      "是否透明": "否",
+      "SKU": "sm25070319416844997",
+      "商品編號": "152347676"
+    }
+  },
+  "102": {
+    "id": "102",
+    "pageTitle": "商品詳情 - Major Grit 男士毛絨刺繡拉鍊連帽外套",
+    "title": "Major Grit 男士毛絨刺繡拉鍊連帽外套，假兩件設計，秋季街頭潮流",
+    "badge": "Trend",
+    "price": 399,
+    "originalPrice": 560,
+    "storeName": "Major Grit",
+    "storeLogo": "img/coat/coat02/102_logo.jpg",
+    "storeStats": "97% 滿意評價 · 熱銷商品 800+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat02/102-gray01.png",
+        "images": [
+          "img/coat/coat02/102-gray01.png",
+          "img/coat/coat02/102-gray02.png",
+          "img/coat/coat02/102-gray03.png",
+          "img/coat/coat02/102-gray04.png",
+          "img/coat/coat02/102-gray05.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+      "material": "毛絨抓絨",
+      "composition": "65% 棉, 35% 聚酯纖維",
+      "style": "街頭潮流",
+      "pattern": "刺繡 / 印花"
+    },
+    "specs": {
+      "材質": "毛絨抓絨",
+      "成分": "65% 棉, 35% 聚酯纖維",
+      "細節": "刺繡, 口袋, 拉鍊",
+      "合身類型": "寬鬆",
+      "領口": "連帽, 拉鍊",
+      "圖案": "字母, 刺繡",
+      "袖型": "落肩袖",
+      "風格": "街頭潮流",
+      "類型": "拉鍊連帽衫",
+      "下擺形狀": "羅紋下擺",
+      "適用人群": "常規",
+      "顏色": "灰色",
+      "袖長": "長袖",
+      "長度": "常規",
+      "套裝數": "1件套",
+      "布料彈性": "微彈",
+      "護理說明/注意事項": "可機洗, 不可漂白",
+      "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
+      "是否透明": "否",
+      "SKU": "sm24091088471102",
+      "商品編號": "152347677"
+    }
+  },
+  "103": {
+    "id": "103",
+    "pageTitle": "商品詳情 - 街頭寬鬆純色連帽拉鍊外套",
+    "title": "Manfinity EMRG 男士街頭寬鬆純色連帽拉鍊外套，秋季重磅衛衣",
+    "badge": "Trend",
+    "price": 420,
+    "originalPrice": 590,
+    "storeName": "Manfinity EMRG",
+    "storeLogo": "img/coat/coat01/101_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "灰色",
+        "swatch": "img/coat/coat03/103-gray01.png",
+        "images": [
+          "img/coat/coat03/103-gray01.png",
+          "img/coat/coat03/103-gray02.png",
+          "img/coat/coat03/103-gray03.png",
+          "img/coat/coat03/103-gray04.png",
+          "img/coat/coat03/103-gray05.png",
+          "img/coat/coat03/103-gray06.png",
+          "img/coat/coat03/103-gray07.png",
+          "img/coat/coat03/103-gray08.png",
+          "img/coat/coat03/103-gray09.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+      "material": "抓絨衛衣布",
+      "composition": "100% 聚酯纖維",
+      "style": "休閒街頭",
+      "pattern": "純色"
+    },
+    "specs": {
+      "材質": "抓絨衛衣布",
+      "成分": "100% 聚酯纖維",
+      "細節": "口袋, 拉鍊, 抽繩",
+      "合身類型": "寬鬆",
+      "領口": "連帽, 拉鍊",
+      "圖案": "純色",
+      "袖型": "落肩袖",
+      "風格": "休閒街頭",
+      "類型": "拉鍊連帽衫",
+      "下擺形狀": "常規",
+      "適用人群": "常規",
+      "顏色": "灰色",
+      "袖長": "長袖",
+      "長度": "常規",
+      "套裝數": "1件套",
+      "布料彈性": "無彈",
+      "護理說明/注意事項": "可機洗",
+      "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
+      "是否透明": "否",
+      "SKU": "sm24091088471103",
+      "商品編號": "152347678"
+    }
+  }
+}

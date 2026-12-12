@@ -68,19 +68,28 @@
             <!-- 可左右滑動的輪播圖片容器 -->
             <div id="image-carousel" onscroll="updateCarouselPage(this)" class="w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
                 <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img id="main-product-img" src="img/coat/coat02/102-gray01.png" alt="Manfinity EMRG 外套 1" class="w-full h-full object-cover">
+                    <img id="main-product-img" src="img/coat/coat01/101-gray01.webp" alt="Manfinity EMRG 外套 1" class="w-full h-full object-cover">
                 </div>
                 <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat02/102-gray02.png" alt="Manfinity EMRG 外套 2" class="w-full h-full object-cover">
+                    <img src="img/coat/coat01/101-gray02.avif" alt="Manfinity EMRG 外套 2" class="w-full h-full object-cover">
                 </div>
                 <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat02/102-gray03.png" alt="Manfinity EMRG 外套 3" class="w-full h-full object-cover">
+                    <img src="img/coat/coat01/101-gray03.avif" alt="Manfinity EMRG 外套 3" class="w-full h-full object-cover">
                 </div>
                 <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat02/102-gray04.png" alt="Manfinity EMRG 外套 4" class="w-full h-full object-cover">
+                    <img src="img/coat/coat01/101-gray04.avif" alt="Manfinity EMRG 外套 4" class="w-full h-full object-cover">
                 </div>
                 <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat02/102-gray05.png" alt="Manfinity EMRG 外套 5" class="w-full h-full object-cover">
+                    <img src="img/coat/coat01/101-gray05.avif" alt="Manfinity EMRG 外套 5" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img/coat/coat01/101-gray06.avif" alt="Manfinity EMRG 外套 6" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img/coat/coat01/101-gray07.avif" alt="Manfinity EMRG 外套 7" class="w-full h-full object-cover">
+                </div>
+                <div class="w-full h-full flex-shrink-0 snap-center">
+                    <img src="img/coat/coat01/101-gray08.avif" alt="Manfinity EMRG 外套 8" class="w-full h-full object-cover">
                 </div>
             </div>
 
@@ -96,7 +105,7 @@
                 <div class="flex items-baseline space-x-1.5">
                     <span class="text-xs font-bold text-brandRed">NT$</span>
                     <span id="product-price" class="text-2xl font-bold text-brandRed leading-none">486</span>
-                    <span class="text-xs text-textLight line-through">NT$ 780</span>
+                    <span id="product-original-price" class="text-xs text-textLight line-through">NT$ 780</span>
                 </div>
                 <div class="flex items-center text-brandRed text-[11px] font-medium bg-red-50 px-2 py-0.5 rounded">
                     <i class="fa-regular fa-clock mr-1"></i>
@@ -106,9 +115,9 @@
 
             <!-- 商品名稱與評分 -->
             <div class="mt-2.5">
-                <h1 class="text-sm font-bold text-textDark leading-snug">
-                    <span class="bg-purple-100 text-purple-700 font-bold px-1.5 py-0.5 rounded text-[10px] mr-1 inline-block">Trend</span>
-                    Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款，灰色，短版拉鍊連帽衫
+                <h1 id="product-title" class="text-sm font-bold text-textDark leading-snug">
+                    <span id="product-badge" class="bg-purple-100 text-purple-700 font-bold px-1.5 py-0.5 rounded text-[10px] mr-1 inline-block">Trend</span>
+                    <span id="product-title-text">Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款，灰色，短版拉鍊連帽衫</span>
                 </h1>
                 
                 <div class="flex items-center justify-between mt-2 text-xs">
@@ -122,10 +131,25 @@
         </section>
 
         <!-- 4. 顏色選擇器 (Color Selection) -->
-        <!-- 單一顏色商品：隱藏顏色選擇 UI，僅保留預設值供加入購物車與規格彈窗讀取 -->
-<div class="hidden">
-    <span id="selected-color-text">灰色</span>
-</div>
+        <section id="color-selector-section" class="p-3.5 bg-white border-b border-gray-100">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-bold text-textDark">顏色: <span id="selected-color-text" class="font-normal text-textMuted">灰色</span></span>
+            </div>
+            <div id="color-options-container" class="flex space-x-2.5 overflow-x-auto no-scrollbar py-1">
+                <button onclick="selectColor(this, '黑色', 'img/coat/coat01/101-black01.png')" class="color-option w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
+                    <img src="img/coat/coat01/101-black01.png" class="w-full h-full object-cover">
+                </button>
+                <button onclick="selectColor(this, '棕色', 'img/coat/coat01/101-brown01.png')" class="color-option w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
+                    <img src="img/coat/coat01/101-brown01.png" class="w-full h-full object-cover">
+                </button>
+                <button onclick="selectColor(this, '灰色', 'img/coat/coat01/101-gray01.webp')" class="color-option active w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
+                    <img src="img/coat/coat01/101-gray01.webp" class="w-full h-full object-cover">
+                </button>
+                <button onclick="selectColor(this, '紅色', 'img/coat/coat01/101-red01.png')" class="color-option w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
+                    <img src="img/coat/coat01/101-red01.png" class="w-full h-full object-cover">
+                </button>
+            </div>
+        </section>
 
         <!-- 5. 尺寸選擇器 (Size Selection) -->
         <section class="p-3.5 bg-white border-b border-gray-100">
@@ -133,7 +157,7 @@
                 <span class="text-xs font-bold text-textDark">尺寸: <span id="selected-size-text" class="font-normal text-textMuted">M</span></span>
             </div>
             
-            <div class="grid grid-cols-5 gap-2 mb-3">
+            <div id="size-options-container" class="grid grid-cols-5 gap-2 mb-3">
                 <button onclick="selectSize(this, 'S')" class="size-option border border-gray-300 py-1.5 rounded text-xs font-medium text-center">S</button>
                 <button onclick="selectSize(this, 'M')" class="size-option active border border-gray-300 py-1.5 rounded text-xs font-medium text-center">M</button>
                 <button onclick="selectSize(this, 'L')" class="size-option border border-gray-300 py-1.5 rounded text-xs font-medium text-center">L</button>
@@ -248,10 +272,10 @@
         <section class="p-3.5 bg-white border-b border-gray-100">
             <h2 class="text-xs font-bold text-textDark mb-2">詳情</h2>
             <div class="grid grid-cols-2 gap-y-1.5 text-xs text-textMuted">
-                <div>材質: <span class="text-textDark">羊羔絨</span></div>
-                <div>成分: <span class="text-textDark">100% 聚酯纖維</span></div>
-                <div>風格: <span class="text-textDark">休閒街頭</span></div>
-                <div>圖案: <span class="text-textDark">拼色</span></div>
+                <div>材質: <span id="detail-summary-material" class="text-textDark">羊羔絨</span></div>
+                <div>成分: <span id="detail-summary-composition" class="text-textDark">100% 聚酯纖維</span></div>
+                <div>風格: <span id="detail-summary-style" class="text-textDark">休閒街頭</span></div>
+                <div>圖案: <span id="detail-summary-pattern" class="text-textDark">拼色</span></div>
             </div>
             <button onclick="openSpecModal()" class="w-full text-center text-xs text-textMuted pt-2 border-t border-gray-50 hover:text-black flex items-center justify-center space-x-1 cursor-pointer">
                 <span>查看更多</span>
@@ -265,14 +289,14 @@
                 <div class="flex items-center space-x-2">
                     <!-- 替換後的 Logo 圖片頭像 -->
                     <div class="w-11 h-11 rounded-full border border-gray-100 bg-white overflow-hidden flex items-center justify-center flex-shrink-0">
-                        <img src="img\coat\coat01\101_logo.jpg" alt="Manfinity EMRG Logo" class="w-full h-full object-cover">
+                        <img id="product-store-logo" src="img/coat/coat01/101_logo.jpg" alt="Manfinity EMRG Logo" class="w-full h-full object-cover">
                     </div>
                     <div>
                         <div class="flex items-center space-x-1">
-                            <span id="product-store-name" class="font-bold text-xs text-textDark">Manfinity Hypemode</span>
+                            <span id="product-store-name" class="font-bold text-xs text-textDark">Manfinity EMRG</span>
                             <i class="fa-solid fa-chevron-right text-[8px] text-gray-400"></i>
                         </div>
-                        <div class="text-[10px] text-textMuted">98% 滿意評價 · 熱銷商品 1500+</div>
+                        <div id="product-store-stats" class="text-[10px] text-textMuted">98% 滿意評價 · 熱銷商品 1500+</div>
                     </div>
                 </div>
                 <button class="bg-black text-white text-xs font-bold px-3 py-1 rounded hover:bg-gray-800">
@@ -321,13 +345,13 @@
                 <!-- 推薦卡片 1 -->
                 <div class="bg-gray-50 rounded overflow-hidden">
                     <div class="aspect-square bg-gray-200 relative">
-                        <img src="img/coat/coat06/106-1.png" class="w-full h-full object-cover">
+                        <img src="img/coat/other/other_001.png" class="w-full h-full object-cover">
                     </div>
                     <div class="p-2 space-y-1">
-                        <div class="text-xs text-textDark line-clamp-1 font-medium">男士工裝保暖連帽外套</div>
+                        <div class="text-xs text-textDark line-clamp-1 font-medium">Manfinity Roghcode 立領撞色夾克拉鍊外套 淺藍色 秋季街頭風 寬鬆休閒 適合度假、慢跑、健身</div>
                         <div class="flex items-baseline space-x-1">
-                            <span class="text-xs font-bold text-brandRed">NT$ 837</span>
-                            <span class="text-[10px] text-textLight line-through">NT$ 1100</span>
+                            <span class="text-xs font-bold text-brandRed">NT$ 451</span>
+                            <span class="text-[10px] text-textLight line-through">NT$ 638</span>
                         </div>
                     </div>
                 </div>
@@ -335,13 +359,13 @@
                 <!-- 推薦卡片 2 -->
                 <div class="bg-gray-50 rounded overflow-hidden">
                     <div class="aspect-square bg-gray-200 relative">
-                        <img src="img/coat/coat02/102-2.webp" class="w-full h-full object-cover">
+                        <img src="img/coat/other/other_002.png" class="w-full h-full object-cover">
                     </div>
                     <div class="p-2 space-y-1">
-                        <div class="text-xs text-textDark line-clamp-1 font-medium">Major On1 男士防風拼接夾克</div>
+                        <div class="text-xs text-textDark line-clamp-1 font-medium">ÉpureWay 美式叢林拼接立領運動夾克，復古休閒拉鍊外套，酷炫叢林迷彩，修身簡約風格，街頭休閒，輕量戶外，中性款，日常通勤，校園，戶外，情侶穿搭，節日禮物</div>
                         <div class="flex items-baseline space-x-1">
-                            <span class="text-xs font-bold text-brandRed">NT$ 506</span>
-                            <span class="text-[10px] text-textLight line-through">NT$ 720</span>
+                            <span class="text-xs font-bold text-brandRed">NT$ 435</span>
+                            <span class="text-[10px] text-textLight line-through">NT$ 649</span>
                         </div>
                     </div>
                 </div>
@@ -492,7 +516,7 @@
             </div>
 
             <!-- 規格列表內容（可上下捲動） -->
-            <div class="overflow-y-auto px-4 pb-8 divide-y divide-gray-100 text-xs">
+            <div id="spec-modal-list" class="overflow-y-auto px-4 pb-8 divide-y divide-gray-100 text-xs">
                 <div class="flex py-3"><span class="w-36 text-textMuted flex-shrink-0">材質:</span><span class="text-textDark">搖粒絨</span></div>
                 <div class="flex py-3"><span class="w-36 text-textMuted flex-shrink-0">成分:</span><span class="text-textDark">100% 滌綸</span></div>
                 <div class="flex py-3"><span class="w-36 text-textMuted flex-shrink-0">細節:</span><span class="text-textDark">貼布, 口袋, 拉鍊</span></div>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>確認購物車 - 結帳</title>
+    
+    <!-- 外部第三方函式庫 (Tailwind CSS, FontAwesome, Google Fonts) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#FA3E16',
+                        bgGray: '#F5F5F5',
+                        borderGray: '#E5E5E5',
+                        textDark: '#111111',
+                        textMuted: '#666666',
+                        textLight: '#999999'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f5f5f5] min-h-screen">
+
+    <!-- 主容器 (手機直式寬度，對齊全站設計系統) -->
+    <div class="w-full max-w-md mx-auto bg-white min-h-screen flex flex-col justify-between relative shadow-none">
+
+        <!-- 1. 頂部三步驟進度導覽列 -->
+        <header class="sticky top-0 z-30 bg-white border-b border-gray-100">
+            <div class="grid grid-cols-3 items-center text-center text-xs py-3 relative">
+                <!-- 步驟 1: 當前所在步驟 (底部黑色粗底線) -->
+                <div class="relative flex items-center justify-center font-bold text-textDark">
+                    <span>確認購物車</span>
+                    <div class="absolute -bottom-3 inset-x-0 h-[2.5px] bg-black"></div>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-gray-300 absolute -right-1"></i>
+                </div>
+
+                <!-- 步驟 2 -->
+                <div class="relative flex items-center justify-center font-medium text-textLight">
+                    <span>填寫資料</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-gray-300 absolute -right-1"></i>
+                </div>
+
+                <!-- 步驟 3 -->
+                <div class="flex items-center justify-center font-medium text-textLight">
+                    <span>完成訂購</span>
+                </div>
+            </div>
+
+            <!-- 區塊副標題列：購物清單 -->
+            <div class="bg-[#f5f5f5] px-4 py-2.5 text-xs font-bold text-textDark border-t border-gray-100">
+                購物清單
+            </div>
+        </header>
+
+        <!-- 2. 結帳商品清單動態容器 (僅顯示購物車內已勾選的商品) -->
+        <main id="checkout-items-container" class="flex-1 bg-white px-4 divide-y divide-gray-100 pb-56">
+            <!-- 由 app.js renderCheckoutPage() 動態渲染 -->
+        </main>
+
+        <!-- 3. 底部固定金額明細與操作按鈕區 -->
+        <div class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.03)]">
+            <!-- 金額計算灰底區塊 -->
+            <div class="bg-[#f5f5f5] px-4 py-3.5 space-y-2 border-t border-b border-gray-200 text-xs">
+                <div class="flex items-center justify-between text-textMuted">
+                    <span>商品金額</span>
+                    <span class="font-medium text-textDark">NT.<span id="checkout-subtotal">0</span></span>
+                </div>
+                <div class="flex items-center justify-between text-textMuted">
+                    <span>商品運費</span>
+                    <span class="font-medium text-textDark">NT.0</span>
+                </div>
+                <div class="pt-2 flex items-baseline justify-between">
+                    <span class="text-textMuted">共<span id="checkout-total-count" class="mx-0.5 text-textDark font-medium">0</span>項商品</span>
+                    <div class="flex items-baseline space-x-2">
+                        <span class="text-textMuted">總金額</span>
+                        <span class="text-lg font-bold text-textDark tracking-tight">NT.<span id="checkout-grand-total">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部雙按鈕列：繼續購物 / 前往結帳 -->
+            <div class="bg-white px-4 py-3 grid grid-cols-2 gap-3">
+                <button type="button" onclick="continueShopping()" class="w-full py-3 rounded border border-gray-300 bg-white text-textDark text-xs font-bold hover:bg-gray-50 transition active:scale-98">
+                    繼續購物
+                </button>
+                <button type="button" onclick="proceedToCheckoutForm()" class="w-full py-3 rounded bg-black text-white text-xs font-bold hover:bg-gray-800 transition active:scale-98">
+                    前往結帳
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+<script src="app.js"></script>
+</body>
+</html>

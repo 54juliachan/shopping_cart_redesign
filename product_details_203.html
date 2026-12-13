@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>商品詳情 - Manfinity EMRG 男士拼色羊羔絨外套</title>
+    <title>商品詳情</title>
     
     <!-- 外部第三方套件 (Tailwind CSS, Google Fonts, FontAwesome) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -38,13 +38,13 @@
 
         <!-- 1. 頂部懸浮導覽列 (Floating Navigation Header) -->
         <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md px-3 py-2 flex items-center justify-between border-b border-gray-100">
-            <button onclick="location.href='search_results_coat.html'" class="w-8 h-8 flex items-center justify-center text-textDark hover:bg-gray-100 rounded-full">
+            <button onclick="location.href='search_results_shirt.html'" class="w-8 h-8 flex items-center justify-center text-textDark hover:bg-gray-100 rounded-full">
                 <i class="fa-solid fa-chevron-left text-lg"></i>
             </button>
             
             <!-- 搜尋欄 -->
             <div class="flex-1 mx-2 bg-gray-100 rounded-full px-3 py-1.5 flex items-center justify-between text-xs text-textMuted">
-                <span class="text-gray-700">外套</span>
+                <span class="text-gray-700">白色T恤</span>
                 <i class="fa-solid fa-magnifying-glass text-gray-500"></i>
             </div>
 
@@ -66,37 +66,10 @@
         <!-- 2. 主圖 Carousel / Banner 區塊 -->
         <div class="relative w-full aspect-[3/4] bg-gray-200 overflow-hidden group">
             <!-- 可左右滑動的輪播圖片容器 -->
-            <div id="image-carousel" onscroll="updateCarouselPage(this)" class="w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
-                <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img id="main-product-img" src="img/coat/coat01/101-gray01.webp" alt="Manfinity EMRG 外套 1" class="w-full h-full object-cover">
-                </div>
-                <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat01/101-gray02.avif" alt="Manfinity EMRG 外套 2" class="w-full h-full object-cover">
-                </div>
-                <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat01/101-gray03.avif" alt="Manfinity EMRG 外套 3" class="w-full h-full object-cover">
-                </div>
-                <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat01/101-gray04.avif" alt="Manfinity EMRG 外套 4" class="w-full h-full object-cover">
-                </div>
-                <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat01/101-gray05.avif" alt="Manfinity EMRG 外套 5" class="w-full h-full object-cover">
-                </div>
-                <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat01/101-gray06.avif" alt="Manfinity EMRG 外套 6" class="w-full h-full object-cover">
-                </div>
-                <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat01/101-gray07.avif" alt="Manfinity EMRG 外套 7" class="w-full h-full object-cover">
-                </div>
-                <div class="w-full h-full flex-shrink-0 snap-center">
-                    <img src="img/coat/coat01/101-gray08.avif" alt="Manfinity EMRG 外套 8" class="w-full h-full object-cover">
-                </div>
-            </div>
+            <div id="image-carousel" onscroll="updateCarouselPage(this)" class="w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth"></div>
 
             <!-- 動態頁碼標示 -->
-            <div id="carousel-page-indicator" class="absolute bottom-3 right-3 bg-black/50 text-white px-2 py-0.5 rounded-full text-[10px] pointer-events-none">
-                1/8
-            </div>
+            <div id="carousel-page-indicator" class="absolute bottom-3 right-3 bg-black/50 text-white px-2 py-0.5 rounded-full text-[10px] pointer-events-none"></div>
         </div>
 
         <!-- 3. 價格與商品標題區塊 -->
@@ -131,24 +104,11 @@
         </section>
 
         <!-- 4. 顏色選擇器 (Color Selection) -->
-        <section id="color-selector-section" class="p-3.5 bg-white border-b border-gray-100">
+        <section id="color-selector-section" class="hidden p-3.5 bg-white border-b border-gray-100">
             <div class="flex justify-between items-center mb-2">
-                <span class="text-xs font-bold text-textDark">顏色: <span id="selected-color-text" class="font-normal text-textMuted">灰色</span></span>
+                <span class="text-xs font-bold text-textDark">顏色: <span id="selected-color-text" class="font-normal text-textMuted"></span></span>
             </div>
-            <div id="color-options-container" class="flex space-x-2.5 overflow-x-auto no-scrollbar py-1">
-                <button onclick="selectColor(this, '黑色', 'img/coat/coat01/101-black01.png')" class="color-option w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
-                    <img src="img/coat/coat01/101-black01.png" class="w-full h-full object-cover">
-                </button>
-                <button onclick="selectColor(this, '棕色', 'img/coat/coat01/101-brown01.png')" class="color-option w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
-                    <img src="img/coat/coat01/101-brown01.png" class="w-full h-full object-cover">
-                </button>
-                <button onclick="selectColor(this, '灰色', 'img/coat/coat01/101-gray01.webp')" class="color-option active w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
-                    <img src="img/coat/coat01/101-gray01.webp" class="w-full h-full object-cover">
-                </button>
-                <button onclick="selectColor(this, '紅色', 'img/coat/coat01/101-red01.png')" class="color-option w-14 h-16 rounded border-2 border-transparent overflow-hidden flex-shrink-0 relative">
-                    <img src="img/coat/coat01/101-red01.png" class="w-full h-full object-cover">
-                </button>
-            </div>
+            <div id="color-options-container" class="flex space-x-2.5 overflow-x-auto no-scrollbar py-1"></div>
         </section>
 
         <!-- 5. 尺寸選擇器 (Size Selection) -->

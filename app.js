@@ -6,126 +6,148 @@ const CART_STORAGE_KEY = 'shein_sim_cart_v1';
 // 預設 10 件來自不同商店的商品資料
 const defaultCartData = [
     {
-        storeId: "store-1",
-        storeName: "Dazy",
+        storeId: "store-brenvor",
+        storeName: "BRENVOR",
         items: [
             {
                 id: 1001,
-                title: "DAZY 女士休閒純色系帶短袖T恤，夏季",
-                variant: "黃色 / M",
-                variantColor: "#facc15",
-                price: 157,
-                originalPrice: 217,
+                title: "波士頓卡車帽，個人化字母做舊水洗刺繡棒球帽，街頭時尚五片帽，戶外防曬休閒帽，適合春季、秋季、旅行、海灘等場合。",
+                variant: "黑色 / F",
+                variantColor: "#000000",
+                price: 99,
+                originalPrice: 127,
                 quantity: 1,
-                image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=300&auto=format&fit=crop&q=80",
+                image: "img/other/cart_001.png",
                 selected: true
             }
         ]
     },
     {
-        storeId: "store-2",
-        storeName: "FRIFUL Weekend",
+        storeId: "store-manfinity-emrg",
+        storeName: "Manfinity EMRG",
         items: [
             {
                 id: 1002,
-                title: "FRIFUL 女士休閒純色荷葉邊吊帶上衣",
-                variant: "白色 / M",
+                title: "極簡百搭高級純色仿羊絨細流蘇圍巾，時尚柔軟披肩，保暖護頸，適合搭配與裝飾",
+                variant: "白色 / F",
                 variantColor: "#e5e5e5",
                 price: 179,
                 originalPrice: 248,
                 quantity: 1,
-                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&auto=format&fit=crop&q=80",
+                image: "img/other/cart_002.png",
                 selected: false
-            }
-        ]
-    },
-    {
-        storeId: "store-3",
-        storeName: "Dazy SPICE",
-        items: [
-            {
-                id: 1003,
-                title: "DAZY 女款寬鬆休閒度假風襯衫，夏季新款",
-                variant: "黃色 / M",
-                variantColor: "#facc15",
-                price: 301,
-                originalPrice: 417,
-                quantity: 1,
-                image: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=300&auto=format&fit=crop&q=80",
-                selected: false
-            }
-        ]
-    },
-    {
-        storeId: "store-4",
-        storeName: "Soleia",
-        items: [
+            },
             {
                 id: 1004,
-                title: "Soleia 長袖不對稱肩針織提花寬鬆開衫",
+                title: "灰藍格紋流蘇圍巾，英式復古加厚保暖頸圍，百搭商務大衣，禮物首選",
                 variant: "杏色 / S",
                 variantColor: "#fde68a",
                 price: 245,
                 originalPrice: 350,
                 quantity: 1,
-                image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=300&auto=format&fit=crop&q=80",
+                image: "img/other/cart_003.png",
                 selected: false
             }
         ]
     },
     {
-        storeId: "store-5",
-        storeName: "Anewsta",
+        storeId: "store-dazy-spice",
+        storeName: "Dazy SPICE",
+        items: [
+            {
+                id: 1003,
+                title: "大學休閒街頭風寬鬆百搭情侶寬腿牛仔褲",
+                variant: "藍色 / M",
+                variantColor: "#397098",
+                price: 301,
+                originalPrice: 417,
+                quantity: 1,
+                image: "img/other/cart_004.png",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-daypath",
+        storeName: "Daypath",
+        items: [
+            {
+                id: 1003,
+                title: "極簡純色復古斜挎托特包 休閒日常通勤旅行學生包",
+                variant: "黑色 / F",
+                variantColor: "#000000",
+                price: 224,
+                originalPrice: 385,
+                quantity: 1,
+                image: "img/other/cart_005.png",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-sumwon",
+        storeName: "SUMWON",
+        items: [
+            {
+                id: 1003,
+                title: "時尚純色單肩包 個性休閒斜挎包 大容量餃子包 韓系時尚後背包",
+                variant: "藍色 / M",
+                variantColor: "#397098",
+                price: 301,
+                originalPrice: 417,
+                quantity: 1,
+                image: "img/other/cart_006.png",
+                selected: false
+            }
+        ]
+    },
+    {
+        storeId: "store-manfinity-hypemode",
+        storeName: "Manfinity Hypemode",
         items: [
             {
                 id: 1005,
-                title: "Anewsta 復古高腰直筒水洗牛仔長褲",
-                variant: "淺藍色 / M",
-                variantColor: "#93c5fd",
+                title: "字母圖案圓領毛衣，秋冬款長袖上衣，學院風校外街頭穿搭",
+                variant: "深藍色 / M",
+                variantColor: "#062a54",
                 price: 420,
                 originalPrice: 590,
                 quantity: 1,
-                image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=300&auto=format&fit=crop&q=80",
+                image: "img/other/cart_007.png",
                 selected: false
-            }
-        ]
-    },
-    {
-        storeId: "store-6",
-        storeName: "Honeyspot",
-        items: [
+            },
             {
                 id: 1006,
-                title: "Honeyspot 韓系簡約針織羅紋短版背心",
-                variant: "奶白色 / S",
+                title: "男士圖案毛衣，秋冬款，長袖上衣",
+                variant: "藍白色 / L",
                 variantColor: "#f5f5f4",
-                price: 149,
-                originalPrice: 210,
+                price: 298,
+                originalPrice: 570,
                 quantity: 1,
-                image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=300&auto=format&fit=crop&q=80",
+                image: "img/other/cart_008.png",
                 selected: false
             }
         ]
     },
     {
-        storeId: "store-7",
-        storeName: "MOD",
+        storeId: "store-manfinity-brenvor",
+        storeName: "Manfinity BRENVOR",
         items: [
             {
                 id: 1007,
-                title: "SHEIN MOD 法式方領泡泡袖碎花連身裙",
-                variant: "碎花藍 / M",
-                variantColor: "#60a5fa",
+                title: "新款可折疊購物袋，适合日常購物與雜貨",
+                variant: "黑色 / F",
+                variantColor: "#000000",
                 price: 385,
                 originalPrice: 520,
                 quantity: 1,
-                image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=300&auto=format&fit=crop&q=80",
+                image: "img/other/cart_009.png",
                 selected: false
             }
         ]
     },
     {
-        storeId: "store-8",
+        storeId: "store-ezwear",
         storeName: "EZwear",
         items: [
             {
@@ -136,41 +158,41 @@ const defaultCartData = [
                 price: 310,
                 originalPrice: 450,
                 quantity: 1,
-                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300&auto=format&fit=crop&q=80",
+                image: "img/other/cart_010.png",
                 selected: false
             }
         ]
     },
     {
-        storeId: "store-9",
-        storeName: "LUNE",
+        storeId: "store-romwe",
+        storeName: "ROMWE",
         items: [
             {
                 id: 1009,
-                title: "SHEIN LUNE 氣質垂墜感西裝寬褲",
+                title: "ROMWE Street Life 休閒寬鬆圓領長袖套頭毛衣，秋冬",
                 variant: "卡其色 / M",
                 variantColor: "#d6d3d1",
                 price: 349,
                 originalPrice: 480,
                 quantity: 1,
-                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=300&auto=format&fit=crop&q=80",
+                image: "img/other/cart_011.png",
                 selected: false
             }
         ]
     },
     {
-        storeId: "store-10",
-        storeName: "ICON",
+        storeId: "store-inawly",
+        storeName: "INAWLY",
         items: [
             {
                 id: 1010,
-                title: "SHEIN ICON Y2K 金属扣復古單肩腋下包",
+                title: "休閒毛茸茸運動撞色拼接賽車連帽衛衣，秋冬長袖上衣，Y2K復古寬鬆街頭風，適合假期穿著",
                 variant: "經典黑 / 均碼",
                 variantColor: "#171717",
                 price: 229,
                 originalPrice: 320,
                 quantity: 1,
-                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300&auto=format&fit=crop&q=80",
+                image: "img/other/cart_012.png",
                 selected: false
             }
         ]
@@ -224,6 +246,13 @@ function updateCartBadges(data = cartData) {
     const totalCountBadge = document.getElementById('total-count-badge');
     if (totalCountBadge) {
         totalCountBadge.textContent = `(${totalQty})`;
+    }
+    // 【新增】更新 old_cart.html 底部導覽列的紅底白字徽章（超過 99 件顯示 99+）
+    const bottomBadge = document.getElementById('bottom-cart-badge');
+    if (bottomBadge) {
+        bottomBadge.textContent = totalQty > 99 ? '99+' : totalQty;
+        // 若購物車完全清空 (0 件) 時自動隱藏紅點，有商品才顯示
+        bottomBadge.style.display = totalQty > 0 ? 'inline-block' : 'none';
     }
 }
 
@@ -386,15 +415,11 @@ function changeAddress() {
 function checkout() {
     const selectedItems = getAllItems().filter(i => i.selected);
     if (selectedItems.length === 0) {
-        alert("請先勾選要結帳的商品！");
+        showToast('請先勾選要結帳的商品！', 'fa-circle-exclamation', 'text-amber-400');
         return;
     }
-    const total = document.getElementById('grand-total')?.textContent || '0';
-    alert(`已選擇 ${selectedItems.length} 項商品，總計 NT$ ${total}。正在進入結帳頁面...`);
-}
-
-function showOptionsModal() {
-    alert("編輯購物車選單");
+    saveCartData(cartData);
+    window.location.href = 'checkout.html';
 }
 
 // ==========================================
@@ -1210,9 +1235,13 @@ function addToCart(productName) {
         // 讀取最新購物車狀態
         cartData = loadCartData();
 
-        // 尋找或建立對應的商店分組
-        let targetStore = cartData.find(s => s.storeId === storeId);
-        if (!targetStore) {
+        // 1. 尋找對應的商店分組；若已存在，將該商店移到購物車最上方
+        const existingStoreIndex = cartData.findIndex(s => s.storeId === storeId);
+        let targetStore;
+        if (existingStoreIndex !== -1) {
+            targetStore = cartData.splice(existingStoreIndex, 1)[0];
+            cartData.unshift(targetStore);
+        } else {
             targetStore = {
                 storeId: storeId,
                 storeName: storeName,
@@ -1221,16 +1250,18 @@ function addToCart(productName) {
             cartData.unshift(targetStore);
         }
 
-        // 用「商品編號 + 規格」比對是否已存在，避免 101 與 102 同為「灰色 / M」時被誤併成同一件
-        const existingItem = targetStore.items.find(
+        // 2. 用「商品編號 + 規格」比對是否已存在，並確保最新操作的那件排在該店最上方
+        const existingItemIndex = targetStore.items.findIndex(
             i => String(i.productId) === String(productId) && i.variant === variantStr
         );
 
-        if (existingItem) {
+        if (existingItemIndex !== -1) {
+            const existingItem = targetStore.items.splice(existingItemIndex, 1)[0];
             existingItem.quantity += 1;
             existingItem.selected = true;
+            targetStore.items.unshift(existingItem);
         } else {
-            targetStore.items.push({
+            targetStore.items.unshift({
                 id: Date.now(),
                 productId: productId,
                 title: productTitle,
@@ -1343,16 +1374,17 @@ function showToast(message, iconClass = 'fa-cart-shopping', iconColorClass = 'te
 window.addEventListener('DOMContentLoaded', () => {
     cartData = loadCartData();
     renderCart();
+    renderCheckoutPage();
     handleInputChange();
     initProductDetailPage();
     initProductReviews();
     initSizeGuideData();
 });
 
-// 當從 old_cart.html 按上一頁返回時，強制同步最新購物車數量
 window.addEventListener('pageshow', () => {
     cartData = loadCartData();
     renderCart();
+    renderCheckoutPage();
 });
 
 // ==========================================
@@ -1623,4 +1655,126 @@ async function openProductDetail(targetUrl) {
         }
     } catch (e) {}
     showToast(`此商品詳情頁建置中 (${targetUrl})`, 'fa-circle-info', 'text-amber-400');
+}
+
+// ==========================================
+// 8. 結帳確認購物車頁面邏輯 (checkout.html)
+// ==========================================
+function renderCheckoutPage() {
+    const container = document.getElementById('checkout-items-container');
+    if (!container) return; // 僅在 checkout.html 執行
+
+    cartData = loadCartData();
+    const selectedItems = getAllItems().filter(item => item.selected);
+
+    if (selectedItems.length === 0) {
+        container.innerHTML = `
+            <div class="py-20 text-center space-y-3">
+                <i class="fa-solid fa-bag-shopping text-3xl text-gray-300"></i>
+                <p class="text-xs text-textMuted">目前沒有已勾選的結帳商品</p>
+                <button type="button" onclick="continueShopping()" class="inline-block mt-2 px-5 py-2 rounded border border-gray-300 text-xs font-bold text-textDark hover:bg-gray-50">
+                    返回購物車選擇商品
+                </button>
+            </div>
+        `;
+        updateCheckoutTotals([]);
+        return;
+    }
+
+    container.innerHTML = selectedItems.map(item => {
+        // 解析規格字串 (例如 "黑色 / M" -> 顏色: 黑色, 尺寸: M)
+        const parts = (item.variant || '').split('/').map(s => s.trim());
+        const colorSpec = parts[0] || item.variant || '';
+        const sizeSpec = parts[1] || '';
+        const itemSubtotal = (Number(item.price) || 0) * (Number(item.quantity) || 1);
+
+        return `
+            <div class="py-4 flex items-start space-x-3.5 bg-white">
+                <!-- 商品縮圖 -->
+                <div class="w-20 h-24 flex-shrink-0 bg-gray-100 rounded-sm overflow-hidden">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                </div>
+
+                <!-- 商品資訊與數量控制 -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[6rem]">
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="text-xs text-textDark font-normal leading-snug line-clamp-2">${item.title}</h3>
+                        <button type="button" onclick="removeCheckoutItem(${item.id})" class="text-gray-400 hover:text-textDark transition px-1 -mt-0.5 flex-shrink-0" title="移除此商品">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- 數量下拉選單（對齊截圖灰色膠囊下拉樣式） -->
+                    <div class="my-1.5">
+                        <div class="relative inline-block w-24">
+                            <select onchange="updateCheckoutQuantity(${item.id}, this.value)" class="w-full appearance-none bg-gray-100 text-xs font-medium text-textDark text-center pl-3 pr-6 py-1 rounded border-none focus:outline-none cursor-pointer">
+                                ${[1,2,3,4,5,6,7,8,9,10].map(qty => `<option value="${qty}" ${Number(item.quantity) === qty ? 'selected' : ''}>${qty}</option>`).join('')}
+                            </select>
+                            <i class="fa-solid fa-sort text-[10px] text-gray-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- 底部規格與小計金額列 -->
+                    <div class="flex items-baseline justify-between text-xs pt-0.5">
+                        <div class="flex items-center space-x-6 text-textMuted">
+                            <span>${colorSpec}</span>
+                            ${sizeSpec ? `<span>${sizeSpec}</span>` : ''}
+                        </div>
+                        <span class="font-medium text-textDark">NT.${itemSubtotal.toLocaleString()}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    updateCheckoutTotals(selectedItems);
+}
+
+// 計算結帳頁商品件數、商品金額與總金額（運費固定 NT.0）
+function updateCheckoutTotals(selectedItems) {
+    const totalQty = selectedItems.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+    const subtotal = selectedItems.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1), 0);
+
+    const countEl = document.getElementById('checkout-total-count');
+    const subtotalEl = document.getElementById('checkout-subtotal');
+    const grandTotalEl = document.getElementById('checkout-grand-total');
+
+    if (countEl) countEl.textContent = totalQty;
+    if (subtotalEl) subtotalEl.textContent = subtotal.toLocaleString();
+    if (grandTotalEl) grandTotalEl.textContent = subtotal.toLocaleString();
+}
+
+// 在結帳頁調整數量並同步回購物車
+function updateCheckoutQuantity(itemId, newQty) {
+    const item = getAllItems().find(i => i.id === itemId);
+    if (item) {
+        item.quantity = parseInt(newQty, 10) || 1;
+        saveCartData(cartData);
+        renderCheckoutPage();
+    }
+}
+
+// 點擊右側「×」取消該商品本次結帳勾選（保留在購物車中並同步更新清單）
+function removeCheckoutItem(itemId) {
+    const item = getAllItems().find(i => i.id === itemId);
+    if (item) {
+        item.selected = false;
+        saveCartData(cartData);
+        renderCheckoutPage();
+    }
+}
+
+// 點擊「繼續購物」返回購物車頁面）
+function continueShopping() {
+    window.location.href = 'old_cart.html';
+}
+
+// 點擊「前往結帳」
+function proceedToCheckoutForm() {
+    const selectedItems = getAllItems().filter(i => i.selected);
+    if (selectedItems.length === 0) {
+        showToast('請至少保留一項結帳商品', 'fa-circle-exclamation', 'text-amber-400');
+        return;
+    }
+    showToast('前往填寫配送與付款資料...', 'fa-arrow-right', 'text-white');
 }

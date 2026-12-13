@@ -54,7 +54,7 @@
                 </div>
             </div>
             
-            <button class="text-gray-700 hover:text-black p-1 ml-1" title="更多選項" onclick="showOptionsModal()">
+            <button type="button" class="text-gray-700 p-1 ml-1 cursor-default" title="更多選項">
                 <i class="fa-solid fa-ellipsis text-base"></i>
             </button>
         </header>
@@ -80,8 +80,10 @@
             <!-- 底部功能導覽列 -->
             <nav class="grid grid-cols-5 bg-white py-1.5 text-center text-[10px] text-gray-500">
                 <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
-                    <i class="fa-regular fa-compass text-lg mb-0.5"></i>
-                    <span>購物</span>
+                    <a href="index.html" class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                        <i class="fa-regular fa-compass text-lg mb-0.5"></i>
+                        <span>購物</span>
+                    </a>
                 </button>
                 <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
                     <i class="fa-solid fa-sliders text-lg mb-0.5"></i>
@@ -94,7 +96,7 @@
                 <button class="flex flex-col items-center justify-center text-black font-semibold relative">
                     <div class="relative inline-block">
                         <i class="fa-solid fa-cart-shopping text-lg mb-0.5"></i>
-                        <span class="absolute -top-1.5 -right-3.5 bg-brandRed text-white text-[9px] font-bold px-1 rounded-full border border-white scale-90">99+</span>
+                        <span id="bottom-cart-badge" class="hidden absolute -top-1.5 -right-2.5 bg-brandRed text-white text-[9px] font-bold px-1 rounded-full border border-white scale-90"></span>
                     </div>
                     <span>購物車</span>
                 </button>

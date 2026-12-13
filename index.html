@@ -113,13 +113,13 @@
                         <!-- Product 1 -->
                         <div class="w-16 h-20 bg-white rounded-lg p-1 shadow flex flex-col items-center justify-between relative">
                             <span class="absolute top-0.5 left-0.5 text-[7px] font-bold bg-gray-900 text-white px-1 rounded-xs scale-90">LIYO</span>
-                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=150&auto=format&fit=crop&q=80" alt="LIYO Bag" class="w-full h-12 object-cover rounded mt-2">
+                            <img src="img/other/home_001.png" alt="LIYO Bag" class="w-full h-12 object-cover rounded mt-2">
                             <span class="text-[9px] font-extrabold text-[#e06d75] bg-rose-50 px-1 rounded w-full text-center">NT$159</span>
                         </div>
                         <!-- Product 2 -->
                         <div class="w-16 h-20 bg-white rounded-lg p-1 shadow flex flex-col items-center justify-between relative">
                             <span class="absolute top-0.5 left-0.5 text-[7px] font-bold bg-gray-900 text-white px-1 rounded-xs scale-90">Chcklss</span>
-                            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=150&auto=format&fit=crop&q=80" alt="Chcklss Crossbody" class="w-full h-12 object-cover rounded mt-2">
+                            <img src="img/other/home_002.png" alt="Chcklss Crossbody" class="w-full h-12 object-cover rounded mt-2">
                             <span class="text-[9px] font-extrabold text-[#e06d75] bg-rose-50 px-1 rounded w-full text-center">NT$109</span>
                         </div>
                     </div>
@@ -163,7 +163,7 @@
                     <!-- Row 1 -->
                     <div class="flex flex-col items-center cursor-pointer group">
                         <div class="w-12 h-12 rounded-full bg-gray-100 overflow-hidden mb-1 p-0.5 border border-gray-100 group-hover:scale-105 transition">
-                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=150&auto=format&fit=crop&q=80" alt="女裝" class="w-full h-full object-cover rounded-full">
+                            <img src="img/other/home_003.png" alt="女裝" class="w-full h-full object-cover rounded-full">
                         </div>
                         <span>女裝</span>
                     </div>
@@ -184,7 +184,7 @@
 
                     <div class="flex flex-col items-center cursor-pointer group">
                         <div class="w-12 h-12 rounded-full bg-gray-100 overflow-hidden mb-1 p-0.5 border border-gray-100 group-hover:scale-105 transition">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" alt="男裝" class="w-full h-full object-cover rounded-full">
+                            <img src="img/other/home_005.png" alt="男裝" class="w-full h-full object-cover rounded-full">
                         </div>
                         <span>男裝</span>
                     </div>
@@ -343,7 +343,7 @@
                 <div class="bg-white rounded-xl overflow-hidden shadow-sm flex flex-col justify-between group cursor-pointer hover:shadow-md transition">
                     <div>
                         <div class="aspect-[4/5] bg-gray-100 relative overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=80" alt="Phone Lanyard" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <img src="img/other/home_004.png" alt="Phone Lanyard" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                             <!-- Like Heart Button -->
                             <button onclick="toggleCardHeart(event, this)" class="absolute bottom-2 right-2 w-7 h-7 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-gray-600 hover:text-[#e06d75] transition shadow">
                                 <i class="fa-regular fa-heart text-xs"></i>
@@ -353,7 +353,7 @@
                         <div class="p-2 space-y-1">
                             <!-- Best Seller Badge Tag -->
                             <div class="bg-amber-50 border border-amber-200/60 rounded px-1.5 py-0.5 text-[9px] text-amber-800 font-medium flex items-center justify-between">
-                                <span class="truncate">#4 熱銷榜 Top 在 馬卡龍 手機掛繩</span>
+                                <span class="truncate">#4 熱銷榜 Top 在 簡約風 運動長襪</span>
                                 <i class="fa-solid fa-chevron-right text-[7px] ml-0.5"></i>
                             </div>
 
@@ -439,11 +439,13 @@
                     <span>趨勢</span>
                 </button>
                 <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
-                    <div class="relative inline-block">
-                        <i class="fa-solid fa-cart-shopping text-lg mb-0.5"></i>
-                        <span class="absolute -top-1.5 -right-3.5 bg-brandRed text-white text-[9px] font-bold px-1 rounded-full border border-white scale-90">99+</span>
-                    </div>
-                    <span>購物車</span>
+                    <a href="old_cart.html" class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
+                        <div class="relative inline-block">
+                            <i class="fa-solid fa-cart-shopping text-lg mb-0.5"></i>
+                            <span id="bottom-cart-badge" class="hidden absolute -top-1.5 -right-2.5 bg-brandRed text-white text-[9px] font-bold px-1 rounded-full border border-white scale-90">0</span>
+                        </div>
+                        <span>購物車</span>
+                    </a>
                 </button>
                 <button class="flex flex-col items-center justify-center text-gray-600 hover:text-black">
                     <i class="fa-regular fa-user text-lg mb-0.5"></i>

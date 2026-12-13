@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完成訂購 - 感謝參與實驗</title>
+    
+    <!-- 外部第三方函式庫 (Tailwind CSS, FontAwesome, Google Fonts) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PWA 設定 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SHEIN">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#FA3E16',
+                        bgGray: '#F5F5F5',
+                        borderGray: '#E5E5E5',
+                        textDark: '#111111',
+                        textMuted: '#666666',
+                        textLight: '#999999'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f5f5f5] min-h-screen">
+
+    <!-- 主容器 (手機直式寬度) -->
+    <div class="w-full max-w-md mx-auto bg-white min-h-screen flex flex-col justify-between relative shadow-none">
+
+        <!-- 1. 頂部三步驟進度導覽列（完成訂購亮起） -->
+        <header class="sticky top-0 z-30 bg-white border-b border-gray-100">
+            <div class="grid grid-cols-3 items-center text-center text-xs py-3 relative">
+                <!-- 步驟 1 -->
+                <div class="relative flex items-center justify-center font-medium text-textLight">
+                    <span>確認購物車</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-gray-300 absolute -right-1"></i>
+                </div>
+
+                <!-- 步驟 2 -->
+                <div class="relative flex items-center justify-center font-medium text-textLight">
+                    <span>填寫資料</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-gray-300 absolute -right-1"></i>
+                </div>
+
+                <!-- 步驟 3: 當前完成步驟 -->
+                <div class="relative flex items-center justify-center font-bold text-textDark">
+                    <span>完成訂購</span>
+                    <div class="absolute -bottom-3 inset-x-0 h-[2.5px] bg-black"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. 中央謝詞與問卷引導區塊 -->
+        <main class="flex-1 flex flex-col items-center justify-center px-6 py-12 text-center">
+            <!-- 完成勾勾圖示 -->
+            <div class="w-16 h-16 rounded-full bg-black text-white flex items-center justify-center mb-6 shadow-sm">
+                <i class="fa-solid fa-check text-2xl"></i>
+            </div>
+
+            <h1 class="text-lg font-bold text-textDark tracking-wide mb-2">
+                實驗任務已完成，感謝您的參與！
+            </h1>
+
+            <p class="text-xs text-textMuted leading-relaxed max-w-xs mb-8">
+                您的操作紀錄已順利完成並自動重置系統狀態。<br>
+                接下來請點擊下方按鈕填寫實驗後測問卷，以完成本次研究流程。
+            </p>
+
+            <!-- 連結到兩個版本的 Google 表單按鈕組 -->
+            <div class="w-full max-w-xs space-y-3">
+                <!-- 版本 A 按鈕（實心黑底主按鈕） -->
+                <a href="https://forms.gle/你的表單A網址"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="w-full py-3.5 px-5 rounded bg-black text-white text-xs font-bold hover:bg-gray-800 transition active:scale-98 flex items-center justify-center space-x-2 shadow-sm">
+                    <span>前往填寫實驗問卷 - 版本 A</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </a>
+
+                <!-- 版本 B 按鈕（白底黑框次按鈕，視覺上清楚區分兩個選項） -->
+                <a href="https://forms.gle/你的表單B網址"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="w-full py-3.5 px-5 rounded border border-black bg-white text-textDark text-xs font-bold hover:bg-gray-50 transition active:scale-98 flex items-center justify-center space-x-2">
+                    <span>前往填寫實驗問卷 - 版本 B</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </a>
+            </div>
+
+            <!-- 研究人員備用：返回首頁供下一位受測者操作 -->
+            <a href="index.html" class="mt-6 text-[11px] text-textLight hover:text-textMuted underline">
+                返回購物首頁（下一位受測者測試）
+            </a>
+        </main>
+
+        <!-- 3. 底部留白對齊 -->
+        <footer class="py-4 text-center text-[10px] text-textLight border-t border-gray-50">
+            行動購物介面使用體驗研究
+        </footer>
+
+    </div>
+
+<script src="app.js"></script>
+</body>
+</html>

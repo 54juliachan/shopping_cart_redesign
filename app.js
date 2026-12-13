@@ -1764,17 +1764,35 @@ function removeCheckoutItem(itemId) {
     }
 }
 
-// 點擊「繼續購物」返回購物車頁面）
-function continueShopping() {
-    window.location.href = 'old_cart.html';
+// 點擊購物車右上角「×」按鈕：返回剛剛瀏覽的上一個頁面（若無上一頁紀錄則防呆返回首頁）
+function closeCartPage() {
+    if (window.history.length > 1 && document.referrer) {
+        window.history.back();
+    } else {
+        window.location.href = 'index.html';
+    }
 }
 
-// 點擊「前往結帳」
+// 點擊「前往結帳」：驗證並自動重置實驗資料，隨後跳轉至實驗感謝頁
 function proceedToCheckoutForm() {
     const selectedItems = getAllItems().filter(i => i.selected);
     if (selectedItems.length === 0) {
         showToast('請至少保留一項結帳商品', 'fa-circle-exclamation', 'text-amber-400');
         return;
     }
-    showToast('前往填寫配送與付款資料...', 'fa-arrow-right', 'text-white');
+
+    // 1. 清除購物車與暫存的實驗操作紀錄
+    try {
+        localStorage.removeItem(CART_STORAGE_KEY);
+        sessionStorage.clear();
+    } catch (e) {
+        console.error('重置實驗資料失敗:', e);
+    }
+
+    // 2. 將預設初始購物車資料重新寫回 localStorage，確保下一位受測者直接擁有乾淨的初始狀態
+    cartData = JSON.parse(JSON.stringify(defaultCartData));
+    saveCartData(cartData);
+
+    // 3. 跳轉至感謝參與實驗與 Google 表單引導頁
+    window.location.href = 'thank_you.html';
 }

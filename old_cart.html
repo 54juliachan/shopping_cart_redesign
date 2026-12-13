@@ -42,22 +42,26 @@
     <div class="w-full max-w-md mx-auto bg-bgGray min-h-screen flex flex-col justify-between relative shadow-none">
 
         <!-- 頂部列 (Fixed Header) -->
-        <header class="bg-white sticky top-0 z-30 px-3.5 py-3 border-b border-gray-100 flex items-center justify-between text-sm shadow-sm">
-            <div class="flex items-center space-x-2 flex-1 min-w-0">
-                <input type="checkbox" id="select-all-top" class="custom-checkbox" onchange="toggleSelectAll(this.checked)">
-                <label for="select-all-top" class="font-bold text-textDark text-sm cursor-pointer whitespace-nowrap">全部</label>
-                <div class="h-3.5 w-[1px] bg-gray-300 mx-0.5"></div>
-                <h1 class="font-bold text-sm text-textDark whitespace-nowrap">購物車 <span id="total-count-badge" class="font-normal text-xs text-textMuted">(92)</span></h1>
-                
-                <div class="flex items-center text-xs text-textMuted overflow-hidden ml-2 truncate cursor-pointer" onclick="changeAddress()">
-                    <span class="truncate text-[11px]">配送到 <span id="address-text" class="text-textDark font-medium">和平東路二段 XXX-X號XX樓</span></span>
-                </div>
-            </div>
-            
-            <button type="button" class="text-gray-700 p-1 ml-1 cursor-default" title="更多選項">
-                <i class="fa-solid fa-ellipsis text-base"></i>
-            </button>
-        </header>
+        <!-- 頂部列 (Fixed Header) -->
+<header class="bg-white sticky top-0 z-30 px-3 py-2.5 border-b border-gray-100 flex items-center justify-between">
+    <!-- 左側群組 -->
+    <div class="flex items-center space-x-2">
+        <input type="checkbox" id="select-all-top" class="custom-checkbox" onchange="toggleSelectAll(this.checked)">
+        <label for="select-all-top" class="font-bold text-textDark text-sm cursor-pointer whitespace-nowrap">全部</label>
+        <div class="h-3.5 w-[1px] bg-gray-300 mx-0.5"></div>
+        <h1 class="font-bold text-sm text-textDark whitespace-nowrap">購物車 <span id="total-count-badge" class="font-normal text-xs text-textMuted">(92)</span></h1>
+    </div>
+
+    <!-- 右側群組 -->
+    <div class="flex items-center space-x-2.5 text-xs text-textDark">
+        <div onclick="changeAddress()" class="flex items-center space-x-1 cursor-pointer max-w-[145px]">
+            <span id="address-text" class="truncate text-[11px] text-textMuted">和平東路二段 XXX-X號XX樓</span>
+        </div>
+        <button type="button" onclick="closeCartPage()" class="text-gray-700 hover:text-black p-1 -mr-1 flex items-center justify-center" aria-label="關閉購物車">
+            <i class="fa-solid fa-xmark text-lg leading-none"></i>
+        </button>
+    </div>
+</header>
 
         <!-- 購物車商品動態列表容器 (Scrollable Cart Body) -->
         <main class="flex-1 overflow-y-auto pb-32 space-y-2.5 p-2.5" id="cart-items-container">

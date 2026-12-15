@@ -1,10 +1,10 @@
 {
   "101": {
     "id": "101",
-    "pageTitle": "商品詳情 - Manfinity EMRG 男士拼色羊羔絨外套",
+    "pageTitle": "商品詳情 - Manfinity EMRG 拼色羊羔絨外套",
     "title": "Manfinity EMRG 對比色拼接拉鍊連帽夾克，秋冬款，灰色，短版拉鍊連帽衫",
     "badge": "Trend",
-    "price": 486,
+    "price": 458,
     "originalPrice": 780,
     "storeName": "Manfinity EMRG",
     "storeLogo": "img/coat/coat01/101_logo.jpg",
@@ -101,14 +101,34 @@
       "是否透明": "否",
       "SKU": "sm25070319416844997",
       "商品編號": "152347676"
-    }
+    },
+    "category": "連帽外套",
+    "aiSummary": "羊羔絨與厚實布料保暖度極佳，拼色設計與拉鍊口袋實用有型，但版型明顯偏大且下擺抽繩較易鬆脫",
+    "aiTags": [
+      {
+        "text": "保暖厚實",
+        "type": "pos"
+      },
+      {
+        "text": "拼色設計有型",
+        "type": "pos"
+      },
+      {
+        "text": "版型偏大",
+        "type": "neg"
+      },
+      {
+        "text": "抽繩易鬆斷",
+        "type": "neg"
+      }
+    ]
   },
   "102": {
     "id": "102",
     "pageTitle": "商品詳情 - Manfinity Hypemode 文字連帽衫",
     "title": "Manfinity Hypemode 白色創意文字圖案刺繡金屬拉鍊連帽衫",
     "badge": "Trend",
-    "price": 275,
+    "price": 399,
     "originalPrice": 412,
     "storeName": "Manfinity Hypemode",
     "storeLogo": "img/coat/coat02/102_logo.jpg",
@@ -165,14 +185,38 @@
       "是否透明": "否",
       "SKU": "sm260630192786825146369",
       "商品編號": "152347677"
-    }
+    },
+    "category": "連帽外套",
+    "aiSummary": "棉質觸感柔軟親膚、刺繡與寬短版型俐落百搭，但帽型偏尖、久穿易起毛球",
+    "aiTags": [
+      {
+        "text": "價格親民",
+        "type": "pos"
+      },
+      {
+        "text": "親膚",
+        "type": "pos"
+      },
+      {
+        "text": "修身",
+        "type": "pos"
+      },
+      {
+        "text": "易起毛球",
+        "type": "neg"
+      },
+      {
+        "text": "帽型偏尖",
+        "type": "neg"
+      }
+    ]
   },
   "103": {
     "id": "103",
     "pageTitle": "商品詳情 - PAVTROS 復古連帽衛衣",
     "title": "PAVTROS 街頭服飾，復古風，連帽衛衣，針織連帽開衫，運動服，鮑文絨面面料，奢華品質，品牌標誌，個性化訂製，街頭服飾，休閒，時尚，返校季，節日禮物，禮物",
     "badge": "Trend",
-    "price": 486,
+    "price": 510,
     "originalPrice": 780,
     "storeName": "PAVTROS",
     "storeLogo": "img/coat/coat03/103_logo.jpg",
@@ -198,7 +242,7 @@
           "img/coat/coat03/103-black05.png",
           "img/coat/coat03/103-black06.png",
           "img/coat/coat03/103-black07.png",
-            "img/coat/coat03/103-black08.png"
+          "img/coat/coat03/103-black08.png"
         ]
       },
       {
@@ -211,7 +255,7 @@
           "img/coat/coat03/103-red04.png",
           "img/coat/coat03/103-red05.png",
           "img/coat/coat03/103-red06.png",
-            "img/coat/coat03/103-red07.png"
+          "img/coat/coat03/103-red07.png"
         ]
       },
       {
@@ -272,15 +316,35 @@
       "是否透明": "否",
       "SKU": "sm260916115075297350268",
       "商品編號": "152347678"
+    },
+    "category": "連帽外套",
+    "aiSummary": "帽子毛絨柔軟親膚且設計感十足，但衣身布料較薄不保暖且為短版偏短剪裁",
+  "aiTags": [
+    {
+      "text": "帽子毛絨柔軟",
+      "type": "pos"
+    },
+    {
+      "text": "外型設計亮眼",
+      "type": "pos"
+    },
+    {
+      "text": "布料偏薄",
+      "type": "neg"
+    },
+    {
+      "text": "短版衣長偏短",
+      "type": "neg"
     }
+  ]
   },
   "104": {
     "id": "104",
     "pageTitle": "商品詳情 - 灰色條紋運動夾克",
     "title": "灰色字母條紋運動衫秋季夾克休閒街頭風日常百搭",
     "badge": "Trend",
-    "price": 202,
-    "originalPrice": 346,
+    "price": 478,
+    "originalPrice": 760,
     "storeName": "SHEIN EVRYDAY Kids",
     "storeLogo": "img/coat/coat04/104_logo.jpg",
     "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
@@ -319,42 +383,58 @@
       }
     ],
     "summaryDetails": {
-  "material": "滌綸",
-  "composition": "100% 滌綸",
-  "style": "日常休閒",
-  "pattern": "字母, 條紋"
+      "material": "滌綸",
+      "composition": "100% 滌綸",
+      "style": "日常休閒",
+      "pattern": "字母, 條紋"
     },
     "specs": {
-  "細節": "貼布, 拉鍊, 口袋",
-  "領口": "連帽",
-  "圖案": "字母, 條紋",
-  "袖型": "落肩袖",
-  "風格": "日常休閒",
-  "類型": "開襟",
-  "下擺形狀": "下擺收口",
-  "是否加絨": "是",
-  "顏色": "灰色",
-  "袖長": "七分袖",
-  "長度": "常規",
-  "合身類型": "寬鬆",
-  "布料彈性": "低彈",
-  "材質": "滌綸",
-  "成分": "100% 滌綸",
-  "護理說明/注意事項": "可機洗,不可乾洗",
-  "內襯": "無內襯",
-  "是否透明": "否",
-  "SKU": "sk260703174602296713709"
-}
+      "細節": "貼布, 拉鍊, 口袋",
+      "領口": "連帽",
+      "圖案": "字母, 條紋",
+      "袖型": "落肩袖",
+      "風格": "日常休閒",
+      "類型": "開襟",
+      "下擺形狀": "下擺收口",
+      "是否加絨": "是",
+      "顏色": "灰色",
+      "袖長": "七分袖",
+      "長度": "常規",
+      "合身類型": "寬鬆",
+      "布料彈性": "低彈",
+      "材質": "滌綸",
+      "成分": "100% 滌綸",
+      "護理說明/注意事項": "可機洗,不可乾洗",
+      "內襯": "無內襯",
+      "是否透明": "否",
+      "SKU": "sk260703174602296713709"
+    },
+    "category": "連帽外套",
+    "aiSummary": "基本款日常百搭且輕便，但布料偏薄、洗後易起毛球與黏毛絮",
+    "aiTags": [
+      {
+        "text": "輕便百搭",
+        "type": "pos"
+      },
+      {
+        "text": "布料偏薄",
+        "type": "neg"
+      },
+      {
+        "text": "易起毛球黏毛",
+        "type": "neg"
+      }
+    ]
   },
   "105": {
     "id": "105",
     "pageTitle": "商品詳情 - 純色抽繩連帽衫",
     "title": "INAWLY 純色拉鍊抽繩保暖連帽衫，長袖上衣，適合畢業季、教師節、秋季返校季穿著",
     "badge": "Trend",
-    "price": 274,
-    "originalPrice": 302,
+    "price": 558,
+    "originalPrice": 760,
     "storeName": "INAWLY",
-    "storeLogo": "img/coat/coat04/105_logo.jpg",
+    "storeLogo": "img/coat/coat05/105_logo.jpg",
     "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
     "sizes": [
       "XS",
@@ -429,35 +509,55 @@
       }
     ],
     "summaryDetails": {
-  "material": "織物",
-  "composition": "100% 滌綸",
-  "style": "日常休閒",
-  "pattern": "純色"
+      "material": "織物",
+      "composition": "100% 滌綸",
+      "style": "日常休閒",
+      "pattern": "純色"
     },
     "specs": {
-  "領口": "連帽",
-  "圖案": "純色",
-  "袖型": "落肩袖",
-  "是否加絨": "否",
-  "下擺形狀": "常規",
-  "節日": "教師節, 開學/畢業季",
-  "顏色": "玫紅色",
-  "細節": "抽繩, 口袋, 拉鍊",
-  "風格": "休閒",
-  "場合": "居家, 日常",
-  "類型": "開襟",
-  "內襯": "無內襯",
-  "袖長": "長袖",
-  "是否透明": "否",
-  "長度": "常規",
-  "合身類型": "超寬鬆",
-  "布料彈性": "低彈",
-  "成分": "100% 滌綸",
-  "材質": "織物",
-  "護理說明/注意事項": "可機洗,可乾洗",
-  "成衣厚薄標準標籤": "春季/秋季 (18-25°C/63-77)",
-  "SKU": "sw2108130801058568"
-}
+      "領口": "連帽",
+      "圖案": "純色",
+      "袖型": "落肩袖",
+      "是否加絨": "否",
+      "下擺形狀": "常規",
+      "節日": "教師節, 開學/畢業季",
+      "顏色": "玫紅色",
+      "細節": "抽繩, 口袋, 拉鍊",
+      "風格": "休閒",
+      "場合": "居家, 日常",
+      "類型": "開襟",
+      "內襯": "無內襯",
+      "袖長": "長袖",
+      "是否透明": "否",
+      "長度": "常規",
+      "合身類型": "超寬鬆",
+      "布料彈性": "低彈",
+      "成分": "100% 滌綸",
+      "材質": "織物",
+      "護理說明/注意事項": "可機洗,可乾洗",
+      "成衣厚薄標準標籤": "春季/秋季 (18-25°C/63-77)",
+      "SKU": "sw2108130801058568"
+    },
+    "category": "連帽外套",
+    "aiSummary": "素色百搭且內裡薄刷毛柔軟實穿，但版型偏小建議拿大一碼，且洗後較易起毛球",
+  "aiTags": [
+    {
+      "text": "內裡薄刷毛",
+      "type": "pos"
+    },
+    {
+      "text": "百搭實穿",
+      "type": "pos"
+    },
+    {
+      "text": "版型偏小",
+      "type": "neg"
+    },
+    {
+      "text": "洗後易起毛球",
+      "type": "neg"
+    }
+  ]
   },
   "106": {
     "id": "106",
@@ -491,38 +591,58 @@
       }
     ],
     "summaryDetails": {
-  "material": "針織面料",
-  "composition": "100% 滌綸",
-  "style": "日常休閒",
-  "pattern": "純色"
+      "material": "針織面料",
+      "composition": "100% 滌綸",
+      "style": "日常休閒",
+      "pattern": "純色"
     },
     "specs": {
-  "領口": "連帽",
-  "袖型": "常規袖",
-  "下擺形狀": "常規",
-  "是否加絨": "否",
-  "節日": "萬聖節, 感恩節, 返校季",
-  "顏色": "灰色",
-  "細節": "拉鍊",
-  "風格": "休閒",
-  "場合": "日常",
-  "袖長": "長袖",
-  "長度": "短",
-  "合身類型": "寬鬆",
-  "布料彈性": "中度彈力",
-  "材質": "針織面料",
-  "成分": "100% 滌綸",
-  "護理說明/注意事項": "可機洗,可乾洗",
-  "是否透明": "否",
-  "SKU": "sz25060553484847575"
-}
+      "領口": "連帽",
+      "袖型": "常規袖",
+      "下擺形狀": "常規",
+      "是否加絨": "否",
+      "節日": "萬聖節, 感恩節, 返校季",
+      "顏色": "灰色",
+      "細節": "拉鍊",
+      "風格": "休閒",
+      "場合": "日常",
+      "袖長": "長袖",
+      "長度": "短",
+      "合身類型": "寬鬆",
+      "布料彈性": "中度彈力",
+      "材質": "針織面料",
+      "成分": "100% 滌綸",
+      "護理說明/注意事項": "可機洗,可乾洗",
+      "是否透明": "否",
+      "SKU": "sz25060553484847575"
+    },
+    "category": "連帽外套",
+    "aiSummary": "厚實針織保暖度高且雙拉鍊設計時髦，但衣長偏短、無口袋設計且拉鍊較易卡頓或脫線",
+    "aiTags": [
+      {
+        "text": "厚實針織保暖",
+        "type": "pos"
+      },
+      {
+        "text": "雙拉鍊設計",
+        "type": "pos"
+      },
+      {
+        "text": "衣長偏短無口袋",
+        "type": "neg"
+      },
+      {
+        "text": "拉鍊易卡頓",
+        "type": "neg"
+      }
+    ]
   },
   "201": {
     "id": "201",
     "pageTitle": "商品詳情 - 針織休閒T恤",
     "title": "Manfinity BRENVOR 休閒T恤，寬鬆版型，日常休閒穿著，針織紋理面料",
     "badge": "Trend",
-    "price": 117,
+    "price": 206,
     "originalPrice": 312,
     "storeName": "Manfinity BRENVOR",
     "storeLogo": "img/shirt/shirt01/201_logo.jpg",
@@ -545,44 +665,64 @@
           "img/shirt/shirt01/201-white03.png",
           "img/shirt/shirt01/201-white04.png",
           "img/shirt/shirt01/201-white05.png",
-            "img/shirt/shirt01/201-white06.png",
-            "img/shirt/shirt01/201-white07.png"
+          "img/shirt/shirt01/201-white06.png",
+          "img/shirt/shirt01/201-white07.png"
         ]
       }
     ],
     "summaryDetails": {
-  "material": "針織面料",
-  "composition": "96% 滌綸, 4% 彈力纖維",
-  "style": "休閒-基本款",
-  "pattern": "純色"
+      "material": "針織面料",
+      "composition": "96% 滌綸, 4% 彈力纖維",
+      "style": "休閒-基本款",
+      "pattern": "純色"
     },
-"specs": {
-  "細節": "貼布",
-  "圖案": "字母",
-  "季節": "夏",
-  "袖型": "常規袖",
-  "風格": "休閒-基本款",
-  "下擺形狀": "常規",
-  "適用人群": "常規",
-  "顏色": "白色",
-  "領口": "小圓領",
-  "袖長": "短袖",
-  "長度": "常規",
-  "合身類型": "合體",
-  "布料彈性": "低彈",
-  "材質": "針織面料",
-  "成分": "96% 滌綸, 4% 彈力纖維",
-  "護理說明/注意事項": "可機洗,不可乾洗",
-  "是否透明": "否",
-  "SKU": "sm251205546364114030"
-}
+    "specs": {
+      "細節": "貼布",
+      "圖案": "字母",
+      "季節": "夏",
+      "袖型": "常規袖",
+      "風格": "休閒-基本款",
+      "下擺形狀": "常規",
+      "適用人群": "常規",
+      "顏色": "白色",
+      "領口": "小圓領",
+      "袖長": "短袖",
+      "長度": "常規",
+      "合身類型": "合體",
+      "布料彈性": "低彈",
+      "材質": "針織面料",
+      "成分": "96% 滌綸, 4% 彈力纖維",
+      "護理說明/注意事項": "可機洗,不可乾洗",
+      "是否透明": "否",
+      "SKU": "sm251205546364114030"
+    },
+    "category": "短袖T恤",
+    "aiSummary": "純白百搭且輕薄透氣、價格實惠，但布料極薄極易透膚，且版型普遍偏大建議拿小一號",
+    "aiTags": [
+      {
+        "text": "輕薄涼爽",
+        "type": "pos"
+      },
+      {
+        "text": "百搭實惠",
+        "type": "pos"
+      },
+      {
+        "text": "極易透膚",
+        "type": "neg"
+      },
+      {
+        "text": "版型偏大",
+        "type": "neg"
+      }
+    ]
   },
-    "202": {
+  "202": {
     "id": "202",
     "pageTitle": "商品詳情 - 圓領寬鬆T恤",
     "title": "SUMWON 寬鬆圓領短袖休閒日常基本款T恤",
     "badge": "Trend",
-    "price": 207,
+    "price": 265,
     "originalPrice": 459,
     "storeName": "SUMWON",
     "storeLogo": "img/shirt/shirt02/202_logo.png",
@@ -606,43 +746,63 @@
           "img/shirt/shirt02/202-white03.png",
           "img/shirt/shirt02/202-white04.png",
           "img/shirt/shirt02/202-white05.png",
-            "img/shirt/shirt02/202-white06.png",
-            "img/shirt/shirt02/202-white07.png"
+          "img/shirt/shirt02/202-white06.png",
+          "img/shirt/shirt02/202-white07.png"
         ]
       }
     ],
     "summaryDetails": {
-  "material": "針織面料",
-  "composition": "100% 滌綸",
-  "style": "休閒-基本款",
-  "pattern": "純色"
+      "material": "針織面料",
+      "composition": "100% 滌綸",
+      "style": "休閒-基本款",
+      "pattern": "純色"
     },
-"specs": {
-  "圖案": "純色",
-  "季節": "夏",
-  "袖型": "落肩袖",
-  "風格": "休閒-基本款",
-  "下擺形狀": "常規",
-  "適用人群": "中性, 常規",
-  "顏色": "白色",
-  "領口": "小圓領",
-  "袖長": "短袖",
-  "長度": "常規",
-  "合身類型": "寬鬆",
-  "布料彈性": "中度彈力",
-  "材質": "針織面料",
-  "成分": "100% 滌綸",
-  "護理說明/注意事項": "可機洗,可乾洗",
-  "是否透明": "否",
-  "SKU": "sm260320095468227982509"
-}
+    "specs": {
+      "圖案": "純色",
+      "季節": "夏",
+      "袖型": "落肩袖",
+      "風格": "休閒-基本款",
+      "下擺形狀": "常規",
+      "適用人群": "中性, 常規",
+      "顏色": "白色",
+      "領口": "小圓領",
+      "袖長": "短袖",
+      "長度": "常規",
+      "合身類型": "寬鬆",
+      "布料彈性": "中度彈力",
+      "材質": "針織面料",
+      "成分": "100% 滌綸",
+      "護理說明/注意事項": "可機洗,可乾洗",
+      "是否透明": "否",
+      "SKU": "sm260320095468227982509"
+    },
+    "category": "短袖T恤",
+    "aiSummary": "純白挺括不易皺且剪裁俐落，但布料偏化纖/球衣質感、易顯悶熱且部分評價反映版型偏大",
+    "aiTags": [
+      {
+        "text": "挺括不易皺",
+        "type": "pos"
+      },
+      {
+        "text": "剪裁俐落",
+        "type": "pos"
+      },
+      {
+        "text": "化纖感悶熱",
+        "type": "neg"
+      },
+      {
+        "text": "版型偏大",
+        "type": "neg"
+      }
+    ]
   },
-    "203": {
+  "203": {
     "id": "203",
     "pageTitle": "商品詳情 - 時尚百搭T恤",
     "title": "AXEPEAK 休閒寬鬆舒適時尚百搭T恤",
     "badge": "Trend",
-    "price": 207,
+    "price": 388,
     "originalPrice": 459,
     "storeName": "AXEPEAK",
     "storeLogo": "img/shirt/shirt03/203_logo.jpg",
@@ -666,7 +826,7 @@
           "img/shirt/shirt03/203-white03.png",
           "img/shirt/shirt03/203-white04.png",
           "img/shirt/shirt03/203-white05.png",
-            "img/shirt/shirt03/203-white06.png"
+          "img/shirt/shirt03/203-white06.png"
         ]
       },
       {
@@ -678,7 +838,7 @@
           "img/shirt/shirt03/203-red03.png",
           "img/shirt/shirt03/203-red04.png",
           "img/shirt/shirt03/203-red05.png",
-            "img/shirt/shirt03/203-red06.png"
+          "img/shirt/shirt03/203-red06.png"
         ]
       },
       {
@@ -694,38 +854,54 @@
       }
     ],
     "summaryDetails": {
-  "material": "針織面料",
-  "composition": "100% 滌綸",
-  "style": "運動休閒",
-  "pattern": "純色"
+      "material": "針織面料",
+      "composition": "100% 滌綸",
+      "style": "運動休閒",
+      "pattern": "純色"
     },
-"specs": {
-  "細節": "貼布, 羅紋針織",
-  "圖案": "幾何, 字母",
-  "季節": "夏",
-  "袖型": "插肩袖",
-  "風格": "運動戶外-運動休閒",
-  "下擺形狀": "常規",
-  "適用人群": "常規",
-  "顏色": "酒紅色",
-  "領口": "小圓領",
-  "袖長": "半袖",
-  "長度": "短",
-  "合身類型": "寬鬆",
-  "布料彈性": "無彈",
-  "材質": "針織面料",
-  "成分": "100% 滌綸",
-  "護理說明/注意事項": "可機洗,可乾洗",
-  "是否透明": "否",
-  "SKU": "sm260512214790919664378"
-}
+    "specs": {
+      "細節": "貼布, 羅紋針織",
+      "圖案": "幾何, 字母",
+      "季節": "夏",
+      "袖型": "插肩袖",
+      "風格": "運動戶外-運動休閒",
+      "下擺形狀": "常規",
+      "適用人群": "常規",
+      "顏色": "酒紅色",
+      "領口": "小圓領",
+      "袖長": "半袖",
+      "長度": "短",
+      "合身類型": "寬鬆",
+      "布料彈性": "無彈",
+      "材質": "針織面料",
+      "成分": "100% 滌綸",
+      "護理說明/注意事項": "可機洗,可乾洗",
+      "是否透明": "否",
+      "SKU": "sm260512214790919664378"
+    },
+    "category": "短袖T恤",
+    "aiSummary": "布料厚實有質感，但屬方正短版剪裁、領口較寬且抬手易上縮",
+    "aiTags": [
+      {
+        "text": "厚實有質感",
+        "type": "pos"
+      },
+      {
+        "text": "衣長偏短",
+        "type": "neg"
+      },
+      {
+        "text": "領口較寬",
+        "type": "neg"
+      }
+    ]
   },
-      "204": {
+  "204": {
     "id": "204",
     "pageTitle": "商品詳情 - 字母壓花T恤",
     "title": "Daypath 休閒純色字母壓花T恤，夏季",
     "badge": "Trend",
-    "price": 207,
+    "price": 328,
     "originalPrice": 459,
     "storeName": "Daypath",
     "storeLogo": "img/shirt/shirt04/204_logo.jpg",
@@ -750,10 +926,10 @@
           "img/shirt/shirt04/204-white03.png",
           "img/shirt/shirt04/204-white04.png",
           "img/shirt/shirt04/204-white05.png",
-            "img/shirt/shirt04/204-white06.png",
-            "img/shirt/shirt04/204-white07.png",
-            "img/shirt/shirt04/204-white08.png",
-            "img/shirt/shirt04/204-white09.png"
+          "img/shirt/shirt04/204-white06.png",
+          "img/shirt/shirt04/204-white07.png",
+          "img/shirt/shirt04/204-white08.png",
+          "img/shirt/shirt04/204-white09.png"
         ]
       },
       {
@@ -790,37 +966,56 @@
       }
     ],
     "summaryDetails": {
-  "material": "針織面料",
-  "composition": "95% 滌綸, 5% 彈力纖維",
-  "style": "時尚休閒",
-  "pattern": "純色"
+      "material": "針織面料",
+      "composition": "95% 滌綸, 5% 彈力纖維",
+      "style": "時尚休閒",
+      "pattern": "純色"
     },
-"specs": {
-  "圖案": "字母",
-  "季節": "春/秋, 夏",
-  "袖型": "落肩袖",
-  "風格": "休閒-時尚休閒",
-  "下擺形狀": "常規",
-  "適用人群": "常規",
-  "顏色": "黑色",
-  "領口": "小圓領",
-  "袖長": "短袖",
-  "長度": "常規",
-  "合身類型": "合體",
-  "布料彈性": "低彈",
-  "材質": "滌綸",
-  "成分": "95% 滌綸, 5% 彈力纖維",
-  "護理說明/注意事項": "手洗,不可乾洗",
-  "是否透明": "否",
-  "SKU": "sm260522173241265129610"
-}
+    "specs": {
+      "圖案": "字母",
+      "季節": "春/秋, 夏",
+      "袖型": "落肩袖",
+      "風格": "休閒-時尚休閒",
+      "下擺形狀": "常規",
+      "適用人群": "常規",
+      "顏色": "黑色",
+      "領口": "小圓領",
+      "袖長": "短袖",
+      "長度": "常規",
+      "合身類型": "合體",
+      "布料彈性": "低彈",
+      "材質": "滌綸",
+      "成分": "95% 滌綸, 5% 彈力纖維",
+      "護理說明/注意事項": "手洗,不可乾洗",
+      "是否透明": "否",
+      "SKU": "sm260522173241265129610"
+    },
+    "aiSummary": "整體好評度最高，純棉親膚柔軟、尺碼最準確且立體浮雕設計耐看，僅極少數反映布料偏厚",
+    "aiTags": [
+      {
+        "text": "柔軟親膚",
+        "type": "pos"
+      },
+      {
+        "text": "尺碼標準",
+        "type": "pos"
+      },
+      {
+        "text": "高CP值",
+        "type": "pos"
+      },
+      {
+        "text": "立體細節設計",
+        "type": "pos"
+      }
+    ]
   },
-    "205": {
+  "205": {
     "id": "205",
     "pageTitle": "商品詳情 - 刺繡水洗短袖T恤",
     "title": "PAVTROS 休閒刺繡水洗短袖T恤，白色，夏季，基礎款，度假，復古街頭風，棉質，情人節，Y2K，狂歡節",
     "badge": "Trend",
-    "price": 207,
+    "price": 258,
     "originalPrice": 459,
     "storeName": "PAVTROS",
     "storeLogo": "img/coat/coat03/103_logo.jpg",
@@ -844,47 +1039,71 @@
           "img/shirt/shirt05/205-white03.png",
           "img/shirt/shirt05/205-white04.png",
           "img/shirt/shirt05/205-white05.png",
-            "img/shirt/shirt05/205-white06.png",
-            "img/shirt/shirt05/205-white07.png",
-            "img/shirt/shirt05/205-white08.png"
+          "img/shirt/shirt05/205-white06.png",
+          "img/shirt/shirt05/205-white07.png",
+          "img/shirt/shirt05/205-white08.png"
         ]
       }
     ],
     "summaryDetails": {
-  "material": "針織面料",
-  "composition": "70% 棉, 30% 滌綸",
-  "style": "休閒-基本款",
-  "pattern": "純色"
+      "material": "針織面料",
+      "composition": "70% 棉, 30% 滌綸",
+      "style": "休閒-基本款",
+      "pattern": "純色"
     },
-"specs": {
-  "細節": "刺繡",
-  "圖案": "繪圖",
-  "季節": "夏, 秋/冬",
-  "袖型": "落肩袖",
-  "風格": "休閒-基本款",
-  "下擺形狀": "常規",
-  "適用人群": "中性",
-  "節日": "萬聖節",
-  "顏色": "白色",
-  "領口": "小圓領",
-  "袖長": "短袖",
-  "長度": "短",
-  "合身類型": "寬鬆",
-  "布料彈性": "低彈",
-  "材質": "滌綸",
-  "成分": "70% 棉, 30% 滌綸",
-  "護理說明/注意事項": "可機洗,可乾洗",
-  "是否透明": "否",
-  "SKU": "sm251205036933953320"
-}
+    "specs": {
+      "細節": "刺繡",
+      "圖案": "繪圖",
+      "季節": "夏, 秋/冬",
+      "袖型": "落肩袖",
+      "風格": "休閒-基本款",
+      "下擺形狀": "常規",
+      "適用人群": "中性",
+      "節日": "萬聖節",
+      "顏色": "白色",
+      "領口": "小圓領",
+      "袖長": "短袖",
+      "長度": "短",
+      "合身類型": "寬鬆",
+      "布料彈性": "低彈",
+      "材質": "滌綸",
+      "成分": "70% 棉, 30% 滌綸",
+      "護理說明/注意事項": "可機洗,可乾洗",
+      "是否透明": "否",
+      "SKU": "sm251205036933953320"
+    },
+    "category": "短袖T恤",
+    "aiSummary": "純棉厚實不透膚、刺繡細節精緻且寬鬆剪裁獲高評價，唯衣長略短、領口較貼合，少數買家反映尺碼偏小",
+    "aiTags": [
+      {
+        "text": "厚實不透膚",
+        "type": "pos"
+      },
+      {
+        "text": "刺繡細節精緻",
+        "type": "pos"
+      },
+      {
+        "text": "剪裁俐落",
+        "type": "pos"
+      },
+      {
+        "text": "衣長略短",
+        "type": "neg"
+      },
+      {
+        "text": "領口較貼合",
+        "type": "neg"
+      }
+    ]
   },
-      "206": {
+  "206": {
     "id": "206",
     "pageTitle": "商品詳情 - 純色休閒T恤",
     "title": "圓領短袖純色休閒T 恤，簡約時尚，適合日常穿著，春夏",
     "badge": "Trend",
-    "price": 207,
-    "originalPrice": 459,
+    "price": 199,
+    "originalPrice": 300,
     "storeName": "FUMIN",
     "storeLogo": "img/shirt/shirt06/206_logo.png",
     "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
@@ -892,8 +1111,8 @@
       "M",
       "L",
       "XL",
-        "XXL",
-        "XXXL"
+      "XXL",
+      "XXXL"
     ],
     "defaultColor": "白色",
     "defaultSize": "M",
@@ -907,7 +1126,7 @@
           "img/shirt/shirt06/206-white03.png",
           "img/shirt/shirt06/206-white04.png",
           "img/shirt/shirt06/206-white05.png",
-            "img/shirt/shirt06/206-white06.png"
+          "img/shirt/shirt06/206-white06.png"
         ]
       },
       {
@@ -919,34 +1138,215 @@
           "img/shirt/shirt06/206-black03.png",
           "img/shirt/shirt06/206-black04.png",
           "img/shirt/shirt06/206-black05.png",
-            "img/shirt/shirt06/206-black06.png"
+          "img/shirt/shirt06/206-black06.png"
         ]
       }
     ],
     "summaryDetails": {
-  "material": "針織面料",
-  "composition": "95% 滌綸, 5% 彈力纖維",
-  "style": "休閒-基本款",
-  "pattern": "純色"
+      "material": "針織面料",
+      "composition": "95% 滌綸, 5% 彈力纖維",
+      "style": "休閒-基本款",
+      "pattern": "純色"
     },
-"specs": {
-  "細節": "貼布",
-  "季節": "夏",
-  "袖型": "落肩袖",
-  "下擺形狀": "常規",
-  "節日": "萬聖節",
-  "顏色": "黑色",
+    "specs": {
+      "細節": "貼布",
+      "季節": "夏",
+      "袖型": "落肩袖",
+      "下擺形狀": "常規",
+      "節日": "萬聖節",
+      "顏色": "黑色",
+      "領口": "小圓領",
+      "袖長": "短袖",
+      "長度": "常規",
+      "合身類型": "寬鬆",
+      "布料彈性": "低彈",
+      "材質": "織物",
+      "成分": "95% 滌綸, 5% 彈力纖維",
+      "護理說明/注意事項": "手洗或乾洗",
+      "是否加絨": "否",
+      "是否透明": "否",
+      "SKU": "sm2406244398816959"
+    },
+    "category": "短袖T恤",
+    "aiSummary": "多色可選且價格實惠、排汗滑順材質適合運動或居家，但非純棉、布料偏薄易透且品質與版型一致性較不穩定",
+    "aiTags": [
+      {
+        "text": "高CP值",
+        "type": "pos"
+      },
+      {
+        "text": "快乾透氣",
+        "type": "pos"
+      },
+      {
+        "text": "非純棉化纖感",
+        "type": "neg"
+      },
+      {
+        "text": "布料薄易透膚",
+        "type": "neg"
+      },
+      {
+        "text": "品管版型不一",
+        "type": "neg"
+      }
+    ]
+  },
+  "301": {
+    "id": "301",
+    "pageTitle": "商品詳情 - Manfinity Hypemode 圖案毛衣",
+    "title": "Manfinity Hypemode 卡通圖案休閒日常長袖針織衫",
+    "badge": "Trend",
+    "price": 486,
+    "originalPrice": 780,
+    "storeName": "Manfinity Hypemode",
+    "storeLogo": "img/other/practice_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "藍色",
+        "swatch": "img/sweater/sweater01/301-blue01.png",
+        "images": [
+          "img/sweater/sweater01/301-blue01.png",
+          "img/sweater/sweater01/301-blue02.png",
+          "img/sweater/sweater01/301-blue03.png",
+          "img/sweater/sweater01/301-blue04.png",
+          "img/sweater/sweater01/301-blue05.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+      "material": "羊羔絨",
+      "composition": "100% 聚酯纖維",
+      "style": "街頭休閒",
+      "pattern": "拼色"
+    },
+    "specs": {
   "領口": "小圓領",
-  "袖長": "短袖",
+  "圖案": "撞色",
+  "袖型": "落肩袖",
+  "風格": "先鋒潮流-街頭休閒",
+  "下擺形狀": "常規",
+  "適用人群": "常規",
+  "場景": "日常",
+  "顏色": "藍白色",
+  "袖長": "長袖",
+  "合身類型": "合體",
   "長度": "常規",
-  "合身類型": "寬鬆",
-  "布料彈性": "低彈",
   "材質": "織物",
-  "成分": "95% 滌綸, 5% 彈力纖維",
-  "護理說明/注意事項": "手洗或乾洗",
-  "是否加絨": "否",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "手洗,不可乾洗",
   "是否透明": "否",
-  "SKU": "sm2406244398816959"
-}
+  "布料彈性": "無彈",
+  "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
+  "SKU": "sm2211033391083537"
+},
+    "category": "針織毛衣",
+    "aiSummary": "拼接配色具街頭層次感，羊羔絨保暖度佳，但無彈性且版型偏短",
+    "aiTags": [
+      {
+        "text": "保暖度佳",
+        "type": "pos"
+      },
+      {
+        "text": "配色吸睛",
+        "type": "pos"
+      },
+      {
+        "text": "布料無彈",
+        "type": "neg"
+      },
+      {
+        "text": "版型偏短",
+        "type": "neg"
+      }
+    ]
+  },
+  "302": {
+    "id": "302",
+    "pageTitle": "商品詳情 - Manfinity Hypemode 圖案毛衣",
+    "title": "圖案毛衣，秋冬款，長袖上衣",
+    "badge": "Trend",
+    "price": 486,
+    "originalPrice": 780,
+    "storeName": "Manfinity Hypemode",
+    "storeLogo": "img/other/practice_logo.jpg",
+    "storeStats": "98% 滿意評價 · 熱銷商品 1500+",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "defaultColor": "灰色",
+    "defaultSize": "M",
+    "colors": [
+      {
+        "name": "藍色",
+        "swatch": "img/sweater/sweater02/302-blue01.png",
+        "images": [
+          "img/sweater/sweater02/302-blue01.png",
+          "img/sweater/sweater02/302-blue02.png",
+          "img/sweater/sweater02/302-blue03.png",
+          "img/sweater/sweater02/302-blue04.png"
+        ]
+      }
+    ],
+    "summaryDetails": {
+      "material": "羊羔絨",
+      "composition": "100% 聚酯纖維",
+      "style": "街頭休閒",
+      "pattern": "拼色"
+    },
+    "specs": {
+  "領口": "小圓領",
+  "圖案": "撞色",
+  "袖型": "落肩袖",
+  "風格": "先鋒潮流-街頭休閒",
+  "下擺形狀": "常規",
+  "適用人群": "常規",
+  "場景": "日常",
+  "顏色": "藍白色",
+  "袖長": "長袖",
+  "合身類型": "合體",
+  "長度": "常規",
+  "材質": "織物",
+  "成分": "100% 滌綸",
+  "護理說明/注意事項": "手洗,不可乾洗",
+  "是否透明": "否",
+  "布料彈性": "無彈",
+  "成衣厚薄標準標籤": "秋季 (10-17/50-63)",
+  "SKU": "sm2211033391083537"
+},
+    "category": "針織毛衣",
+    "aiSummary": "拼接配色具街頭層次感，羊羔絨保暖度佳，但無彈性且版型偏短",
+    "aiTags": [
+      {
+        "text": "保暖度佳",
+        "type": "pos"
+      },
+      {
+        "text": "配色吸睛",
+        "type": "pos"
+      },
+      {
+        "text": "布料無彈",
+        "type": "neg"
+      },
+      {
+        "text": "版型偏短",
+        "type": "neg"
+      }
+    ]
   }
 }

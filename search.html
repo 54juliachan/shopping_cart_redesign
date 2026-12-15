@@ -361,6 +361,12 @@
                 return;
             }
 
+            if (query === '藍色毛衣' || query.includes('藍色毛衣') || query.includes('毛衣')) {
+                localStorage.setItem('shein_last_search_query', query);
+                window.location.href = `search_results_sweater.html?q=${encodeURIComponent(query)}`;
+                return;
+            }
+
             showToast(`正在搜尋：「${query}」`);
         }
 
@@ -394,7 +400,7 @@
 
         // Open Cart
         function openCart() {
-            window.location.href = 'old_cart.html';
+            window.location.href = 'cart.html';
         }
 
         // Custom Toast Notification System

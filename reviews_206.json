@@ -33,13 +33,13 @@
     "rating": 5,
     "date": "2025-01-25",
     "fit": "尺碼標準",
-    "color": "藏藍色",
+    "color": "白色",
     "size": "L",
     "body": "身高: 184 cm / 體重: 76 kg / 胸圍: 108 cm / 腰圍: 95 cm / 臀圍: 109 cm",
     "comment": "產品質量: 👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍",
     "original": "產品質量: 👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_2-1.png"]
   },
   {
     "id": "r004",
@@ -53,7 +53,7 @@
     "comment": "第一次購買，出貨快速包裝完美尺寸非常有彈性",
     "original": "第一次購買，出貨快速包裝完美尺寸非常有彈性",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_1-1.png"]
   },
   {
     "id": "r005",
@@ -173,13 +173,13 @@
     "rating": 5,
     "date": "2025-08-28",
     "fit": "尺碼標準",
-    "color": "深灰色",
+    "color": "白色",
     "size": "XL",
     "body": "",
     "comment": "出貨非常快不錯的話，下次再回購",
     "original": "出貨非常快不錯的話，下次再回購",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_3-1.png"]
   },
   {
     "id": "r014",
@@ -809,7 +809,7 @@
     "comment": "讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚",
     "original": "讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚讚",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_4-1.png"]
   },
   {
     "id": "r059",
@@ -4365,7 +4365,7 @@
     "comment": "版型好看，但材質非常輕薄",
     "original": "شكل جميل و الخامة خفيفة جدا",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_5-1.png"]
   },
   {
     "id": "r313",
@@ -4435,7 +4435,7 @@
     "comment": "產品質量：非常輕薄",
     "original": "جودة المنتج: خفيف جدا",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_7-1.png"]
   },
   {
     "id": "r318",
@@ -4681,13 +4681,13 @@
     "rating": 3,
     "date": "2024-12-25",
     "fit": "偏大",
-    "color": "藏藍色",
+    "color": "白色",
     "size": "L",
     "body": "",
     "comment": "產品質量：不錯，但尺寸非常大，請買比平常小兩號的尺寸 色差：無",
     "original": "جودة المنتج: جيد ولكن المقاس جداً كبير خذ اصغر من مقاسك ب درجتين فرق اللون: لايوجد",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_8-1.png"]
   },
   {
     "id": "r336",
@@ -4757,7 +4757,7 @@
     "comment": "這是一件好看的T恤",
     "original": "היא חולצה יפה",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_9-1.png"]
   },
   {
     "id": "r341",
@@ -4771,7 +4771,7 @@
     "comment": "還不錯，很適合隨便穿穿",
     "original": "나쁘지않음 막입기좋음",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_10-1.png"]
   },
   {
     "id": "r342",
@@ -4981,7 +4981,7 @@
     "comment": "產品質量：運動球衣布料 😡",
     "original": "Product Quality: jersey 😡",
     "helpful": 0,
-    "images": []
+    "images": ["img/shirt/shirt06/206_review_6-1.png"]
   },
   {
     "id": "r357",

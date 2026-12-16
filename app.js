@@ -1,7 +1,7 @@
 // ==========================================
 // 1. 跨頁面共享購物車系統 (localStorage + 預設 10 件不同商店商品)
 // ==========================================
-const CART_STORAGE_KEY = 'shein_sim_cart_v1';
+const CART_STORAGE_KEY = 'shein_sim_cart_v2';
 
 // 預設 10 件來自不同商店的商品資料（已將重複的 id 修正為唯一值）
 const defaultCartData = [
